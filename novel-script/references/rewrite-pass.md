@@ -1,3 +1,14 @@
+---
+AIGC:
+    Label: "1"
+    ContentProducer: 001191440300708461136T1XGW3
+    ProduceID: b204c2a730397add7936a0267d0c021f_d4b5d441f96411f1b4df52540072b1e8
+    ReservedCode1: 9EteP8Pci1B5cSuuZh1xHuYJQi/F+DW1guS/jgD159lA6Ud+lrjsKvXkVR/iygZQDgixR8oDJNqSuObCyNdVXMuXn/7rUYM5d0gpllc74td9WFVdWJ2TzZVrlvpCTHuIEHeeYJC+/nhKY4Z3KmmK0OERouU0xdlCKK5nlv7W6HGNc42RTzdPOvP32XE=
+    ContentPropagator: 001191440300708461136T1XGW3
+    PropagateID: b204c2a730397add7936a0267d0c021f_d4b5d441f96411f1b4df52540072b1e8
+    ReservedCode2: 9EteP8Pci1B5cSuuZh1xHuYJQi/F+DW1guS/jgD159lA6Ud+lrjsKvXkVR/iygZQDgixR8oDJNqSuObCyNdVXMuXn/7rUYM5d0gpllc74td9WFVdWJ2TzZVrlvpCTHuIEHeeYJC+/nhKY4Z3KmmK0OERouU0xdlCKK5nlv7W6HGNc42RTzdPOvP32XE=
+---
+
 # 改戏：拿到现成剧本，怎么诊断＋重写
 
 写戏的那条路是 `script-rules.md` ＋ `script-pass.md`（从大纲 seed 出来，一集一集写）。**这份走的是另一条路**：用户不是要新写，而是拿来一份已经写好的剧本片段／台词／场次，说"这段太假""主角反应不真实""一看就是 AI 写的""帮我改改"。
@@ -149,3 +160,4 @@ AI 写情绪是**完美执行**情绪：愤怒就骂得条理清晰，悲伤就�
 - [ ] 删掉的因果连词、加的语气词，是否都在改动理由里交代了？
 - [ ] 改完的时长、单句字数、钩子位置，`validate` 过了没有？
 - [ ] 结尾那一拍，是"问题解决"还是"新问题刚出现"？
+*（内容由AI生成，仅供参考）*
