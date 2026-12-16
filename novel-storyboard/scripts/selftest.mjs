@@ -8,6 +8,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
+  alignBoard,
   CAMERA_MOVES,
   DEFAULT_PARAMS,
   exportPack,
@@ -983,6 +984,48 @@ ok(html.includes('老周'), 'html 里 ID 换成名字');
   ok(renderHtml(doc, { ...CTX, lang: 'en' }).includes('E01 has no shots yet'), 'en 报告的空集提示英文');
   const m = renderMarkdown(doc, CTX);
   ok(m.includes('E01 还没切镜'), 'md 空集同样出空态行');
+}
+
+/* ---------------- align：只改引用，不改创作（上游一变，引用必须跟着走） ---------------- */
+
+{
+  const SID = 'S02';                                   // 第 1 集第 1 场
+  const NAME = ART.scenes.find((s) => s.id === SID).name;
+  const mk = (cuts) => ({ episodes: [{ ep: 1, segments: [{ id: 'E01-01', sceneIndex: 1, cuts }] }] });
+  const cut = (o) => ({ size: 'medium', characters: ['C01'], props: [], frame: '', shot: '', ...o });
+
+  // 场景名／角色名写错：按上游逐字改写
+  const d1 = mk([cut({ firstFrameRef: `${SID}_写错的名字_场景资产.png` }), cut({ firstFrameRef: 'C01_写错的人_锚定图.png' })]);
+  const r1 = alignBoard(d1, CTX);
+  eq(d1.episodes[0].segments[0].cuts[0].firstFrameRef, `${SID}_${NAME}_场景资产.png`, 'align 按 art 逐字改正场景名');
+  eq(d1.episodes[0].segments[0].cuts[1].firstFrameRef, `C01_${CAST.characters[0].name}_锚定图.png`, 'align 按 cast 逐字改正角色名');
+  ok(r1.diffs.some((d) => d.type === '场景引用纠偏') && r1.diffs.some((d) => d.type === '角色锚定图改名'), '两种改名都进报告');
+
+  // 段内没有场景锚：补在最宽的一镜，窄镜不动
+  const d2 = mk([cut({ size: 'close', firstFrameRef: 'C01_沈知微_锚定图.png' }), cut({ size: 'extreme-wide', firstFrameRef: 'C02_陆行远_锚定图.png' })]);
+  const r2 = alignBoard(d2, CTX);
+  eq(d2.episodes[0].segments[0].cuts[1].firstFrameRef, `${SID}_${NAME}_场景资产.png`, '场景锚补到最宽的一镜');
+  eq(d2.episodes[0].segments[0].cuts[0].firstFrameRef, 'C01_沈知微_锚定图.png', '窄镜保持原样');
+  ok(r2.diffs.some((d) => d.type === '场景锚补位'), '补位进报告');
+
+  // 引用上游不存在的编号：只报错，不许瞎猜
+  const d3 = mk([cut({ firstFrameRef: `${SID}_${NAME}_场景资产.png` }), cut({ firstFrameRef: 'C99_查无此人_锚定图.png' })]);
+  const r3 = alignBoard(d3, CTX);
+  eq(d3.episodes[0].segments[0].cuts[1].firstFrameRef, 'C99_查无此人_锚定图.png', '不存在的编号原样保留，不猜');
+  ok(r3.blockers.some((b) => b.msg.includes('C99')), '不存在的编号报 blocker');
+
+  // 外观越界／道具未声明：只标红，一个字都不改
+  const d4 = mk([cut({ firstFrameRef: `${SID}_${NAME}_场景资产.png`, frame: '她穿着旗袍站在桥头', props: ['P99'] })]);
+  const r4 = alignBoard(d4, CTX);
+  ok(r4.warns.some((w) => w.msg.includes('旗袍')), '上游没写的外观词被标红');
+  ok(r4.warns.some((w) => w.msg.includes('P99')), 'props 写了不存在的道具被标红');
+  eq(d4.episodes[0].segments[0].cuts[0].frame, '她穿着旗袍站在桥头', '标红不改创作正文');
+
+  // 幂等：已经对齐的分镜再跑一遍，不该再改动任何东西
+  const clean = clone(FIXTURE);
+  alignBoard(clean, CTX);
+  const again = alignBoard(clone(clean), CTX);
+  eq(again.diffs.length, 0, 'align 幂等：对齐过的分镜再跑不产生改动');
 }
 
 console.log(`✓ ${passed} 项自测全部通过`);

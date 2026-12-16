@@ -129,8 +129,8 @@ node scripts/novel-storyboard.mjs export sb.json --script script.json   # H3 投
 ```
 SKILL.md                 给 agent 读的工作流
 scripts/
-  novel-storyboard.mjs   seed / validate / checkup / render / export / slug
-  selftest.mjs           336 项断言，不调模型
+  novel-storyboard.mjs   seed / validate / checkup / render / export / stats / cards / slug / align
+  selftest.mjs           363 项断言，不调模型
 references/
   schema.md              storyboard.json 结构 + 时长约束链
   h3-prompt.md           H3 提示词写法规范（官方方法论内化版）

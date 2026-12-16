@@ -46,6 +46,8 @@ AIGC:
 | `music` | string | **Seedance 用的配乐**（中文），写配器与速度。没有就省略这个字段。程序套上 `（）` |
 | `note` | string | 备注，可选 |
 
+> **场景锚定**：一段对应剧本一场（`sceneIndex` 1 起）。该段必须至少有一个分镜的 `firstFrameRef` 指向本场场景资产，且该资产 id 必须等于 `script.episodes[ep].scenes[sceneIndex-1].sceneId`。允许某些镜头是场外视角（如船舱戏的河心远景），但不得因此改用别场的场景资产。
+
 ## cut（分镜）
 
 | 字段 | 类型 | 说明 |
@@ -112,7 +114,7 @@ non_diegetic_music: …（1–3 句，没有就 N/A）
 | `vfx` | string[] | 从 `fx150` 取，0–2 层；氛围层最多 1 层、爆点层最多 1 层。风格级（`kind:style`）与调色级（`kind:grade`）不进单镜 |
 | `endHook` | string | 本镜结尾停在哪，让下一镜接得上；不写「结束」「切」这类空话 |
 | `soundHook` | string | 声音钩子：这一镜给耳朵的抓点（器物声、环境骤停、呼吸等） |
-| `firstFrameRef` | string | 首帧参考，必须指向角色锚定图或场景资产文件名（如 `C01_沈知微_锚定图.png`、`S01_渡船_场景资产.png`），禁写「参考图」「见上」之类的空引用 |
+| `firstFrameRef` | string | 首帧参考，必须是三段式 `<ID>_<上游名字>_<锚定图\|场景资产>.png`：`<ID>` 为 `cast` 的 C 编号或 `art` 的场景 id；`<上游名字>` 必须与 `cast.characters[].name` 或 `art.scenes[].name` **逐字相同，禁止简写、禁止改写、禁止自造**；`<锚定图\|场景资产>` 为字面量。角色示例：`C01_<角色名>_锚定图.png`；场景示例：`S01_<场景名>_场景资产.png`。禁写「参考图」「见上」之类的空引用 |
 
 ### 运镜与特效的使用边界
 

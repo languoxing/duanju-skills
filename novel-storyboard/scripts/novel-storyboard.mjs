@@ -7,6 +7,7 @@ import { appendFileSync, copyFileSync, existsSync, mkdirSync, readFileSync, read
 import { basename, dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { BEAT_SLOTS, BEAT_ZH, beatLayout, burstAllowed } from './beat.mjs';
+import { GROUPS, altHint, hasWord, propForGroup, scanGroups } from './refs-lexicon.mjs';
 
 /* ------------------------------------------------------------------ */
 /* 常量                                                                */
@@ -2139,6 +2140,229 @@ document.querySelector('.expo').addEventListener('click', (e) => {
 /* CLI                                                                 */
 /* ------------------------------------------------------------------ */
 
+/* ------------------------------------------------------------------ */
+/* align：把分镜里「引用上游」的四类确定性错误改掉（只改引用，不改创作）      */
+/* ------------------------------------------------------------------ */
+
+const REF_RE = /^([CSP]\d{2,})_(.+)_(锚定图|场景资产)\.png$/;
+const SIZE_WIDE_ORDER = { 'extreme-wide': 0, wide: 1, medium: 2, close: 3, 'extreme-close': 4 };
+
+/** C 编号 → 角色卡。cast 没有 code 时按数组顺序推导（与 validate 同口径）。 */
+function castMapOf(cast) {
+  const m = new Map();
+  (cast?.characters || []).forEach((c, i) => {
+    m.set(c.code || `C${String(i + 1).padStart(2, '0')}`, c);
+  });
+  return m;
+}
+
+/** `集-场序` → 剧本 sceneId。分镜的 sceneIndex 是段内第几场，必须换回剧本编号。 */
+function sceneIndexMapOf(script) {
+  const m = new Map();
+  for (const e of script?.episodes || []) {
+    (e.scenes || []).forEach((s, i) => m.set(`${e.ep}-${i + 1}`, s.sceneId));
+  }
+  return m;
+}
+
+/** 一个分镜的「可用词表」：画内角色与道具的提示词 + 道具名。外观词只能从这里取。 */
+function allowTextOf(cut, castMap, art) {
+  const propMap = new Map((art?.props || []).map((p) => [p.id, p]));
+  const parts = [];
+  for (const code of cut.characters || []) {
+    const c = castMap.get(code);
+    if (!c) continue;
+    parts.push(c.image?.prompt || '', c.appearance || '', c.identity || '');
+  }
+  for (const id of cut.props || []) {
+    const p = propMap.get(id);
+    if (!p) continue;
+    parts.push(p.name || '', p.image?.prompt || '');
+  }
+  return parts.join('\n');
+}
+
+/**
+ * 就地纠偏。返回 { diffs, warns, blockers, stat }：
+ *   diffs    自动改掉的引用（改了哪些字段、从什么改成什么）
+ *   warns    只标红、必须人来改的（外观词越界、道具未声明）
+ *   blockers 改不了、只能报错的（引用上游不存在的编号、引用格式不符）
+ */
+export function alignBoard(board, { cast, art, script }) {
+  const castMap = castMapOf(cast);
+  const artScenes = new Map((art?.scenes || []).map((s) => [s.id, s]));
+  const artProps = new Map((art?.props || []).map((p) => [p.id, p]));
+  const sceneOf = sceneIndexMapOf(script);
+  const diffs = [];
+  const warns = [];
+  const blockers = [];
+  const stat = { segCount: 0, cutCount: 0 };
+
+  // 剧本引用了 cast 里没有的编号：上游缺口，align 不动剧本
+  const scriptCodes = new Set();
+  for (const e of script?.episodes || []) {
+    for (const s of e.scenes || []) {
+      for (const c of s.characters || []) scriptCodes.add(typeof c === 'string' ? c : c?.code);
+    }
+  }
+  for (const code of scriptCodes) {
+    if (code && code !== 'VO' && !castMap.has(code)) {
+      blockers.push({ where: '剧本', msg: `剧本引用了 ${code}，cast 中没有对应角色（改上游 cast，或改剧本编号）` });
+    }
+  }
+
+  for (const e of board?.episodes || []) {
+    for (const seg of e.segments || []) {
+      stat.segCount++;
+      const segLabel = seg.id || `EP${e.ep}-seg`;
+      const sid = sceneOf.get(`${e.ep}-${seg.sceneIndex}`);
+      const sceneName = sid ? artScenes.get(sid)?.name : null;
+      const wantScene = sid && sceneName ? `${sid}_${sceneName}_场景资产.png` : null;
+      if (!sid) {
+        blockers.push({ where: segLabel, msg: `sceneIndex=${seg.sceneIndex} 在剧本第 ${e.ep} 集找不到对应场次` });
+      } else if (!sceneName) {
+        blockers.push({ where: segLabel, msg: `剧本场次 ${sid} 在 art.json 中没有对应场景（改上游 art）` });
+      }
+
+      (seg.cuts || []).forEach((cut, ci) => {
+        stat.cutCount++;
+        const label = `${segLabel} 第${ci + 1}镜`;
+        const ref = String(cut.firstFrameRef || '').trim();
+        const m = ref.match(REF_RE);
+        if (!m) {
+          blockers.push({ where: label, msg: `firstFrameRef 不是三段式：${ref || '(空)'}，应为 <ID>_<上游名字>_<锚定图|场景资产>.png` });
+          return;
+        }
+        const [, id, name, kind] = m;
+
+        if (id.startsWith('S')) {
+          if (!artScenes.has(id)) {
+            blockers.push({ where: label, msg: `场景 ${id} 在 art.json 中不存在` });
+            return;
+          }
+          if (wantScene && ref !== wantScene) {
+            diffs.push({ where: label, type: '场景引用纠偏', from: ref, to: wantScene });
+            cut.firstFrameRef = wantScene;
+          }
+        } else if (id.startsWith('C')) {
+          const c = castMap.get(id);
+          if (!c) {
+            blockers.push({ where: label, msg: `角色 ${id} 在 cast.json 中不存在` });
+            return;
+          }
+          const want = `${id}_${c.name}_锚定图.png`;
+          if (ref !== want) {
+            diffs.push({ where: label, type: '角色锚定图改名', from: ref, to: want });
+            cut.firstFrameRef = want;
+          }
+        } else if (id.startsWith('P')) {
+          if (!artProps.has(id)) blockers.push({ where: label, msg: `道具 ${id} 在 art.json 中不存在` });
+          if (kind !== '锚定图') blockers.push({ where: label, msg: `道具 ${id} 不能作为场景资产引用` });
+        }
+      });
+
+      // 场景锚补位：本段还没有任何一镜挂场景资产，就挂给最宽的一镜
+      const hasScene = (seg.cuts || []).some((c) => /^S\d{2,}_/.test(String(c.firstFrameRef || '')));
+      if (wantScene && !hasScene) {
+        let best = -1;
+        let bestRank = Infinity;
+        (seg.cuts || []).forEach((c, i) => {
+          const r = SIZE_WIDE_ORDER[c.size];
+          const rank = r === undefined ? 99 : r;
+          if (rank < bestRank) { bestRank = rank; best = i; }
+        });
+        if (best >= 0) {
+          const to = seg.cuts[best].firstFrameRef;
+          diffs.push({ where: `${segLabel} 第${best + 1}镜`, type: '场景锚补位', from: to, to: wantScene });
+          seg.cuts[best].firstFrameRef = wantScene;
+        } else {
+          blockers.push({ where: segLabel, msg: '该段没有分镜，无法挂场景资产' });
+        }
+      }
+
+      // 外观词只标红：分镜不能替上游新造外观
+      for (const [ci, cut] of (seg.cuts || []).entries()) {
+        const allow = allowTextOf(cut, castMap, art);
+        for (const h of scanGroups(`${cut.frame || ''} ${cut.shot || ''}`, allow)) {
+          const prop = propForGroup(h.group, art);
+          if (prop) {
+            warns.push({ where: `${segLabel} 第${ci + 1}镜`, msg: `道具未声明：画面提到「${h.hit}」，但 cut.props 里没写 ${prop}（或上游 art 未收录该道具）` });
+            continue;
+          }
+          const alt = altHint(h.group, h.hit);
+          warns.push({ where: `${segLabel} 第${ci + 1}镜`, msg: `外观越界「${h.hit}」：本镜可用词表里没有它${alt ? `（上游同义词：${alt}）` : ''}，需先写进 cast 的 image.prompt` });
+        }
+        for (const id of cut.props || []) {
+          if (!artProps.has(id)) warns.push({ where: `${segLabel} 第${ci + 1}镜`, msg: `道具 ${id} 未在 art.json 的 props 中声明` });
+        }
+      }
+      // 段级 H3 提示词一镜写多人，可用词表取全段并集
+      const segAllow = (seg.cuts || []).map((c) => allowTextOf(c, castMap, art)).join('\n');
+      for (const h of scanGroups(seg.h3Prompt || '', segAllow)) {
+        const prop = propForGroup(h.group, art);
+        warns.push({ where: segLabel, msg: prop ? `道具未声明：H3 提示词提到「${h.hit}」，但段内没有分镜挂 ${prop}` : `外观越界「${h.hit}」（h3Prompt）：全段可用词表里没有它，需先写进 cast 的 image.prompt` });
+      }
+    }
+  }
+
+  return { diffs, warns, blockers, stat };
+}
+
+function renderAlignReport({ title, diffs, warns, blockers, stat }) {
+  const L = [];
+  L.push(`# ${title} 分镜对齐报告`, '');
+  L.push(`- 生成时间：${new Date().toISOString().slice(0, 19).replace('T', ' ')}`);
+  L.push(`- 检查范围：${stat.segCount} 段 / ${stat.cutCount} 镜`);
+  L.push(`- 自动纠偏 ${diffs.length} 处；需人改 ${warns.length} 条；改不了 ${blockers.length} 条`, '');
+  L.push('## 自动纠偏', '');
+  if (!diffs.length) L.push('无', '');
+  else {
+    L.push('| 位置 | 类型 | 原引用 | 改为 |', '| --- | --- | --- | --- |');
+    for (const d of diffs) L.push(`| ${d.where} | ${d.type} | \`${d.from}\` | \`${d.to}\` |`);
+    L.push('');
+  }
+  L.push('## 需人改（只标红，不改创作）', '');
+  if (!warns.length) L.push('无', '');
+  else for (const w of warns) L.push(`- ${w.where}：${w.msg}`);
+  L.push('');
+  L.push('## 改不了（引用上游不存在的编号）', '');
+  if (!blockers.length) L.push('无', '');
+  else for (const b of blockers) L.push(`- ${b.where}：${b.msg}`);
+  L.push('');
+  return L.join('\n');
+}
+
+function cmdAlign(rest) {
+  const file = rest[0];
+  if (!file) throw new Error('用法：align <storyboard.json> --script <s.json> --cast <c.json> --art <a.json> [--out <path>] [--apply]');
+  const need = ['--script', '--cast', '--art'].filter((f) => !flag(rest, f));
+  if (need.length) throw new Error(`align 缺少必要参数：${need.join(' ')}`);
+  const board = readJson(file);
+  const ctx = {
+    script: readJson(flag(rest, '--script')),
+    cast: readJson(flag(rest, '--cast')),
+    art: readJson(flag(rest, '--art')),
+  };
+  const res = alignBoard(board, ctx);
+  const apply = rest.includes('--apply');
+  const src = resolve(file);
+  const outPath = apply ? src : resolve(flag(rest, '--out') || join(dirname(src), `${basename(src, '.json').replace(/\.aligned$/, '')}.aligned.json`));
+  writeFileSync(outPath, `${JSON.stringify(board, null, 2)}\n`, 'utf8');
+  const title = board.title || board.drama || basename(dirname(src));
+  const reportPath = join(dirname(outPath), 'align-report.md');
+  writeFileSync(reportPath, renderAlignReport({ title, ...res }), 'utf8');
+
+  console.log(`align：${res.stat.segCount} 段 / ${res.stat.cutCount} 镜`);
+  console.log(`自动纠偏 ${res.diffs.length} 处｜需人改 ${res.warns.length} 条｜改不了 ${res.blockers.length} 条`);
+  for (const d of res.diffs.slice(0, 20)) console.log(`  ✓ ${d.where} ${d.type}：${d.from} → ${d.to}`);
+  if (res.diffs.length > 20) console.log(`  … 其余 ${res.diffs.length - 20} 处见报告`);
+  for (const b of res.blockers.slice(0, 20)) console.log(`  ✗ ${b.where}：${b.msg}`);
+  for (const w of res.warns.slice(0, 20)) console.log(`  ! ${w.where}：${w.msg}`);
+  console.log(`已写入 ${outPath}`);
+  console.log(`已写入 ${reportPath}`);
+  if (res.blockers.length) process.exitCode = 1;
+}
+
 const USAGE = `novel-storyboard.mjs — novel-storyboard skill 的确定性工具（分镜）
 
   seed <script.json> [--eps 1-3]              从剧本预填节拍工作底稿（打印到 stdout）
@@ -2168,6 +2392,12 @@ const USAGE = `novel-storyboard.mjs — novel-storyboard skill 的确定性工�
   stats                                       读当前目录的 .gates.jsonl，汇总哪道门最常响、
                                               哪道门从没响过（validate/checkup 会自动累积）
   slug <name>                                 剧名转安全文件名
+
+align <sb.json> --script <s.json>             按上游把分镜里的引用纠偏（只改引用，不改创作）
+      --cast <c.json> --art <a.json>          自动改：场景 id 错位／场景名不符／场景锚缺失／
+        [--out <path>] [--apply]              角色锚定图名字不符；只标红：外观词越界、道具未声明；
+                                              只报错：引用上游不存在的编号。默认写 <剧名>-storyboard.aligned.json
+                                              + align-report.md（与输入同目录）；--apply 原地写回
 
 validate 与 checkup 每次都会把门的结果追加到当前目录的 .gates.jsonl。
 积累几十次之后跑 stats，就知道模型最常违反哪条规则——那条规则的措辞该改。
@@ -2477,6 +2707,11 @@ function main(argv) {
       console.log(`从没响过的门（${s.silent.length} / ${allGates.length}）——可能是死门，也可能规则已经被模型内化：`);
       console.log('  ' + s.silent.join(' / '));
     }
+    return;
+  }
+
+  if (cmd === 'align') {
+    cmdAlign(rest);
     return;
   }
 

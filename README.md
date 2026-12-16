@@ -220,6 +220,7 @@ git clone https://github.com/languoxing/duanju-skills.git
 - 全链跑完必须产出 6 份报告预览：outline / characters / art / script / staging / storyboard，
   路径见 §2，汇报时逐个给出路径，不得只给 JSON 或一段摘要。
 - `node scripts/report-gate.mjs <项目根>` 必须全绿，未绿视为未跑完。
+- `node scripts/cross-check.mjs <项目根>` 必须全绿，未绿视为未跑完：报告齐不等于内容对，跨文件的角色编号、场景名、外观词、道具声明要在这一步对齐。`make-reports` 出完 6 份报告后会依次跑这两道闸门。
 - `.work/` 任何情况都不交付。
 
 ## 5. 读路径规则（脚本必须双向兼容）

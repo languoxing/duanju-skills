@@ -43,6 +43,26 @@ metadata:
 > 全链路顺序与进位规则见仓库根 `README.md`：**上一步 `validate` 全绿才开下一步**。
 > **输出契约（强制）**：本环节产物只落 `<项目根>/06-storyboard/`，文件名 `<剧名>-storyboard.json` / `<剧名>-分镜表.md` / `storyboard-report.html` / `assets-map.json` / `prompts/`；中间件（seed / roster / eps / merged / summary / 调试快照）一律进 `<项目根>/.work/`，不对外声明。`<项目根>` = `<交付根>/<剧名>/`，**一个剧一个项目根，不按试验批次另建目录**。完整规则见仓库根 `README.md`。
 
+### 向上游对齐（强制）
+
+分镜是链路最后一步，**不产生新事实，只引用上游事实**。写任何字段前先读上游：
+
+1. **人物外观只许取词，不许新造。**
+   写 `frame` 前先读 `cast.characters[].image.prompt`，人物身上的服装、发型、随身物只能使用该提示词里已经出现过的词。上游没写的，分镜不能写。不确定就不写外观，交给 `firstFrameRef` 指向的锚定图决定。
+2. **`firstFrameRef` 必须逐字拼装，禁止简写。**
+   先按 `segment.sceneIndex` 找到 `script.episodes[ep].scenes[sceneIndex-1].sceneId`，再取 `art.scenes[]` 中同 id 的 `name`，拼成 `<id>_<name>_场景资产.png`。名字逐字照抄，`船舱` 与 `船上` 是两个名字。角色锚定图同理：`<C编号>_<cast.name>_锚定图.png`。
+3. **每段至少一镜挂本场场景资产。**
+   选该段景别最宽的一镜（大远景 > 全景 > 中景 > 近景 > 特写），挂本场场景资产；其余镜头挂角色锚定图。禁止挂非本场的场景资产。
+
+写完跑 `node {baseDir}/../scripts/cross-check.mjs <项目根>`，未绿不得交付。已有历史分镜可用 `align` 子命令批量纠偏：
+
+```bash
+node {baseDir}/scripts/novel-storyboard.mjs align <storyboard.json> \
+  --script <script.json> --cast <cast.json> --art <art.json> [--out <path>] [--apply]
+```
+
+场景 id 错位／场景名不符／场景锚缺失／角色锚定图名字不符会被自动改；外观词越界与道具未声明只标红，需人改；引用上游不存在的编号只报错。
+
 给 AI 短剧出**分镜**——管线里第一个直接面对视频模型的层。**前提刻在骨子里：镜头是生成出来的，多切一镜的成本几乎为零**，所以这里不心疼镜头数量，上限只有一个：视频模型单段生成的时长（默认 15 秒）。
 
 **核心机制：镜头认领节拍。** 每个镜头声明它覆盖剧本某场的哪几个连续节拍（`sceneIndex` + `beats: [起, 止]`），镜头不许跨场次——换景必换镜。这让分镜和剧本的关系变成可机械对账的：
@@ -132,6 +152,14 @@ node {baseDir}/scripts/novel-storyboard.mjs validate <storyboard.json> \
 ```
 
 18 道质量门全是代码：节拍全覆盖（分镜级，恰好一次、按顺序、连续）、段 0 < 总秒 ≤ 15、**每切 2–5 秒**、台词装得进分镜、每集总时长在剧本目标 ±15% 内、同框 ≤ 3 人（超了必须带拆解说明）、段号 E01-01 格式连号、中文景别词在分镜图提示词里、运镜用 H3 词表且在自己的 [Shot k] 段落里、**H3 对齐指令由分镜结构推导逐字对账 + 切点时刻逐个对**、**认领台词逐字进 `<d>` 块**、**提示词语言与 promptLang 一致**（双向查：中文写成英文、英文混进中文都拦）、分镜图提示词中文非空、**视频提示词不含角色名**（H3 正文不分语言、Seedance 镜头正文都查；分镜图提示词直呼其名放行）、**构图量化字段齐全**、**Seedance 镜头正文合规**（中文非空，不写时间、镜头编号、图片引用和协议符号）、场次/人物/道具对账剧本、**镜头配方对账**（可选门，见下）；外加叙事功能驱动五门——`shot-function` 每切必须有合法叙事功能、`camera-move` 运镜 1–2 个且在 150 库内、`vfx-layer` 特效 0–2 层且不越层不误用转场、`shot-hook` 每切有结尾状态与声音钩子、`ep-mix` 单集功能配比不塌。
+
+**跨文件一致性另跑一道**（`validate` 只管分镜自身，管不到分镜引用的上游事实是否真实存在）：
+
+```bash
+node {baseDir}/../scripts/cross-check.mjs <项目根>
+```
+
+11 项检查：上游四件套齐全、cast 编号映射可建、剧本/分镜出现的 C 编号 ⊆ cast（`VO` 白名单）、`firstFrameRef` 三段式、名字与 `cast.name` / `art.scenes[].name` 逐字一致、`sceneIndex` → 剧本 `sceneId` 且同源、每段至少一镜挂本场场景资产、本段不引用非本场场景资产、外观词命中词典后必须在本镜可用词表内、`cut.props` 的 P 编号存在于 `art.props`、`frame` 提到道具名但 props 未声明。有 error 就 exit 1，未绿不得交付。
 
 结构检查还会校验可选的 `aspectRatio`：只接受 `16:9` 或 `9:16`。它属于 storyboard.json 合同检查，不另算质量门。
 

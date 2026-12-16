@@ -66,6 +66,18 @@ for (const s of STAGES) {
 
 if (!only) {
   console.log('\n--- 闸门 ---');
-  execFileSync(process.execPath, [path.join(REPO, 'scripts', 'report-gate.mjs'), root], { stdio: 'inherit' });
+  // 报告先全部落盘，再过闸门：报告是给人看的，跨文件引用没对齐不该让人连报告都拿不到。
+  // 但闸门顺序是「先报告齐 → 再跨文件一致性」，后者不过时退出码非 0，交付流程必须停。
+  try {
+    execFileSync(process.execPath, [path.join(REPO, 'scripts', 'report-gate.mjs'), root], { stdio: 'inherit' });
+  } catch {
+    bad++;
+  }
+  console.log('\n--- 跨文件引用一致性 ---');
+  try {
+    execFileSync(process.execPath, [path.join(REPO, 'scripts', 'cross-check.mjs'), root], { stdio: 'inherit' });
+  } catch {
+    bad++;
+  }
 }
 process.exit(bad ? 1 : 0);
