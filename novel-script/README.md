@@ -91,10 +91,12 @@ node scripts/novel-script.mjs slug "渡口"                         # 安全文�
 SKILL.md                 给 agent 读的工作流
 scripts/
   novel-script.mjs       seed / validate / checkup / render / slug
-  selftest.mjs           154 项断言，不调模型
+  selftest.mjs           157 项断言，不调模型
 references/
   schema.md              script.json 结构 + 时长折算规则
+  script-rules.md        剧本口径：数学一层（语速/时长/单句字数）+ 手感一层（前 3 秒进场、信息差、10-40-10 三段、付费卡点触发器、台词去书面化）
   script-pass.md         写戏：硬规则、手感规则、常见病
+  rewrite-pass.md        改戏：现成剧本的【问题诊断】→【优化策略】→【优化后剧本】三段式，五维体检表 + 七项 AI 感清单
   report-style.md        报告的设计约定
 examples/
   渡口-script.json        《渡口》全 6 集完整剧本（每集冷开场兑现钩子），全部质量门通过，也是自测夹具
