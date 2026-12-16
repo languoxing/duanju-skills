@@ -1,0 +1,5915 @@
+{
+ "meta": {
+  "version": "3.1.0",
+  "source": "150种运镜方式.txt / 150个画面特效.txt（V2 四拍定位修复版）",
+  "movesTotal": 150,
+  "fxTotal": 150,
+  "rule": "每镜 camera_move 1–2 个；vfx 0–2 层，氛围类与爆点类各最多 1 层；转场类只用于转场镜 条目只以名称标识，分镜里禁止写编号或序号。 四拍口径：15 秒一个单元按 3.75/7.5/11.25/15 切四拍；主运镜承拍起收拍停；爆点只落收拍或转拍末；转场类禁入起拍承拍。",
+  "naming": "所有运镜与特效只按名称引用（如 slow push in、dust motes in light）；不要写序号、编号或「第 35 条」这类定位，模型按名字取词即可。",
+  "beats": {
+   "axis": [
+    3.75,
+    7.5,
+    11.25,
+    15
+   ],
+   "names": [
+    "起拍",
+    "承拍",
+    "转拍",
+    "收拍"
+   ],
+   "unit": "15 秒是一个生成单元，四拍是同一镜内的四段节拍，不是四次硬切",
+   "perBeat": "每拍四件套＝动作＋运镜＋特效＋拍末状态"
+  },
+  "moveSlotLegend": {
+   "主运镜": "主力位移，承拍起、收拍停，单镜只一个方向",
+   "组合": "一镜内两段动作接续，起拍或承拍内做完",
+   "机位属性": "写进景别·机位字段，不占运镜额度，不进位移",
+   "焦点辅助": "只放转拍，机位不动只变焦点",
+   "节奏": "配合承拍加速、转拍减速，整镜只变速一次",
+   "转场": "只用于镜与镜之间，不进分镜正文",
+   "结构": "镜头结构类型，不参与时长与位移"
+  },
+  "fxTierLegend": {
+   "氛围": "起拍建立、承拍保持、转拍可换，收拍让位爆点",
+   "光学": "全镜贯穿，不占 2 层额度",
+   "风格": "整镜统一覆写，不与局部特效混用",
+   "转场": "只放收拍末或镜间，起拍承拍禁用",
+   "爆点": "只放收拍或转拍末，同一时间仅 1 层"
+  },
+  "beatRules": {
+   "move": [
+    "主运镜只给一个方向",
+    "承拍起、收拍停，不在四拍里反复改方向",
+    "转拍只做焦点或速度变化，不换第二个大运镜",
+    "单镜运镜动作 1–2 个"
+   ],
+   "fx": [
+    "同一时间特效不超过 2 层",
+    "爆点只放收拍或转拍末",
+    "转场类禁入起拍与承拍"
+   ]
+  }
+ },
+ "moves150": [
+  {
+   "name": "固定镜头",
+   "en": "static shot / locked-off camera",
+   "use": "对话、冷静叙事",
+   "cat": "a",
+   "catName": "基础运镜动作",
+   "role": [
+    "dialogue",
+    "emotion"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "主运镜",
+   "slotKey": "main",
+   "beat": "承拍（3.75s）起、收拍（11.25s）停；只给一个方向，写清起点景别→落点景别"
+  },
+  {
+   "name": "缓慢推近",
+   "en": "slow push in",
+   "use": "累积紧张、聚焦细节",
+   "cat": "a",
+   "catName": "基础运镜动作",
+   "role": [
+    "emotion",
+    "entrance"
+   ],
+   "enum": "Push In",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "主运镜",
+   "slotKey": "main",
+   "beat": "承拍（3.75s）起、收拍（11.25s）停；只给一个方向，写清起点景别→落点景别"
+  },
+  {
+   "name": "快速推近",
+   "en": "fast push in",
+   "use": "强调、冲击",
+   "cat": "a",
+   "catName": "基础运镜动作",
+   "role": [
+    "punch"
+   ],
+   "enum": "Push In",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "主运镜",
+   "slotKey": "main",
+   "beat": "承拍（3.75s）起、收拍（11.25s）停；只给一个方向，写清起点景别→落点景别"
+  },
+  {
+   "name": "推至特写",
+   "en": "push in to close-up",
+   "use": "情绪落点",
+   "cat": "a",
+   "catName": "基础运镜动作",
+   "role": [
+    "emotion",
+    "reveal"
+   ],
+   "enum": "Push In",
+   "sizes": [
+    "close",
+    "medium"
+   ],
+   "slot": "主运镜",
+   "slotKey": "main",
+   "beat": "承拍（3.75s）起、收拍（11.25s）停；只给一个方向，写清起点景别→落点景别"
+  },
+  {
+   "name": "缓慢拉远",
+   "en": "slow pull out",
+   "use": "揭示环境、收尾释放",
+   "cat": "a",
+   "catName": "基础运镜动作",
+   "role": [
+    "cliff",
+    "reveal"
+   ],
+   "enum": "Pull Out",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "主运镜",
+   "slotKey": "main",
+   "beat": "承拍（3.75s）起、收拍（11.25s）停；只给一个方向，写清起点景别→落点景别"
+  },
+  {
+   "name": "后拉至全景",
+   "en": "pull back to wide shot",
+   "use": "收束、释放信息",
+   "cat": "a",
+   "catName": "基础运镜动作",
+   "role": [
+    "reveal",
+    "cliff"
+   ],
+   "enum": "Pull Out",
+   "sizes": [
+    "extreme-wide",
+    "wide"
+   ],
+   "slot": "主运镜",
+   "slotKey": "main",
+   "beat": "承拍（3.75s）起、收拍（11.25s）停；只给一个方向，写清起点景别→落点景别"
+  },
+  {
+   "name": "水平左摇",
+   "en": "pan left",
+   "use": "追踪横向移动、展空间",
+   "cat": "a",
+   "catName": "基础运镜动作",
+   "role": [
+    "reveal"
+   ],
+   "enum": "Pan Right",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "主运镜",
+   "slotKey": "main",
+   "beat": "承拍（3.75s）起、收拍（11.25s）停；只给一个方向，写清起点景别→落点景别"
+  },
+  {
+   "name": "水平右摇",
+   "en": "pan right",
+   "use": "同上",
+   "cat": "a",
+   "catName": "基础运镜动作",
+   "role": [
+    "reveal"
+   ],
+   "enum": "Pan Right",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "主运镜",
+   "slotKey": "main",
+   "beat": "承拍（3.75s）起、收拍（11.25s）停；只给一个方向，写清起点景别→落点景别"
+  },
+  {
+   "name": "右摇 90 度",
+   "en": "pan right 90 degrees",
+   "use": "空间揭示",
+   "cat": "a",
+   "catName": "基础运镜动作",
+   "role": [
+    "reveal"
+   ],
+   "enum": "Pan Right",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "主运镜",
+   "slotKey": "main",
+   "beat": "承拍（3.75s）起、收拍（11.25s）停；只给一个方向，写清起点景别→落点景别"
+  },
+  {
+   "name": "上摇",
+   "en": "tilt up",
+   "use": "仰拍力量感、揭示上方",
+   "cat": "a",
+   "catName": "基础运镜动作",
+   "role": [
+    "reveal"
+   ],
+   "enum": "Tilt Up",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "主运镜",
+   "slotKey": "main",
+   "beat": "承拍（3.75s）起、收拍（11.25s）停；只给一个方向，写清起点景别→落点景别"
+  },
+  {
+   "name": "下摇",
+   "en": "tilt down",
+   "use": "俯拍脆弱、揭示下方",
+   "cat": "a",
+   "catName": "基础运镜动作",
+   "role": [
+    "reveal"
+   ],
+   "enum": "Tilt Down",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "主运镜",
+   "slotKey": "main",
+   "beat": "承拍（3.75s）起、收拍（11.25s）停；只给一个方向，写清起点景别→落点景别"
+  },
+  {
+   "name": "向左横移",
+   "en": "truck left",
+   "use": "展示并列元素",
+   "cat": "a",
+   "catName": "基础运镜动作",
+   "role": [
+    "dialogue"
+   ],
+   "enum": "Truck Left",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "主运镜",
+   "slotKey": "main",
+   "beat": "承拍（3.75s）起、收拍（11.25s）停；只给一个方向，写清起点景别→落点景别"
+  },
+  {
+   "name": "向右横移",
+   "en": "truck right",
+   "use": "同上",
+   "cat": "a",
+   "catName": "基础运镜动作",
+   "role": [
+    "dialogue"
+   ],
+   "enum": "Truck Right",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "主运镜",
+   "slotKey": "main",
+   "beat": "承拍（3.75s）起、收拍（11.25s）停；只给一个方向，写清起点景别→落点景别"
+  },
+  {
+   "name": "升降平移（上）",
+   "en": "pedestal up",
+   "use": "跟随角色起立",
+   "cat": "a",
+   "catName": "基础运镜动作",
+   "role": [
+    "entrance"
+   ],
+   "enum": "Pedestal Up",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "主运镜",
+   "slotKey": "main",
+   "beat": "承拍（3.75s）起、收拍（11.25s）停；只给一个方向，写清起点景别→落点景别"
+  },
+  {
+   "name": "升降平移（下）",
+   "en": "pedestal down",
+   "use": "跟随角色坐下",
+   "cat": "a",
+   "catName": "基础运镜动作",
+   "role": [
+    "cliff"
+   ],
+   "enum": "Pedestal Down",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "主运镜",
+   "slotKey": "main",
+   "beat": "承拍（3.75s）起、收拍（11.25s）停；只给一个方向，写清起点景别→落点景别"
+  },
+  {
+   "name": "摇臂升",
+   "en": "crane up",
+   "use": "宏大揭示",
+   "cat": "a",
+   "catName": "基础运镜动作",
+   "role": [
+    "establish",
+    "reveal"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "主运镜",
+   "slotKey": "main",
+   "beat": "承拍（3.75s）起、收拍（11.25s）停；只给一个方向，写清起点景别→落点景别"
+  },
+  {
+   "name": "摇臂降",
+   "en": "crane down",
+   "use": "逐渐逼近",
+   "cat": "a",
+   "catName": "基础运镜动作",
+   "role": [
+    "reveal",
+    "cliff"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "主运镜",
+   "slotKey": "main",
+   "beat": "承拍（3.75s）起、收拍（11.25s）停；只给一个方向，写清起点景别→落点景别"
+  },
+  {
+   "name": "环绕",
+   "en": "orbit / arc shot",
+   "use": "展示全貌、仪式感",
+   "cat": "a",
+   "catName": "基础运镜动作",
+   "role": [
+    "entrance"
+   ],
+   "enum": "Arc Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "主运镜",
+   "slotKey": "main",
+   "beat": "承拍（3.75s）起、收拍（11.25s）停；只给一个方向，写清起点景别→落点景别"
+  },
+  {
+   "name": "半圈环绕",
+   "en": "half orbit",
+   "use": "立体展示主体",
+   "cat": "a",
+   "catName": "基础运镜动作",
+   "role": [
+    "entrance"
+   ],
+   "enum": "Arc Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "主运镜",
+   "slotKey": "main",
+   "beat": "承拍（3.75s）起、收拍（11.25s）停；只给一个方向，写清起点景别→落点景别"
+  },
+  {
+   "name": "轻微环绕",
+   "en": "subtle orbit",
+   "use": "产品/人物展示，更稳",
+   "cat": "a",
+   "catName": "基础运镜动作",
+   "role": [
+    "dialogue",
+    "entrance"
+   ],
+   "enum": "Arc Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "主运镜",
+   "slotKey": "main",
+   "beat": "承拍（3.75s）起、收拍（11.25s）停；只给一个方向，写清起点景别→落点景别"
+  },
+  {
+   "name": "跟拍",
+   "en": "tracking shot",
+   "use": "保持焦点 + 速度感",
+   "cat": "a",
+   "catName": "基础运镜动作",
+   "role": [
+    "chase"
+   ],
+   "enum": "Tracking Shot",
+   "sizes": [
+    "wide",
+    "medium"
+   ],
+   "slot": "主运镜",
+   "slotKey": "main",
+   "beat": "承拍（3.75s）起、收拍（11.25s）停；只给一个方向，写清起点景别→落点景别"
+  },
+  {
+   "name": "侧面跟拍",
+   "en": "side tracking shot",
+   "use": "动作全貌",
+   "cat": "a",
+   "catName": "基础运镜动作",
+   "role": [
+    "chase"
+   ],
+   "enum": "Tracking Shot",
+   "sizes": [
+    "wide",
+    "medium"
+   ],
+   "slot": "主运镜",
+   "slotKey": "main",
+   "beat": "承拍（3.75s）起、收拍（11.25s）停；只给一个方向，写清起点景别→落点景别"
+  },
+  {
+   "name": "稳定跟拍",
+   "en": "steady tracking shot",
+   "use": "沉浸感",
+   "cat": "a",
+   "catName": "基础运镜动作",
+   "role": [
+    "chase"
+   ],
+   "enum": "Tracking Shot",
+   "sizes": [
+    "wide",
+    "medium"
+   ],
+   "slot": "主运镜",
+   "slotKey": "main",
+   "beat": "承拍（3.75s）起、收拍（11.25s）停；只给一个方向，写清起点景别→落点景别"
+  },
+  {
+   "name": "手持跟拍",
+   "en": "handheld follow",
+   "use": "纪实、混乱、追逐",
+   "cat": "a",
+   "catName": "基础运镜动作",
+   "role": [
+    "chase",
+    "punch"
+   ],
+   "enum": "Tracking Shot",
+   "sizes": [
+    "wide",
+    "medium"
+   ],
+   "slot": "主运镜",
+   "slotKey": "main",
+   "beat": "承拍（3.75s）起、收拍（11.25s）停；只给一个方向，写清起点景别→落点景别"
+  },
+  {
+   "name": "航拍",
+   "en": "aerial shot",
+   "use": "俯瞰、建立空间",
+   "cat": "a",
+   "catName": "基础运镜动作",
+   "role": [
+    "establish"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "extreme-wide",
+    "wide"
+   ],
+   "slot": "主运镜",
+   "slotKey": "main",
+   "beat": "承拍（3.75s）起、收拍（11.25s）停；只给一个方向，写清起点景别→落点景别"
+  },
+  {
+   "name": "无人机缓慢上升揭示",
+   "en": "epic drone reveal, slow rise",
+   "use": "从人物到史诗全貌",
+   "cat": "a",
+   "catName": "基础运镜动作",
+   "role": [
+    "establish"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "extreme-wide",
+    "wide"
+   ],
+   "slot": "主运镜",
+   "slotKey": "main",
+   "beat": "承拍（3.75s）起、收拍（11.25s）停；只给一个方向，写清起点景别→落点景别"
+  },
+  {
+   "name": "引导后退跟拍",
+   "en": "leading shot, camera retreating ahead",
+   "use": "旅程感、未知前方",
+   "cat": "a",
+   "catName": "基础运镜动作",
+   "role": [
+    "cliff"
+   ],
+   "enum": "Pull Out",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "主运镜",
+   "slotKey": "main",
+   "beat": "承拍（3.75s）起、收拍（11.25s）停；只给一个方向，写清起点景别→落点景别"
+  },
+  {
+   "name": "背影跟随",
+   "en": "following shot from behind",
+   "use": "前进、探索、宿命感",
+   "cat": "a",
+   "catName": "基础运镜动作",
+   "role": [
+    "cliff",
+    "entrance"
+   ],
+   "enum": "Tracking Shot",
+   "sizes": [
+    "wide",
+    "medium"
+   ],
+   "slot": "主运镜",
+   "slotKey": "main",
+   "beat": "承拍（3.75s）起、收拍（11.25s）停；只给一个方向，写清起点景别→落点景别"
+  },
+  {
+   "name": "低角度贴地跟随",
+   "en": "low angle follow, near ground",
+   "use": "奔跑/车辆速度压迫",
+   "cat": "a",
+   "catName": "基础运镜动作",
+   "role": [
+    "chase"
+   ],
+   "enum": "Tracking Shot",
+   "sizes": [
+    "wide",
+    "medium"
+   ],
+   "slot": "主运镜",
+   "slotKey": "main",
+   "beat": "承拍（3.75s）起、收拍（11.25s）停；只给一个方向，写清起点景别→落点景别"
+  },
+  {
+   "name": "长焦压迫跟随",
+   "en": "long lens follow, 200mm",
+   "use": "追击幽闭感",
+   "cat": "a",
+   "catName": "基础运镜动作",
+   "role": [
+    "chase"
+   ],
+   "enum": "Tracking Shot",
+   "sizes": [
+    "wide",
+    "medium"
+   ],
+   "slot": "主运镜",
+   "slotKey": "main",
+   "beat": "承拍（3.75s）起、收拍（11.25s）停；只给一个方向，写清起点景别→落点景别"
+  },
+  {
+   "name": "遮挡揭示/穿梭",
+   "en": "reveal through obstacle",
+   "use": "穿越树丛/门框/人群后揭示",
+   "cat": "a",
+   "catName": "基础运镜动作",
+   "role": [
+    "reveal"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "主运镜",
+   "slotKey": "main",
+   "beat": "承拍（3.75s）起、收拍（11.25s）停；只给一个方向，写清起点景别→落点景别"
+  },
+  {
+   "name": "移动环绕",
+   "en": "orbit follow, circling while moving",
+   "use": "运动主体同步环绕",
+   "cat": "a",
+   "catName": "基础运镜动作",
+   "role": [
+    "entrance",
+    "chase"
+   ],
+   "enum": "Arc Shot",
+   "sizes": [
+    "wide",
+    "medium"
+   ],
+   "slot": "主运镜",
+   "slotKey": "main",
+   "beat": "承拍（3.75s）起、收拍（11.25s）停；只给一个方向，写清起点景别→落点景别"
+  },
+  {
+   "name": "变焦推进",
+   "en": "zoom in",
+   "use": "机位不动、焦距变化",
+   "cat": "a",
+   "catName": "基础运镜动作",
+   "role": [
+    "dialogue"
+   ],
+   "enum": "Push In",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "主运镜",
+   "slotKey": "main",
+   "beat": "承拍（3.75s）起、收拍（11.25s）停；只给一个方向，写清起点景别→落点景别"
+  },
+  {
+   "name": "变焦拉远",
+   "en": "zoom out",
+   "use": "快速拉开距离",
+   "cat": "a",
+   "catName": "基础运镜动作",
+   "role": [
+    "reveal"
+   ],
+   "enum": "Pull Out",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "主运镜",
+   "slotKey": "main",
+   "beat": "承拍（3.75s）起、收拍（11.25s）停；只给一个方向，写清起点景别→落点景别"
+  },
+  {
+   "name": "滚动横滚",
+   "en": "roll / barrel roll",
+   "use": "倾斜、不安、能量感",
+   "cat": "a",
+   "catName": "基础运镜动作",
+   "role": [
+    "twist"
+   ],
+   "enum": "Roll Clockwise",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "主运镜",
+   "slotKey": "main",
+   "beat": "承拍（3.75s）起、收拍（11.25s）停；只给一个方向，写清起点景别→落点景别"
+  },
+  {
+   "name": "推+摇",
+   "en": "push + pan",
+   "use": "靠近同时水平旋转",
+   "cat": "b",
+   "catName": "组合/复合运镜",
+   "role": [
+    "emotion",
+    "reveal"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "组合",
+   "slotKey": "combo",
+   "beat": "起拍或承拍内一次做完，不跨拍拉长；单镜只叠一次，禁再加第二个主运镜"
+  },
+  {
+   "name": "跟+升",
+   "en": "track + crane",
+   "use": "跟随同时上升",
+   "cat": "b",
+   "catName": "组合/复合运镜",
+   "role": [
+    "reveal"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "组合",
+   "slotKey": "combo",
+   "beat": "起拍或承拍内一次做完，不跨拍拉长；单镜只叠一次，禁再加第二个主运镜"
+  },
+  {
+   "name": "环+推",
+   "en": "orbit + push in",
+   "use": "环绕同时靠近",
+   "cat": "b",
+   "catName": "组合/复合运镜",
+   "role": [
+    "entrance",
+    "emotion"
+   ],
+   "enum": "Arc Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "组合",
+   "slotKey": "combo",
+   "beat": "起拍或承拍内一次做完，不跨拍拉长；单镜只叠一次，禁再加第二个主运镜"
+  },
+  {
+   "name": "环绕+变焦推近",
+   "en": "orbit + zoom in",
+   "use": "视觉冲击强、产品展示",
+   "cat": "b",
+   "catName": "组合/复合运镜",
+   "role": [
+    "entrance"
+   ],
+   "enum": "Arc Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "组合",
+   "slotKey": "combo",
+   "beat": "起拍或承拍内一次做完，不跨拍拉长；单镜只叠一次，禁再加第二个主运镜"
+  },
+  {
+   "name": "摇臂升+横摇",
+   "en": "crane up + pan",
+   "use": "大气磅礴、开场结尾",
+   "cat": "b",
+   "catName": "组合/复合运镜",
+   "role": [
+    "establish",
+    "reveal"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "组合",
+   "slotKey": "combo",
+   "beat": "起拍或承拍内一次做完，不跨拍拉长；单镜只叠一次，禁再加第二个主运镜"
+  },
+  {
+   "name": "后拉+摇臂升",
+   "en": "dolly back + crane up",
+   "use": "逐渐揭示宏大场景",
+   "cat": "b",
+   "catName": "组合/复合运镜",
+   "role": [
+    "establish",
+    "emotion",
+    "reveal"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "组合",
+   "slotKey": "combo",
+   "beat": "起拍或承拍内一次做完，不跨拍拉长；单镜只叠一次，禁再加第二个主运镜"
+  },
+  {
+   "name": "弧形 180°+微推",
+   "en": "arc 180° + subtle zoom in",
+   "use": "情绪转折点",
+   "cat": "b",
+   "catName": "组合/复合运镜",
+   "role": [
+    "emotion",
+    "reveal"
+   ],
+   "enum": "Push In",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "组合",
+   "slotKey": "combo",
+   "beat": "起拍或承拍内一次做完，不跨拍拉长；单镜只叠一次，禁再加第二个主运镜"
+  },
+  {
+   "name": "跟拍+手持晃动",
+   "en": "tracking + handheld shake",
+   "use": "紧张追逐",
+   "cat": "b",
+   "catName": "组合/复合运镜",
+   "role": [
+    "twist",
+    "chase"
+   ],
+   "enum": "Tracking Shot",
+   "sizes": [
+    "wide",
+    "medium"
+   ],
+   "slot": "组合",
+   "slotKey": "combo",
+   "beat": "起拍或承拍内一次做完，不跨拍拉长；单镜只叠一次，禁再加第二个主运镜"
+  },
+  {
+   "name": "升降+横摇",
+   "en": "crane + pan",
+   "use": "模拟航拍效果",
+   "cat": "b",
+   "catName": "组合/复合运镜",
+   "role": [
+    "reveal"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "组合",
+   "slotKey": "combo",
+   "beat": "起拍或承拍内一次做完，不跨拍拉长；单镜只叠一次，禁再加第二个主运镜"
+  },
+  {
+   "name": "推近→环绕→拉远",
+   "en": "push in → orbit → pull out",
+   "use": "产品类最稳结构",
+   "cat": "b",
+   "catName": "组合/复合运镜",
+   "role": [
+    "emotion",
+    "reveal"
+   ],
+   "enum": "Arc Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "组合",
+   "slotKey": "combo",
+   "beat": "起拍或承拍内一次做完，不跨拍拉长；单镜只叠一次，禁再加第二个主运镜"
+  },
+  {
+   "name": "先特写→再拉远",
+   "en": "close-up → pull back",
+   "use": "悬念揭示",
+   "cat": "b",
+   "catName": "组合/复合运镜",
+   "role": [
+    "reveal"
+   ],
+   "enum": "Pull Out",
+   "sizes": [
+    "close",
+    "medium"
+   ],
+   "slot": "组合",
+   "slotKey": "combo",
+   "beat": "起拍或承拍内一次做完，不跨拍拉长；单镜只叠一次，禁再加第二个主运镜"
+  },
+  {
+   "name": "跟拍+环绕到正面",
+   "en": "tracking + orbit to front",
+   "use": "自然视角转换",
+   "cat": "b",
+   "catName": "组合/复合运镜",
+   "role": [
+    "entrance",
+    "chase"
+   ],
+   "enum": "Arc Shot",
+   "sizes": [
+    "wide",
+    "medium"
+   ],
+   "slot": "组合",
+   "slotKey": "combo",
+   "beat": "起拍或承拍内一次做完，不跨拍拉长；单镜只叠一次，禁再加第二个主运镜"
+  },
+  {
+   "name": "低角度仰拍+推",
+   "en": "low angle + push",
+   "use": "英雄感、气势",
+   "cat": "b",
+   "catName": "组合/复合运镜",
+   "role": [
+    "entrance",
+    "punch"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "wide",
+    "medium"
+   ],
+   "slot": "组合",
+   "slotKey": "combo",
+   "beat": "起拍或承拍内一次做完，不跨拍拉长；单镜只叠一次，禁再加第二个主运镜"
+  },
+  {
+   "name": "主观视角+跟拍",
+   "en": "POV + tracking",
+   "use": "第一人称沉浸",
+   "cat": "b",
+   "catName": "组合/复合运镜",
+   "role": [
+    "chase"
+   ],
+   "enum": "Tracking Shot",
+   "sizes": [
+    "wide",
+    "medium"
+   ],
+   "slot": "组合",
+   "slotKey": "combo",
+   "beat": "起拍或承拍内一次做完，不跨拍拉长；单镜只叠一次，禁再加第二个主运镜"
+  },
+  {
+   "name": "螺旋环绕",
+   "en": "spiral orbit",
+   "use": "能量爆发类场景",
+   "cat": "b",
+   "catName": "组合/复合运镜",
+   "role": [
+    "entrance"
+   ],
+   "enum": "Arc Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "组合",
+   "slotKey": "combo",
+   "beat": "起拍或承拍内一次做完，不跨拍拉长；单镜只叠一次，禁再加第二个主运镜"
+  },
+  {
+   "name": "环绕+拉远",
+   "en": "orbit + pull out",
+   "use": "揭示主体与环境",
+   "cat": "b",
+   "catName": "组合/复合运镜",
+   "role": [
+    "cliff",
+    "reveal"
+   ],
+   "enum": "Arc Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "组合",
+   "slotKey": "combo",
+   "beat": "起拍或承拍内一次做完，不跨拍拉长；单镜只叠一次，禁再加第二个主运镜"
+  },
+  {
+   "name": "横移+推近",
+   "en": "truck + push in",
+   "use": "并列元素中锁定主体",
+   "cat": "b",
+   "catName": "组合/复合运镜",
+   "role": [
+    "emotion",
+    "reveal"
+   ],
+   "enum": "Push In",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "组合",
+   "slotKey": "combo",
+   "beat": "起拍或承拍内一次做完，不跨拍拉长；单镜只叠一次，禁再加第二个主运镜"
+  },
+  {
+   "name": "上摇+拉远",
+   "en": "tilt up + pull out",
+   "use": "从局部到宏大",
+   "cat": "b",
+   "catName": "组合/复合运镜",
+   "role": [
+    "reveal"
+   ],
+   "enum": "Tilt Up",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "组合",
+   "slotKey": "combo",
+   "beat": "起拍或承拍内一次做完，不跨拍拉长；单镜只叠一次，禁再加第二个主运镜"
+  },
+  {
+   "name": "下降+俯拍",
+   "en": "crane down + high angle",
+   "use": "压迫、终结感",
+   "cat": "b",
+   "catName": "组合/复合运镜",
+   "role": [
+    "reveal"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "组合",
+   "slotKey": "combo",
+   "beat": "起拍或承拍内一次做完，不跨拍拉长；单镜只叠一次，禁再加第二个主运镜"
+  },
+  {
+   "name": "手持+快速推近",
+   "en": "handheld + fast push",
+   "use": "惊吓、突发",
+   "cat": "b",
+   "catName": "组合/复合运镜",
+   "role": [
+    "punch"
+   ],
+   "enum": "Push In",
+   "sizes": [
+    "wide",
+    "medium"
+   ],
+   "slot": "组合",
+   "slotKey": "combo",
+   "beat": "起拍或承拍内一次做完，不跨拍拉长；单镜只叠一次，禁再加第二个主运镜"
+  },
+  {
+   "name": "跟拍+速度渐变",
+   "en": "tracking + speed ramp",
+   "use": "追逐节奏变化",
+   "cat": "b",
+   "catName": "组合/复合运镜",
+   "role": [
+    "punch",
+    "chase"
+   ],
+   "enum": "Tracking Shot",
+   "sizes": [
+    "wide",
+    "medium"
+   ],
+   "slot": "组合",
+   "slotKey": "combo",
+   "beat": "起拍或承拍内一次做完，不跨拍拉长；单镜只叠一次，禁再加第二个主运镜"
+  },
+  {
+   "name": "引导后退+拉远",
+   "en": "leading + pull back",
+   "use": "旅程收束",
+   "cat": "b",
+   "catName": "组合/复合运镜",
+   "role": [
+    "reveal"
+   ],
+   "enum": "Pull Out",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "组合",
+   "slotKey": "combo",
+   "beat": "起拍或承拍内一次做完，不跨拍拉长；单镜只叠一次，禁再加第二个主运镜"
+  },
+  {
+   "name": "移动环绕+仰拍",
+   "en": "orbit follow + low angle",
+   "use": "格斗动感包围",
+   "cat": "b",
+   "catName": "组合/复合运镜",
+   "role": [
+    "entrance",
+    "chase"
+   ],
+   "enum": "Arc Shot",
+   "sizes": [
+    "wide",
+    "medium"
+   ],
+   "slot": "组合",
+   "slotKey": "combo",
+   "beat": "起拍或承拍内一次做完，不跨拍拉长；单镜只叠一次，禁再加第二个主运镜"
+  },
+  {
+   "name": "遮挡穿越+推近",
+   "en": "reveal through + push",
+   "use": "发现仪式感",
+   "cat": "b",
+   "catName": "组合/复合运镜",
+   "role": [
+    "reveal"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "组合",
+   "slotKey": "combo",
+   "beat": "起拍或承拍内一次做完，不跨拍拉长；单镜只叠一次，禁再加第二个主运镜"
+  },
+  {
+   "name": "摇臂降+跟拍",
+   "en": "crane down + follow",
+   "use": "从高处落到人物",
+   "cat": "b",
+   "catName": "组合/复合运镜",
+   "role": [
+    "reveal",
+    "chase"
+   ],
+   "enum": "Tracking Shot",
+   "sizes": [
+    "wide",
+    "medium"
+   ],
+   "slot": "组合",
+   "slotKey": "combo",
+   "beat": "起拍或承拍内一次做完，不跨拍拉长；单镜只叠一次，禁再加第二个主运镜"
+  },
+  {
+   "name": "横移+环绕",
+   "en": "truck + orbit",
+   "use": "空间+主体双重展示",
+   "cat": "b",
+   "catName": "组合/复合运镜",
+   "role": [
+    "entrance"
+   ],
+   "enum": "Arc Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "组合",
+   "slotKey": "combo",
+   "beat": "起拍或承拍内一次做完，不跨拍拉长；单镜只叠一次，禁再加第二个主运镜"
+  },
+  {
+   "name": "推+拉（往返）",
+   "en": "push then pull",
+   "use": "呼吸感、强调",
+   "cat": "b",
+   "catName": "组合/复合运镜",
+   "role": [
+    "emotion"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "组合",
+   "slotKey": "combo",
+   "beat": "起拍或承拍内一次做完，不跨拍拉长；单镜只叠一次，禁再加第二个主运镜"
+  },
+  {
+   "name": "升降+跟拍",
+   "en": "pedestal + follow",
+   "use": "上下楼、起坐",
+   "cat": "b",
+   "catName": "组合/复合运镜",
+   "role": [
+    "chase"
+   ],
+   "enum": "Tracking Shot",
+   "sizes": [
+    "wide",
+    "medium"
+   ],
+   "slot": "组合",
+   "slotKey": "combo",
+   "beat": "起拍或承拍内一次做完，不跨拍拉长；单镜只叠一次，禁再加第二个主运镜"
+  },
+  {
+   "name": "变焦+横移",
+   "en": "zoom + truck",
+   "use": "焦点与空间同时变化",
+   "cat": "b",
+   "catName": "组合/复合运镜",
+   "role": [
+    "emotion",
+    "reveal"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "组合",
+   "slotKey": "combo",
+   "beat": "起拍或承拍内一次做完，不跨拍拉长；单镜只叠一次，禁再加第二个主运镜"
+  },
+  {
+   "name": "希区柯克变焦+推轨",
+   "en": "dolly zoom + dolly",
+   "use": "眩晕+逼近",
+   "cat": "b",
+   "catName": "组合/复合运镜",
+   "role": [
+    "emotion"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "组合",
+   "slotKey": "combo",
+   "beat": "起拍或承拍内一次做完，不跨拍拉长；单镜只叠一次，禁再加第二个主运镜"
+  },
+  {
+   "name": "斯坦尼康跟拍",
+   "en": "Steadicam follow",
+   "use": "长镜头、走廊",
+   "cat": "c",
+   "catName": "物理挂载与特种设备",
+   "role": [
+    "chase"
+   ],
+   "enum": "Tracking Shot",
+   "sizes": [
+    "wide",
+    "medium"
+   ],
+   "slot": "主运镜",
+   "slotKey": "main",
+   "beat": "承拍（3.75s）起、收拍（11.25s）停；只给一个方向，写清起点景别→落点景别"
+  },
+  {
+   "name": "云台跟拍",
+   "en": "gimbal tracking",
+   "use": "稳定流畅",
+   "cat": "c",
+   "catName": "物理挂载与特种设备",
+   "role": [
+    "chase"
+   ],
+   "enum": "Tracking Shot",
+   "sizes": [
+    "wide",
+    "medium"
+   ],
+   "slot": "主运镜",
+   "slotKey": "main",
+   "beat": "承拍（3.75s）起、收拍（11.25s）停；只给一个方向，写清起点景别→落点景别"
+  },
+  {
+   "name": "FPV 穿越机",
+   "en": "FPV drone shot",
+   "use": "狭窄空间极速穿梭",
+   "cat": "c",
+   "catName": "物理挂载与特种设备",
+   "role": [
+    "chase",
+    "establish"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "extreme-wide",
+    "wide"
+   ],
+   "slot": "主运镜",
+   "slotKey": "main",
+   "beat": "承拍（3.75s）起、收拍（11.25s）停；只给一个方向，写清起点景别→落点景别"
+  },
+  {
+   "name": "穿越机俯冲",
+   "en": "FPV drone dive",
+   "use": "峡谷、高楼俯冲",
+   "cat": "c",
+   "catName": "物理挂载与特种设备",
+   "role": [
+    "chase",
+    "punch"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "extreme-wide",
+    "wide"
+   ],
+   "slot": "主运镜",
+   "slotKey": "main",
+   "beat": "承拍（3.75s）起、收拍（11.25s）停；只给一个方向，写清起点景别→落点景别"
+  },
+  {
+   "name": "穿越机翻滚",
+   "en": "FPV drone roll",
+   "use": "极速翻转",
+   "cat": "c",
+   "catName": "物理挂载与特种设备",
+   "role": [
+    "twist",
+    "chase"
+   ],
+   "enum": "Roll Clockwise",
+   "sizes": [
+    "extreme-wide",
+    "wide"
+   ],
+   "slot": "主运镜",
+   "slotKey": "main",
+   "beat": "承拍（3.75s）起、收拍（11.25s）停；只给一个方向，写清起点景别→落点景别"
+  },
+  {
+   "name": "钢索飞猫",
+   "en": "cable cam / wirecam",
+   "use": "高速直线飞越",
+   "cat": "c",
+   "catName": "物理挂载与特种设备",
+   "role": [
+    "chase"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "主运镜",
+   "slotKey": "main",
+   "beat": "承拍（3.75s）起、收拍（11.25s）停；只给一个方向，写清起点景别→落点景别"
+  },
+  {
+   "name": "摇臂/伸缩炮",
+   "en": "jib / crane",
+   "use": "从地面到高空连续弧线",
+   "cat": "c",
+   "catName": "物理挂载与特种设备",
+   "role": [
+    "reveal"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "主运镜",
+   "slotKey": "main",
+   "beat": "承拍（3.75s）起、收拍（11.25s）停；只给一个方向，写清起点景别→落点景别"
+  },
+  {
+   "name": "低机位碾压",
+   "en": "crash cam, ground level",
+   "use": "车轮、踩踏、动物视角",
+   "cat": "c",
+   "catName": "物理挂载与特种设备",
+   "role": [
+    "chase",
+    "punch"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "主运镜",
+   "slotKey": "main",
+   "beat": "承拍（3.75s）起、收拍（11.25s）停；只给一个方向，写清起点景别→落点景别"
+  },
+  {
+   "name": "斯诺里机位",
+   "en": "SnorriCam / body-mounted",
+   "use": "面部静止背景狂退、崩溃眩晕",
+   "cat": "c",
+   "catName": "物理挂载与特种设备",
+   "role": [
+    "punch",
+    "twist"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "主运镜",
+   "slotKey": "main",
+   "beat": "承拍（3.75s）起、收拍（11.25s）停；只给一个方向，写清起点景别→落点景别"
+  },
+  {
+   "name": "车载机位",
+   "en": "car mount",
+   "use": "车内/车外行驶视角",
+   "cat": "c",
+   "catName": "物理挂载与特种设备",
+   "role": [
+    "chase"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "主运镜",
+   "slotKey": "main",
+   "beat": "承拍（3.75s）起、收拍（11.25s）停；只给一个方向，写清起点景别→落点景别"
+  },
+  {
+   "name": "头盔/身体固定机位",
+   "en": "helmet cam / body cam",
+   "use": "第一人称运动",
+   "cat": "c",
+   "catName": "物理挂载与特种设备",
+   "role": [
+    "chase"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "主运镜",
+   "slotKey": "main",
+   "beat": "承拍（3.75s）起、收拍（11.25s）停；只给一个方向，写清起点景别→落点景别"
+  },
+  {
+   "name": "轨道车横移",
+   "en": "dolly track",
+   "use": "平稳横向移动",
+   "cat": "c",
+   "catName": "物理挂载与特种设备",
+   "role": [
+    "emotion"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "主运镜",
+   "slotKey": "main",
+   "beat": "承拍（3.75s）起、收拍（11.25s）停；只给一个方向，写清起点景别→落点景别"
+  },
+  {
+   "name": "手持呼吸感",
+   "en": "handheld with breathing",
+   "use": "纪录片临场感",
+   "cat": "c",
+   "catName": "物理挂载与特种设备",
+   "role": [
+    "dialogue",
+    "emotion"
+   ],
+   "enum": "Tracking Shot",
+   "sizes": [
+    "wide",
+    "medium"
+   ],
+   "slot": "主运镜",
+   "slotKey": "main",
+   "beat": "承拍（3.75s）起、收拍（11.25s）停；只给一个方向，写清起点景别→落点景别"
+  },
+  {
+   "name": "肩扛晃动",
+   "en": "shoulder-mounted shake",
+   "use": "战地、追逐",
+   "cat": "c",
+   "catName": "物理挂载与特种设备",
+   "role": [
+    "twist",
+    "chase"
+   ],
+   "enum": "Shake Strongly",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "主运镜",
+   "slotKey": "main",
+   "beat": "承拍（3.75s）起、收拍（11.25s）停；只给一个方向，写清起点景别→落点景别"
+  },
+  {
+   "name": "稳定器低角度",
+   "en": "stabilizer low angle",
+   "use": "贴地平稳滑行",
+   "cat": "c",
+   "catName": "物理挂载与特种设备",
+   "role": [
+    "entrance"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "wide",
+    "medium"
+   ],
+   "slot": "主运镜",
+   "slotKey": "main",
+   "beat": "承拍（3.75s）起、收拍（11.25s）停；只给一个方向，写清起点景别→落点景别"
+  },
+  {
+   "name": "无人机环绕",
+   "en": "drone orbit",
+   "use": "大场景主体环绕",
+   "cat": "c",
+   "catName": "物理挂载与特种设备",
+   "role": [
+    "establish"
+   ],
+   "enum": "Arc Shot",
+   "sizes": [
+    "extreme-wide",
+    "wide"
+   ],
+   "slot": "主运镜",
+   "slotKey": "main",
+   "beat": "承拍（3.75s）起、收拍（11.25s）停；只给一个方向，写清起点景别→落点景别"
+  },
+  {
+   "name": "无人机直线拉升",
+   "en": "drone straight up",
+   "use": "垂直揭示",
+   "cat": "c",
+   "catName": "物理挂载与特种设备",
+   "role": [
+    "establish"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "extreme-wide",
+    "wide"
+   ],
+   "slot": "主运镜",
+   "slotKey": "main",
+   "beat": "承拍（3.75s）起、收拍（11.25s）停；只给一个方向，写清起点景别→落点景别"
+  },
+  {
+   "name": "无人机跟随",
+   "en": "drone follow",
+   "use": "大范围跟拍",
+   "cat": "c",
+   "catName": "物理挂载与特种设备",
+   "role": [
+    "chase"
+   ],
+   "enum": "Tracking Shot",
+   "sizes": [
+    "extreme-wide",
+    "wide"
+   ],
+   "slot": "主运镜",
+   "slotKey": "main",
+   "beat": "承拍（3.75s）起、收拍（11.25s）停；只给一个方向，写清起点景别→落点景别"
+  },
+  {
+   "name": "水下机位",
+   "en": "underwater camera",
+   "use": "水下跟拍/环绕",
+   "cat": "c",
+   "catName": "物理挂载与特种设备",
+   "role": [
+    "chase"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "主运镜",
+   "slotKey": "main",
+   "beat": "承拍（3.75s）起、收拍（11.25s）停；只给一个方向，写清起点景别→落点景别"
+  },
+  {
+   "name": "微距探针镜头",
+   "en": "probe lens",
+   "use": "极小空间穿入",
+   "cat": "c",
+   "catName": "物理挂载与特种设备",
+   "role": [
+    "reveal"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "主运镜",
+   "slotKey": "main",
+   "beat": "承拍（3.75s）起、收拍（11.25s）停；只给一个方向，写清起点景别→落点景别"
+  },
+  {
+   "name": "14mm 超广角",
+   "en": "14mm ultra-wide lens",
+   "use": "巨物压迫、边缘拉伸",
+   "cat": "d",
+   "catName": "焦段、焦点与景深",
+   "role": [
+    "establish"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "extreme-wide",
+    "wide"
+   ],
+   "slot": "机位属性",
+   "slotKey": "rig",
+   "beat": "写进「景别·机位」字段，不占运镜额度，不进承拍位移"
+  },
+  {
+   "name": "24mm 广角",
+   "en": "24mm wide lens",
+   "use": "环境建置、街景",
+   "cat": "d",
+   "catName": "焦段、焦点与景深",
+   "role": [
+    "dialogue"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "extreme-wide",
+    "wide"
+   ],
+   "slot": "机位属性",
+   "slotKey": "rig",
+   "beat": "写进「景别·机位」字段，不占运镜额度，不进承拍位移"
+  },
+  {
+   "name": "35mm 标准广角",
+   "en": "35mm lens",
+   "use": "纪录片、日常叙事",
+   "cat": "d",
+   "catName": "焦段、焦点与景深",
+   "role": [
+    "dialogue"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "机位属性",
+   "slotKey": "rig",
+   "beat": "写进「景别·机位」字段，不占运镜额度，不进承拍位移"
+  },
+  {
+   "name": "50mm 标准",
+   "en": "50mm standard lens",
+   "use": "平实叙事、对话",
+   "cat": "d",
+   "catName": "焦段、焦点与景深",
+   "role": [
+    "dialogue",
+    "emotion"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "机位属性",
+   "slotKey": "rig",
+   "beat": "写进「景别·机位」字段，不占运镜额度，不进承拍位移"
+  },
+  {
+   "name": "85mm 人像",
+   "en": "85mm portrait lens",
+   "use": "背景压缩、情感特写",
+   "cat": "d",
+   "catName": "焦段、焦点与景深",
+   "role": [
+    "emotion"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "机位属性",
+   "slotKey": "rig",
+   "beat": "写进「景别·机位」字段，不占运镜额度，不进承拍位移"
+  },
+  {
+   "name": "135mm 长焦",
+   "en": "135mm telephoto lens",
+   "use": "微表情、汗滴特写",
+   "cat": "d",
+   "catName": "焦段、焦点与景深",
+   "role": [
+    "dialogue"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "机位属性",
+   "slotKey": "rig",
+   "beat": "写进「景别·机位」字段，不占运镜额度，不进承拍位移"
+  },
+  {
+   "name": "200mm+ 超长焦",
+   "en": "200mm+ super telephoto",
+   "use": "偷拍感、监视感",
+   "cat": "d",
+   "catName": "焦段、焦点与景深",
+   "role": [
+    "chase"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "机位属性",
+   "slotKey": "rig",
+   "beat": "写进「景别·机位」字段，不占运镜额度，不进承拍位移"
+  },
+  {
+   "name": "鱼眼镜头",
+   "en": "fisheye lens",
+   "use": "偷窥、心理扭曲、滑板视角",
+   "cat": "d",
+   "catName": "焦段、焦点与景深",
+   "role": [
+    "emotion"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "close",
+    "medium"
+   ],
+   "slot": "机位属性",
+   "slotKey": "rig",
+   "beat": "写进「景别·机位」字段，不占运镜额度，不进承拍位移"
+  },
+  {
+   "name": "移轴镜头",
+   "en": "tilt-shift lens",
+   "use": "微缩模型感、上帝视角",
+   "cat": "d",
+   "catName": "焦段、焦点与景深",
+   "role": [
+    "emotion"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "机位属性",
+   "slotKey": "rig",
+   "beat": "写进「景别·机位」字段，不占运镜额度，不进承拍位移"
+  },
+  {
+   "name": "微距镜头",
+   "en": "macro lens",
+   "use": "细节、材质、产品",
+   "cat": "d",
+   "catName": "焦段、焦点与景深",
+   "role": [
+    "emotion"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "close",
+    "medium"
+   ],
+   "slot": "机位属性",
+   "slotKey": "rig",
+   "beat": "写进「景别·机位」字段，不占运镜额度，不进承拍位移"
+  },
+  {
+   "name": "浅景深",
+   "en": "shallow depth of field",
+   "use": "主体突出、背景虚化",
+   "cat": "d",
+   "catName": "焦段、焦点与景深",
+   "role": [
+    "emotion"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "机位属性",
+   "slotKey": "rig",
+   "beat": "写进「景别·机位」字段，不占运镜额度，不进承拍位移"
+  },
+  {
+   "name": "深焦",
+   "en": "deep focus",
+   "use": "前中后景全部锐利",
+   "cat": "d",
+   "catName": "焦段、焦点与景深",
+   "role": [
+    "emotion"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "机位属性",
+   "slotKey": "rig",
+   "beat": "写进「景别·机位」字段，不占运镜额度，不进承拍位移"
+  },
+  {
+   "name": "焦点转移（前→后）",
+   "en": "rack focus foreground to background",
+   "use": "注意力转移",
+   "cat": "d",
+   "catName": "焦段、焦点与景深",
+   "role": [
+    "emotion",
+    "reveal"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "焦点辅助",
+   "slotKey": "focus",
+   "beat": "只放转拍（7.5–11.25s）；机位不动，只变焦点/速度，不换大运镜"
+  },
+  {
+   "name": "焦点转移（后→前）",
+   "en": "rack focus background to foreground",
+   "use": "揭示型",
+   "cat": "d",
+   "catName": "焦段、焦点与景深",
+   "role": [
+    "emotion"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "焦点辅助",
+   "slotKey": "focus",
+   "beat": "只放转拍（7.5–11.25s）；机位不动，只变焦点/速度，不换大运镜"
+  },
+  {
+   "name": "缓焦转移",
+   "en": "slow rack focus",
+   "use": "回忆、发现、渐悟",
+   "cat": "d",
+   "catName": "焦段、焦点与景深",
+   "role": [
+    "emotion"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "焦点辅助",
+   "slotKey": "focus",
+   "beat": "只放转拍（7.5–11.25s）；机位不动，只变焦点/速度，不换大运镜"
+  },
+  {
+   "name": "急焦切换",
+   "en": "snap focus / whip focus",
+   "use": "惊吓、突然威胁",
+   "cat": "d",
+   "catName": "焦段、焦点与景深",
+   "role": [
+    "twist",
+    "punch"
+   ],
+   "enum": "Push In",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "焦点辅助",
+   "slotKey": "focus",
+   "beat": "只放转拍（7.5–11.25s）；机位不动，只变焦点/速度，不换大运镜"
+  },
+  {
+   "name": "呼吸焦点",
+   "en": "breathing focus",
+   "use": "紧张等待、不安",
+   "cat": "d",
+   "catName": "焦段、焦点与景深",
+   "role": [
+    "emotion"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "焦点辅助",
+   "slotKey": "focus",
+   "beat": "只放转拍（7.5–11.25s）；机位不动，只变焦点/速度，不换大运镜"
+  },
+  {
+   "name": "散景",
+   "en": "bokeh",
+   "use": "柔和圆形虚化光斑",
+   "cat": "d",
+   "catName": "焦段、焦点与景深",
+   "role": [
+    "dialogue",
+    "emotion"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "机位属性",
+   "slotKey": "rig",
+   "beat": "写进「景别·机位」字段，不占运镜额度，不进承拍位移"
+  },
+  {
+   "name": "奶油散景",
+   "en": "creamy bokeh",
+   "use": "长焦人像、浪漫",
+   "cat": "d",
+   "catName": "焦段、焦点与景深",
+   "role": [
+    "emotion"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "机位属性",
+   "slotKey": "rig",
+   "beat": "写进「景别·机位」字段，不占运镜额度，不进承拍位移"
+  },
+  {
+   "name": "分屈光镜",
+   "en": "split diopter",
+   "use": "两个平面同时对焦",
+   "cat": "d",
+   "catName": "焦段、焦点与景深",
+   "role": [
+    "emotion"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "机位属性",
+   "slotKey": "rig",
+   "beat": "写进「景别·机位」字段，不占运镜额度，不进承拍位移"
+  },
+  {
+   "name": "前景虚化遮挡",
+   "en": "blurred foreground element",
+   "use": "层次、窥视感",
+   "cat": "d",
+   "catName": "焦段、焦点与景深",
+   "role": [
+    "emotion"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "机位属性",
+   "slotKey": "rig",
+   "beat": "写进「景别·机位」字段，不占运镜额度，不进承拍位移"
+  },
+  {
+   "name": "长焦压缩",
+   "en": "telephoto compression",
+   "use": "背景贴近主体、压迫感",
+   "cat": "d",
+   "catName": "焦段、焦点与景深",
+   "role": [
+    "emotion"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "机位属性",
+   "slotKey": "rig",
+   "beat": "写进「景别·机位」字段，不占运镜额度，不进承拍位移"
+  },
+  {
+   "name": "广角畸变",
+   "en": "wide-angle distortion",
+   "use": "空间夸张、边缘拉伸",
+   "cat": "d",
+   "catName": "焦段、焦点与景深",
+   "role": [
+    "emotion"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "extreme-wide",
+    "wide"
+   ],
+   "slot": "机位属性",
+   "slotKey": "rig",
+   "beat": "写进「景别·机位」字段，不占运镜额度，不进承拍位移"
+  },
+  {
+   "name": "变焦模糊",
+   "en": "zoom blur",
+   "use": "快速变焦的冲击",
+   "cat": "d",
+   "catName": "焦段、焦点与景深",
+   "role": [
+    "punch"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "焦点辅助",
+   "slotKey": "focus",
+   "beat": "只放转拍（7.5–11.25s）；机位不动，只变焦点/速度，不换大运镜"
+  },
+  {
+   "name": "焦点漂移",
+   "en": "focus drift",
+   "use": "不安、醉酒、主观",
+   "cat": "d",
+   "catName": "焦段、焦点与景深",
+   "role": [
+    "emotion"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "焦点辅助",
+   "slotKey": "focus",
+   "beat": "只放转拍（7.5–11.25s）；机位不动，只变焦点/速度，不换大运镜"
+  },
+  {
+   "name": "平视",
+   "en": "eye-level",
+   "use": "中立自然",
+   "cat": "e",
+   "catName": "角度、景别与构图",
+   "role": [
+    "dialogue",
+    "entrance"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "close",
+    "medium"
+   ],
+   "slot": "机位属性",
+   "slotKey": "rig",
+   "beat": "写进「景别·机位」字段，不占运镜额度，不进承拍位移"
+  },
+  {
+   "name": "仰拍",
+   "en": "low angle",
+   "use": "力量、英雄感",
+   "cat": "e",
+   "catName": "角度、景别与构图",
+   "role": [
+    "entrance",
+    "punch"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "wide",
+    "medium"
+   ],
+   "slot": "机位属性",
+   "slotKey": "rig",
+   "beat": "写进「景别·机位」字段，不占运镜额度，不进承拍位移"
+  },
+  {
+   "name": "俯拍",
+   "en": "high angle",
+   "use": "脆弱、渺小",
+   "cat": "e",
+   "catName": "角度、景别与构图",
+   "role": [
+    "reveal"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "机位属性",
+   "slotKey": "rig",
+   "beat": "写进「景别·机位」字段，不占运镜额度，不进承拍位移"
+  },
+  {
+   "name": "鸟瞰",
+   "en": "bird's eye / top-down",
+   "use": "上帝视角、几何美",
+   "cat": "e",
+   "catName": "角度、景别与构图",
+   "role": [
+    "establish"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "close",
+    "medium"
+   ],
+   "slot": "机位属性",
+   "slotKey": "rig",
+   "beat": "写进「景别·机位」字段，不占运镜额度，不进承拍位移"
+  },
+  {
+   "name": "虫瞰",
+   "en": "worm's eye",
+   "use": "极致仰视、建筑压迫",
+   "cat": "e",
+   "catName": "角度、景别与构图",
+   "role": [
+    "twist",
+    "entrance"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "close",
+    "medium"
+   ],
+   "slot": "机位属性",
+   "slotKey": "rig",
+   "beat": "写进「景别·机位」字段，不占运镜额度，不进承拍位移"
+  },
+  {
+   "name": "荷兰角",
+   "en": "Dutch angle",
+   "use": "不安、悬疑",
+   "cat": "e",
+   "catName": "角度、景别与构图",
+   "role": [
+    "twist"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "机位属性",
+   "slotKey": "rig",
+   "beat": "写进「景别·机位」字段，不占运镜额度，不进承拍位移"
+  },
+  {
+   "name": "过肩镜头",
+   "en": "over-the-shoulder",
+   "use": "对话视角切换",
+   "cat": "e",
+   "catName": "角度、景别与构图",
+   "role": [
+    "dialogue"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "机位属性",
+   "slotKey": "rig",
+   "beat": "写进「景别·机位」字段，不占运镜额度，不进承拍位移"
+  },
+  {
+   "name": "主观视角",
+   "en": "POV shot",
+   "use": "第一人称沉浸",
+   "cat": "e",
+   "catName": "角度、景别与构图",
+   "role": [
+    "entrance",
+    "twist"
+   ],
+   "enum": "POV",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "机位属性",
+   "slotKey": "rig",
+   "beat": "写进「景别·机位」字段，不占运镜额度，不进承拍位移"
+  },
+  {
+   "name": "双人镜头",
+   "en": "two-shot",
+   "use": "人物关系",
+   "cat": "e",
+   "catName": "角度、景别与构图",
+   "role": [
+    "dialogue"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "机位属性",
+   "slotKey": "rig",
+   "beat": "写进「景别·机位」字段，不占运镜额度，不进承拍位移"
+  },
+  {
+   "name": "建置镜头",
+   "en": "establishing shot",
+   "use": "开场定位时空",
+   "cat": "e",
+   "catName": "角度、景别与构图",
+   "role": [
+    "establish"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "extreme-wide",
+    "wide"
+   ],
+   "slot": "机位属性",
+   "slotKey": "rig",
+   "beat": "写进「景别·机位」字段，不占运镜额度，不进承拍位移"
+  },
+  {
+   "name": "大远景",
+   "en": "extreme wide shot",
+   "use": "宏大世界观",
+   "cat": "e",
+   "catName": "角度、景别与构图",
+   "role": [
+    "establish"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "extreme-wide",
+    "wide"
+   ],
+   "slot": "机位属性",
+   "slotKey": "rig",
+   "beat": "写进「景别·机位」字段，不占运镜额度，不进承拍位移"
+  },
+  {
+   "name": "远景",
+   "en": "wide shot",
+   "use": "主体+环境关系",
+   "cat": "e",
+   "catName": "角度、景别与构图",
+   "role": [
+    "establish",
+    "chase"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "extreme-wide",
+    "wide"
+   ],
+   "slot": "机位属性",
+   "slotKey": "rig",
+   "beat": "写进「景别·机位」字段，不占运镜额度，不进承拍位移"
+  },
+  {
+   "name": "全景",
+   "en": "full shot",
+   "use": "角色全貌与动作",
+   "cat": "e",
+   "catName": "角度、景别与构图",
+   "role": [
+    "entrance"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "机位属性",
+   "slotKey": "rig",
+   "beat": "写进「景别·机位」字段，不占运镜额度，不进承拍位移"
+  },
+  {
+   "name": "中景",
+   "en": "medium shot",
+   "use": "叙事推进、对话",
+   "cat": "e",
+   "catName": "角度、景别与构图",
+   "role": [
+    "dialogue"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "机位属性",
+   "slotKey": "rig",
+   "beat": "写进「景别·机位」字段，不占运镜额度，不进承拍位移"
+  },
+  {
+   "name": "中近景",
+   "en": "medium close-up",
+   "use": "对话、情绪",
+   "cat": "e",
+   "catName": "角度、景别与构图",
+   "role": [
+    "emotion",
+    "dialogue"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "close",
+    "medium"
+   ],
+   "slot": "机位属性",
+   "slotKey": "rig",
+   "beat": "写进「景别·机位」字段，不占运镜额度，不进承拍位移"
+  },
+  {
+   "name": "特写",
+   "en": "close-up",
+   "use": "微表情、关键道具",
+   "cat": "e",
+   "catName": "角度、景别与构图",
+   "role": [
+    "emotion",
+    "reveal"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "close",
+    "medium"
+   ],
+   "slot": "机位属性",
+   "slotKey": "rig",
+   "beat": "写进「景别·机位」字段，不占运镜额度，不进承拍位移"
+  },
+  {
+   "name": "极致特写",
+   "en": "extreme close-up",
+   "use": "瞳孔、指尖、水滴",
+   "cat": "e",
+   "catName": "角度、景别与构图",
+   "role": [
+    "reveal",
+    "emotion"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "close",
+    "medium"
+   ],
+   "slot": "机位属性",
+   "slotKey": "rig",
+   "beat": "写进「景别·机位」字段，不占运镜额度，不进承拍位移"
+  },
+  {
+   "name": "中心构图",
+   "en": "center composition",
+   "use": "稳定、仪式感",
+   "cat": "e",
+   "catName": "角度、景别与构图",
+   "role": [
+    "dialogue"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "机位属性",
+   "slotKey": "rig",
+   "beat": "写进「景别·机位」字段，不占运镜额度，不进承拍位移"
+  },
+  {
+   "name": "三分法",
+   "en": "rule of thirds",
+   "use": "自然、电影感",
+   "cat": "e",
+   "catName": "角度、景别与构图",
+   "role": [
+    "dialogue"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "机位属性",
+   "slotKey": "rig",
+   "beat": "写进「景别·机位」字段，不占运镜额度，不进承拍位移"
+  },
+  {
+   "name": "对称构图",
+   "en": "symmetrical composition",
+   "use": "秩序、压迫、仪式",
+   "cat": "e",
+   "catName": "角度、景别与构图",
+   "role": [
+    "entrance"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "机位属性",
+   "slotKey": "rig",
+   "beat": "写进「景别·机位」字段，不占运镜额度，不进承拍位移"
+  },
+  {
+   "name": "引导线构图",
+   "en": "leading lines",
+   "use": "纵深、视线引导",
+   "cat": "e",
+   "catName": "角度、景别与构图",
+   "role": [
+    "entrance",
+    "reveal"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "机位属性",
+   "slotKey": "rig",
+   "beat": "写进「景别·机位」字段，不占运镜额度，不进承拍位移"
+  },
+  {
+   "name": "框中框",
+   "en": "frame within frame",
+   "use": "窥视、层次",
+   "cat": "e",
+   "catName": "角度、景别与构图",
+   "role": [
+    "reveal"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "机位属性",
+   "slotKey": "rig",
+   "beat": "写进「景别·机位」字段，不占运镜额度，不进承拍位移"
+  },
+  {
+   "name": "负空间留白",
+   "en": "negative space",
+   "use": "孤独、文艺",
+   "cat": "e",
+   "catName": "角度、景别与构图",
+   "role": [
+    "entrance",
+    "reveal"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "机位属性",
+   "slotKey": "rig",
+   "beat": "写进「景别·机位」字段，不占运镜额度，不进承拍位移"
+  },
+  {
+   "name": "前景遮挡",
+   "en": "foreground occlusion",
+   "use": "层次、偷窥感",
+   "cat": "e",
+   "catName": "角度、景别与构图",
+   "role": [
+    "reveal"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "机位属性",
+   "slotKey": "rig",
+   "beat": "写进「景别·机位」字段，不占运镜额度，不进承拍位移"
+  },
+  {
+   "name": "低机位",
+   "en": "low camera position",
+   "use": "贴地、碾压感",
+   "cat": "e",
+   "catName": "角度、景别与构图",
+   "role": [
+    "entrance"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "机位属性",
+   "slotKey": "rig",
+   "beat": "写进「景别·机位」字段，不占运镜额度，不进承拍位移"
+  },
+  {
+   "name": "一镜到底",
+   "en": "one-take / long take",
+   "use": "全程不切、沉浸",
+   "cat": "f",
+   "catName": "节奏、转场与叙事引导",
+   "role": [
+    "establish",
+    "emotion"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "结构",
+   "slotKey": "structure",
+   "beat": "覆盖整镜四拍：起拍建立、承拍推进、收拍落点，全程不另加运镜"
+  },
+  {
+   "name": "慢动作",
+   "en": "slow motion",
+   "use": "仪式感、情绪放大",
+   "cat": "f",
+   "catName": "节奏、转场与叙事引导",
+   "role": [
+    "emotion",
+    "punch"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "节奏",
+   "slotKey": "pace",
+   "beat": "配合承拍加速、转拍减速；整镜只变速一次，不与主运镜方向打架"
+  },
+  {
+   "name": "升格拍摄",
+   "en": "high-speed / overcranked",
+   "use": "关键瞬间",
+   "cat": "f",
+   "catName": "节奏、转场与叙事引导",
+   "role": [
+    "punch",
+    "chase"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "节奏",
+   "slotKey": "pace",
+   "beat": "配合承拍加速、转拍减速；整镜只变速一次，不与主运镜方向打架"
+  },
+  {
+   "name": "延时摄影",
+   "en": "time-lapse",
+   "use": "时间流逝、环境变化",
+   "cat": "f",
+   "catName": "节奏、转场与叙事引导",
+   "role": [
+    "establish"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "节奏",
+   "slotKey": "pace",
+   "beat": "配合承拍加速、转拍减速；整镜只变速一次，不与主运镜方向打架"
+  },
+  {
+   "name": "速度渐变",
+   "en": "speed ramp",
+   "use": "慢→快/快→慢",
+   "cat": "f",
+   "catName": "节奏、转场与叙事引导",
+   "role": [
+    "punch"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "节奏",
+   "slotKey": "pace",
+   "beat": "配合承拍加速、转拍减速；整镜只变速一次，不与主运镜方向打架"
+  },
+  {
+   "name": "硬切",
+   "en": "hard cut",
+   "use": "瞬间切换",
+   "cat": "f",
+   "catName": "节奏、转场与叙事引导",
+   "role": [
+    "trans"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "转场",
+   "slotKey": "transition",
+   "beat": "只放转拍末、收拍末或镜与镜之间；不与主运镜叠加"
+  },
+  {
+   "name": "跳切",
+   "en": "jump cut",
+   "use": "时间跳跃、不安",
+   "cat": "f",
+   "catName": "节奏、转场与叙事引导",
+   "role": [
+    "trans",
+    "twist"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "转场",
+   "slotKey": "transition",
+   "beat": "只放转拍末、收拍末或镜与镜之间；不与主运镜叠加"
+  },
+  {
+   "name": "匹配剪辑",
+   "en": "match cut",
+   "use": "形状/动作无缝转场",
+   "cat": "f",
+   "catName": "节奏、转场与叙事引导",
+   "role": [
+    "trans"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "转场",
+   "slotKey": "transition",
+   "beat": "只放转拍末、收拍末或镜与镜之间；不与主运镜叠加"
+  },
+  {
+   "name": "甩镜转场",
+   "en": "whip pan transition",
+   "use": "快速横摇衔接两场景",
+   "cat": "f",
+   "catName": "节奏、转场与叙事引导",
+   "role": [
+    "trans",
+    "punch"
+   ],
+   "enum": "Pan Right",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "转场",
+   "slotKey": "transition",
+   "beat": "只放转拍末、收拍末或镜与镜之间；不与主运镜叠加"
+  },
+  {
+   "name": "遮挡擦镜转场",
+   "en": "occlusion wipe",
+   "use": "遮挡物遮满画面后换场",
+   "cat": "f",
+   "catName": "节奏、转场与叙事引导",
+   "role": [
+    "trans"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "转场",
+   "slotKey": "transition",
+   "beat": "只放转拍末、收拍末或镜与镜之间；不与主运镜叠加"
+  },
+  {
+   "name": "叠化",
+   "en": "dissolve / crossfade",
+   "use": "渐变混合、时间过渡",
+   "cat": "f",
+   "catName": "节奏、转场与叙事引导",
+   "role": [
+    "trans"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "转场",
+   "slotKey": "transition",
+   "beat": "只放转拍末、收拍末或镜与镜之间；不与主运镜叠加"
+  },
+  {
+   "name": "淡入淡出",
+   "en": "fade in / fade out",
+   "use": "开场/收尾",
+   "cat": "f",
+   "catName": "节奏、转场与叙事引导",
+   "role": [
+    "trans",
+    "cliff"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "转场",
+   "slotKey": "transition",
+   "beat": "只放转拍末、收拍末或镜与镜之间；不与主运镜叠加"
+  },
+  {
+   "name": "闪白/闪黑",
+   "en": "flash white / flash black",
+   "use": "冲击、回忆、惊吓",
+   "cat": "f",
+   "catName": "节奏、转场与叙事引导",
+   "role": [
+    "punch",
+    "twist"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "转场",
+   "slotKey": "transition",
+   "beat": "只放转拍末、收拍末或镜与镜之间；不与主运镜叠加"
+  },
+  {
+   "name": "定格慢放",
+   "en": "freeze frame + slow motion",
+   "use": "强调瞬间",
+   "cat": "f",
+   "catName": "节奏、转场与叙事引导",
+   "role": [
+    "cliff",
+    "emotion"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "节奏",
+   "slotKey": "pace",
+   "beat": "配合承拍加速、转拍减速；整镜只变速一次，不与主运镜方向打架"
+  },
+  {
+   "name": "回弹变速",
+   "en": "speed bounce / reverse ramp",
+   "use": "动作回弹、卡点",
+   "cat": "f",
+   "catName": "节奏、转场与叙事引导",
+   "role": [
+    "twist",
+    "punch"
+   ],
+   "enum": "Static Shot",
+   "sizes": [
+    "medium",
+    "wide"
+   ],
+   "slot": "节奏",
+   "slotKey": "pace",
+   "beat": "配合承拍加速、转拍减速；整镜只变速一次，不与主运镜方向打架"
+  }
+ ],
+ "fx150": [
+  {
+   "name": "金色沙砾飘散",
+   "en": "golden sand particles scattering",
+   "use": "魔法、转场、片头",
+   "cat": "a",
+   "catName": "粒子与能量特效",
+   "layer": "atmos",
+   "role": [
+    "punch",
+    "emotion",
+    "twist"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "氛围",
+   "tierKey": "atmos",
+   "beat": "起拍建立、承拍保持、转拍可换；收拍让位给爆点"
+  },
+  {
+   "name": "粒子吹散效果",
+   "en": "particle dispersion effect",
+   "use": "变身、消散",
+   "cat": "a",
+   "catName": "粒子与能量特效",
+   "layer": "burst",
+   "role": [
+    "punch",
+    "emotion",
+    "twist"
+   ],
+   "kind": "normal",
+   "burstCapable": true,
+   "useInShot": true,
+   "tier": "氛围",
+   "tierKey": "atmos",
+   "beat": "起拍建立、承拍保持、转拍可换；收拍让位给爆点"
+  },
+  {
+   "name": "粒子拖尾",
+   "en": "particle trails",
+   "use": "能量运动轨迹",
+   "cat": "a",
+   "catName": "粒子与能量特效",
+   "layer": "atmos",
+   "role": [
+    "punch",
+    "emotion",
+    "twist"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "氛围",
+   "tierKey": "atmos",
+   "beat": "起拍建立、承拍保持、转拍可换；收拍让位给爆点"
+  },
+  {
+   "name": "球形能量爆发",
+   "en": "spherical energy burst",
+   "use": "技能、高潮",
+   "cat": "a",
+   "catName": "粒子与能量特效",
+   "layer": "burst",
+   "role": [
+    "punch"
+   ],
+   "kind": "normal",
+   "burstCapable": true,
+   "useInShot": true,
+   "tier": "爆点",
+   "tierKey": "burst",
+   "beat": "只放收拍（11.25–15s）或转拍末；同一时间仅 1 层"
+  },
+  {
+   "name": "粒子发射点",
+   "en": "emission point",
+   "use": "明确粒子从哪发出",
+   "cat": "a",
+   "catName": "粒子与能量特效",
+   "layer": "atmos",
+   "role": [
+    "punch",
+    "emotion",
+    "twist"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "氛围",
+   "tierKey": "atmos",
+   "beat": "起拍建立、承拍保持、转拍可换；收拍让位给爆点"
+  },
+  {
+   "name": "粒子轨迹",
+   "en": "particle trajectory",
+   "use": "控制运动路径",
+   "cat": "a",
+   "catName": "粒子与能量特效",
+   "layer": "atmos",
+   "role": [
+    "punch",
+    "emotion",
+    "twist"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "氛围",
+   "tierKey": "atmos",
+   "beat": "起拍建立、承拍保持、转拍可换；收拍让位给爆点"
+  },
+  {
+   "name": "粒子色彩渐变",
+   "en": "color gradient particles",
+   "use": "能量过渡",
+   "cat": "a",
+   "catName": "粒子与能量特效",
+   "layer": "atmos",
+   "role": [
+    "punch",
+    "emotion",
+    "twist"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "氛围",
+   "tierKey": "atmos",
+   "beat": "起拍建立、承拍保持、转拍可换；收拍让位给爆点"
+  },
+  {
+   "name": "粒子衰减模式",
+   "en": "decay pattern",
+   "use": "粒子如何消失",
+   "cat": "a",
+   "catName": "粒子与能量特效",
+   "layer": "atmos",
+   "role": [
+    "punch",
+    "emotion",
+    "twist"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "氛围",
+   "tierKey": "atmos",
+   "beat": "起拍建立、承拍保持、转拍可换；收拍让位给爆点"
+  },
+  {
+   "name": "火星飞舞",
+   "en": "flying sparks / embers",
+   "use": "战斗、火焰",
+   "cat": "a",
+   "catName": "粒子与能量特效",
+   "layer": "burst",
+   "role": [
+    "punch",
+    "chase"
+   ],
+   "kind": "normal",
+   "burstCapable": true,
+   "useInShot": true,
+   "tier": "氛围",
+   "tierKey": "atmos",
+   "beat": "起拍建立、承拍保持、转拍可换；收拍让位给爆点"
+  },
+  {
+   "name": "灰烬飘落",
+   "en": "falling ash",
+   "use": "毁灭、余烬",
+   "cat": "a",
+   "catName": "粒子与能量特效",
+   "layer": "atmos",
+   "role": [
+    "punch",
+    "emotion",
+    "twist"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "氛围",
+   "tierKey": "atmos",
+   "beat": "起拍建立、承拍保持、转拍可换；收拍让位给爆点"
+  },
+  {
+   "name": "星尘粒子",
+   "en": "stardust particles",
+   "use": "梦幻、魔法",
+   "cat": "a",
+   "catName": "粒子与能量特效",
+   "layer": "atmos",
+   "role": [
+    "punch",
+    "emotion",
+    "twist"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "氛围",
+   "tierKey": "atmos",
+   "beat": "起拍建立、承拍保持、转拍可换；收拍让位给爆点"
+  },
+  {
+   "name": "光粒子四溅",
+   "en": "light particles splashing",
+   "use": "光效、冲击",
+   "cat": "a",
+   "catName": "粒子与能量特效",
+   "layer": "burst",
+   "role": [
+    "punch"
+   ],
+   "kind": "normal",
+   "burstCapable": true,
+   "useInShot": true,
+   "tier": "氛围",
+   "tierKey": "atmos",
+   "beat": "起拍建立、承拍保持、转拍可换；收拍让位给爆点"
+  },
+  {
+   "name": "数据可视化粒子",
+   "en": "data visualization particles",
+   "use": "科技、AI 界面",
+   "cat": "a",
+   "catName": "粒子与能量特效",
+   "layer": "atmos",
+   "role": [
+    "punch",
+    "emotion",
+    "twist"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "氛围",
+   "tierKey": "atmos",
+   "beat": "起拍建立、承拍保持、转拍可换；收拍让位给爆点"
+  },
+  {
+   "name": "金色鎏金粒子",
+   "en": "gilded particles",
+   "use": "国风、片头",
+   "cat": "a",
+   "catName": "粒子与能量特效",
+   "layer": "atmos",
+   "role": [
+    "punch",
+    "emotion",
+    "twist"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "氛围",
+   "tierKey": "atmos",
+   "beat": "起拍建立、承拍保持、转拍可换；收拍让位给爆点"
+  },
+  {
+   "name": "粉尘弥散光线",
+   "en": "dust motes in light",
+   "use": "氛围、室内光柱",
+   "cat": "a",
+   "catName": "粒子与能量特效",
+   "layer": "atmos",
+   "role": [
+    "entrance",
+    "emotion",
+    "dialogue"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "氛围",
+   "tierKey": "atmos",
+   "beat": "起拍建立、承拍保持、转拍可换；收拍让位给爆点"
+  },
+  {
+   "name": "细粒子悬浮",
+   "en": "fine particles suspended",
+   "use": "慢节奏氛围",
+   "cat": "a",
+   "catName": "粒子与能量特效",
+   "layer": "atmos",
+   "role": [
+    "punch",
+    "emotion",
+    "twist"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "氛围",
+   "tierKey": "atmos",
+   "beat": "起拍建立、承拍保持、转拍可换；收拍让位给爆点"
+  },
+  {
+   "name": "粒子汇聚",
+   "en": "particles converging",
+   "use": "聚合成形",
+   "cat": "a",
+   "catName": "粒子与能量特效",
+   "layer": "atmos",
+   "role": [
+    "punch",
+    "emotion",
+    "twist"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "氛围",
+   "tierKey": "atmos",
+   "beat": "起拍建立、承拍保持、转拍可换；收拍让位给爆点"
+  },
+  {
+   "name": "粒子坍塌",
+   "en": "particles collapsing",
+   "use": "消失、失败",
+   "cat": "a",
+   "catName": "粒子与能量特效",
+   "layer": "atmos",
+   "role": [
+    "punch",
+    "emotion",
+    "twist"
+   ],
+   "kind": "normal",
+   "burstCapable": true,
+   "useInShot": true,
+   "tier": "爆点",
+   "tierKey": "burst",
+   "beat": "只放收拍（11.25–15s）或转拍末；同一时间仅 1 层"
+  },
+  {
+   "name": "粒子冻结",
+   "en": "particles freezing",
+   "use": "时间停止",
+   "cat": "a",
+   "catName": "粒子与能量特效",
+   "layer": "atmos",
+   "role": [
+    "punch",
+    "emotion",
+    "twist"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "氛围",
+   "tierKey": "atmos",
+   "beat": "起拍建立、承拍保持、转拍可换；收拍让位给爆点"
+  },
+  {
+   "name": "粒子残渣",
+   "en": "residue particles",
+   "use": "特效结束后的痕迹",
+   "cat": "a",
+   "catName": "粒子与能量特效",
+   "layer": "atmos",
+   "role": [
+    "punch",
+    "emotion",
+    "twist"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "氛围",
+   "tierKey": "atmos",
+   "beat": "起拍建立、承拍保持、转拍可换；收拍让位给爆点"
+  },
+  {
+   "name": "能量弧",
+   "en": "energy arc",
+   "use": "闪电、技能连接",
+   "cat": "a",
+   "catName": "粒子与能量特效",
+   "layer": "atmos",
+   "role": [
+    "punch",
+    "emotion",
+    "twist"
+   ],
+   "kind": "normal",
+   "burstCapable": true,
+   "useInShot": true,
+   "tier": "爆点",
+   "tierKey": "burst",
+   "beat": "只放收拍（11.25–15s）或转拍末；同一时间仅 1 层"
+  },
+  {
+   "name": "能量护盾",
+   "en": "energy shield",
+   "use": "防御、科幻",
+   "cat": "a",
+   "catName": "粒子与能量特效",
+   "layer": "atmos",
+   "role": [
+    "punch",
+    "emotion",
+    "twist"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "氛围",
+   "tierKey": "atmos",
+   "beat": "起拍建立、承拍保持、转拍可换；收拍让位给爆点"
+  },
+  {
+   "name": "能量脉冲",
+   "en": "energy pulse",
+   "use": "扩散冲击波",
+   "cat": "a",
+   "catName": "粒子与能量特效",
+   "layer": "burst",
+   "role": [
+    "punch",
+    "emotion",
+    "twist"
+   ],
+   "kind": "normal",
+   "burstCapable": true,
+   "useInShot": true,
+   "tier": "爆点",
+   "tierKey": "burst",
+   "beat": "只放收拍（11.25–15s）或转拍末；同一时间仅 1 层"
+  },
+  {
+   "name": "魔法粉尘",
+   "en": "magical dust",
+   "use": "施法、变身",
+   "cat": "a",
+   "catName": "粒子与能量特效",
+   "layer": "atmos",
+   "role": [
+    "punch",
+    "emotion",
+    "twist"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "氛围",
+   "tierKey": "atmos",
+   "beat": "起拍建立、承拍保持、转拍可换；收拍让位给爆点"
+  },
+  {
+   "name": "粒子层叠",
+   "en": "layered particle system",
+   "use": "复杂特效分层",
+   "cat": "a",
+   "catName": "粒子与能量特效",
+   "layer": "atmos",
+   "role": [
+    "punch",
+    "emotion",
+    "twist"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "氛围",
+   "tierKey": "atmos",
+   "beat": "起拍建立、承拍保持、转拍可换；收拍让位给爆点"
+  },
+  {
+   "name": "冷白蒸汽",
+   "en": "cold white vapor",
+   "use": "烟雾揭示、氛围",
+   "cat": "b",
+   "catName": "流体、烟雾与爆炸",
+   "layer": "atmos",
+   "role": [
+    "reveal",
+    "emotion",
+    "establish"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "氛围",
+   "tierKey": "atmos",
+   "beat": "起拍建立、承拍保持、转拍可换；收拍让位给爆点"
+  },
+  {
+   "name": "烟雾翻滚",
+   "en": "smoke roiling",
+   "use": "初始湍流",
+   "cat": "b",
+   "catName": "流体、烟雾与爆炸",
+   "layer": "atmos",
+   "role": [
+    "reveal",
+    "emotion",
+    "establish"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "氛围",
+   "tierKey": "atmos",
+   "beat": "起拍建立、承拍保持、转拍可换；收拍让位给爆点"
+  },
+  {
+   "name": "烟雾沉降",
+   "en": "smoke settling",
+   "use": "落地、分层",
+   "cat": "b",
+   "catName": "流体、烟雾与爆炸",
+   "layer": "atmos",
+   "role": [
+    "reveal",
+    "emotion",
+    "establish"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "氛围",
+   "tierKey": "atmos",
+   "beat": "起拍建立、承拍保持、转拍可换；收拍让位给爆点"
+  },
+  {
+   "name": "烟雾消散",
+   "en": "smoke dissipating",
+   "use": "揭示主体",
+   "cat": "b",
+   "catName": "流体、烟雾与爆炸",
+   "layer": "atmos",
+   "role": [
+    "reveal",
+    "emotion",
+    "establish"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "氛围",
+   "tierKey": "atmos",
+   "beat": "起拍建立、承拍保持、转拍可换；收拍让位给爆点"
+  },
+  {
+   "name": "爆炸烟尘",
+   "en": "explosion smoke dust",
+   "use": "战斗、灾难",
+   "cat": "b",
+   "catName": "流体、烟雾与爆炸",
+   "layer": "burst",
+   "role": [
+    "reveal",
+    "emotion",
+    "establish"
+   ],
+   "kind": "normal",
+   "burstCapable": true,
+   "useInShot": true,
+   "tier": "爆点",
+   "tierKey": "burst",
+   "beat": "只放收拍（11.25–15s）或转拍末；同一时间仅 1 层"
+  },
+  {
+   "name": "腐蚀白烟",
+   "en": "corrosive white smoke",
+   "use": "毒气、腐蚀",
+   "cat": "b",
+   "catName": "流体、烟雾与爆炸",
+   "layer": "atmos",
+   "role": [
+    "reveal",
+    "emotion",
+    "establish"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "氛围",
+   "tierKey": "atmos",
+   "beat": "起拍建立、承拍保持、转拍可换；收拍让位给爆点"
+  },
+  {
+   "name": "紫色毒雾翻滚",
+   "en": "rolling purple toxic mist",
+   "use": "恐怖、毒系",
+   "cat": "b",
+   "catName": "流体、烟雾与爆炸",
+   "layer": "atmos",
+   "role": [
+    "reveal",
+    "emotion",
+    "establish"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "氛围",
+   "tierKey": "atmos",
+   "beat": "起拍建立、承拍保持、转拍可换；收拍让位给爆点"
+  },
+  {
+   "name": "水流物理",
+   "en": "realistic fluid dynamics",
+   "use": "水、液体",
+   "cat": "b",
+   "catName": "流体、烟雾与爆炸",
+   "layer": "atmos",
+   "role": [
+    "reveal",
+    "emotion",
+    "establish"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "氛围",
+   "tierKey": "atmos",
+   "beat": "起拍建立、承拍保持、转拍可换；收拍让位给爆点"
+  },
+  {
+   "name": "水花飞溅",
+   "en": "water splashing",
+   "use": "冲击、落水",
+   "cat": "b",
+   "catName": "流体、烟雾与爆炸",
+   "layer": "burst",
+   "role": [
+    "reveal",
+    "emotion",
+    "establish"
+   ],
+   "kind": "normal",
+   "burstCapable": true,
+   "useInShot": true,
+   "tier": "爆点",
+   "tierKey": "burst",
+   "beat": "只放收拍（11.25–15s）或转拍末；同一时间仅 1 层"
+  },
+  {
+   "name": "水片悬空",
+   "en": "sheet of liquid mid-air",
+   "use": "慢动作水花",
+   "cat": "b",
+   "catName": "流体、烟雾与爆炸",
+   "layer": "atmos",
+   "role": [
+    "reveal",
+    "emotion",
+    "establish"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "氛围",
+   "tierKey": "atmos",
+   "beat": "起拍建立、承拍保持、转拍可换；收拍让位给爆点"
+  },
+  {
+   "name": "水滴分离弧线",
+   "en": "droplets arcing through space",
+   "use": "慢动作水滴",
+   "cat": "b",
+   "catName": "流体、烟雾与爆炸",
+   "layer": "atmos",
+   "role": [
+    "reveal",
+    "emotion",
+    "establish"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "氛围",
+   "tierKey": "atmos",
+   "beat": "起拍建立、承拍保持、转拍可换；收拍让位给爆点"
+  },
+  {
+   "name": "漩涡",
+   "en": "vortex / whirlpool",
+   "use": "水流、能量漩涡",
+   "cat": "b",
+   "catName": "流体、烟雾与爆炸",
+   "layer": "atmos",
+   "role": [
+    "reveal",
+    "emotion",
+    "establish"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "氛围",
+   "tierKey": "atmos",
+   "beat": "起拍建立、承拍保持、转拍可换；收拍让位给爆点"
+  },
+  {
+   "name": "火焰燃烧",
+   "en": "fire burning",
+   "use": "高亮火焰、角色技能",
+   "cat": "b",
+   "catName": "流体、烟雾与爆炸",
+   "layer": "atmos",
+   "role": [
+    "chase",
+    "punch"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "氛围",
+   "tierKey": "atmos",
+   "beat": "起拍建立、承拍保持、转拍可换；收拍让位给爆点"
+  },
+  {
+   "name": "火焰亮橙红",
+   "en": "bright orange-red flames",
+   "use": "热烈、魔幻",
+   "cat": "b",
+   "catName": "流体、烟雾与爆炸",
+   "layer": "atmos",
+   "role": [
+    "reveal",
+    "emotion",
+    "establish"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "氛围",
+   "tierKey": "atmos",
+   "beat": "起拍建立、承拍保持、转拍可换；收拍让位给爆点"
+  },
+  {
+   "name": "爆炸橙红火光",
+   "en": "explosion orange-red firelight",
+   "use": "动作、灾难",
+   "cat": "b",
+   "catName": "流体、烟雾与爆炸",
+   "layer": "burst",
+   "role": [
+    "reveal",
+    "emotion",
+    "establish"
+   ],
+   "kind": "normal",
+   "burstCapable": true,
+   "useInShot": true,
+   "tier": "爆点",
+   "tierKey": "burst",
+   "beat": "只放收拍（11.25–15s）或转拍末；同一时间仅 1 层"
+  },
+  {
+   "name": "核爆白光",
+   "en": "nuclear white flash",
+   "use": "极强冲击",
+   "cat": "b",
+   "catName": "流体、烟雾与爆炸",
+   "layer": "burst",
+   "role": [
+    "reveal",
+    "emotion",
+    "establish"
+   ],
+   "kind": "normal",
+   "burstCapable": true,
+   "useInShot": true,
+   "tier": "爆点",
+   "tierKey": "burst",
+   "beat": "只放收拍（11.25–15s）或转拍末；同一时间仅 1 层"
+  },
+  {
+   "name": "爆炸莲花状",
+   "en": "lotus-shaped explosion",
+   "use": "符咒、法术",
+   "cat": "b",
+   "catName": "流体、烟雾与爆炸",
+   "layer": "burst",
+   "role": [
+    "reveal",
+    "emotion",
+    "establish"
+   ],
+   "kind": "normal",
+   "burstCapable": true,
+   "useInShot": true,
+   "tier": "爆点",
+   "tierKey": "burst",
+   "beat": "只放收拍（11.25–15s）或转拍末；同一时间仅 1 层"
+  },
+  {
+   "name": "幽冥鬼火",
+   "en": "ghost fire / will-o'-wisp",
+   "use": "恐怖、奇幻",
+   "cat": "b",
+   "catName": "流体、烟雾与爆炸",
+   "layer": "atmos",
+   "role": [
+    "reveal",
+    "emotion",
+    "establish"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "氛围",
+   "tierKey": "atmos",
+   "beat": "起拍建立、承拍保持、转拍可换；收拍让位给爆点"
+  },
+  {
+   "name": "不灭火",
+   "en": "inextinguishable fire",
+   "use": "奇幻、诅咒",
+   "cat": "b",
+   "catName": "流体、烟雾与爆炸",
+   "layer": "atmos",
+   "role": [
+    "reveal",
+    "emotion",
+    "establish"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "氛围",
+   "tierKey": "atmos",
+   "beat": "起拍建立、承拍保持、转拍可换；收拍让位给爆点"
+  },
+  {
+   "name": "液体金属流动",
+   "en": "silver liquid metal flowing",
+   "use": "科幻、变形",
+   "cat": "b",
+   "catName": "流体、烟雾与爆炸",
+   "layer": "atmos",
+   "role": [
+    "reveal",
+    "emotion",
+    "establish"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "氛围",
+   "tierKey": "atmos",
+   "beat": "起拍建立、承拍保持、转拍可换；收拍让位给爆点"
+  },
+  {
+   "name": "液体金属汇聚",
+   "en": "liquid metal converging",
+   "use": "磁场吸引、成形",
+   "cat": "b",
+   "catName": "流体、烟雾与爆炸",
+   "layer": "atmos",
+   "role": [
+    "reveal",
+    "emotion",
+    "establish"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "氛围",
+   "tierKey": "atmos",
+   "beat": "起拍建立、承拍保持、转拍可换；收拍让位给爆点"
+  },
+  {
+   "name": "流体变形",
+   "en": "fluid morphing",
+   "use": "转场、变身",
+   "cat": "b",
+   "catName": "流体、烟雾与爆炸",
+   "layer": "atmos",
+   "role": [
+    "reveal",
+    "emotion",
+    "establish"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "氛围",
+   "tierKey": "atmos",
+   "beat": "起拍建立、承拍保持、转拍可换；收拍让位给爆点"
+  },
+  {
+   "name": "墨色扩散",
+   "en": "ink diffusion",
+   "use": "国风、水墨转场",
+   "cat": "b",
+   "catName": "流体、烟雾与爆炸",
+   "layer": "atmos",
+   "role": [
+    "trans"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "氛围",
+   "tierKey": "atmos",
+   "beat": "起拍建立、承拍保持、转拍可换；收拍让位给爆点"
+  },
+  {
+   "name": "烟雾遮镜转场",
+   "en": "smoke wipe transition",
+   "use": "烟雾遮满画面换场",
+   "cat": "b",
+   "catName": "流体、烟雾与爆炸",
+   "layer": "atmos",
+   "role": [
+    "trans"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "转场",
+   "tierKey": "trans",
+   "beat": "只放收拍末或镜与镜之间；起拍、承拍禁用"
+  },
+  {
+   "name": "水雾揭示",
+   "en": "atmospheric water mist reveal",
+   "use": "雾散揭示主体",
+   "cat": "b",
+   "catName": "流体、烟雾与爆炸",
+   "layer": "atmos",
+   "role": [
+    "reveal",
+    "establish"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "氛围",
+   "tierKey": "atmos",
+   "beat": "起拍建立、承拍保持、转拍可换；收拍让位给爆点"
+  },
+  {
+   "name": "镜头光晕",
+   "en": "lens flare",
+   "use": "真实感、高亮光源",
+   "cat": "c",
+   "catName": "光效、光学与镜头质感",
+   "layer": "optical",
+   "role": [
+    "punch",
+    "emotion",
+    "reveal"
+   ],
+   "kind": "grade",
+   "burstCapable": false,
+   "useInShot": false,
+   "tier": "光学",
+   "tierKey": "optical",
+   "beat": "全镜贯穿，不占 2 层额度，可叠加在氛围层上"
+  },
+  {
+   "name": "轻微耀斑",
+   "en": "subtle lens flare",
+   "use": "不过度、真实摄影",
+   "cat": "c",
+   "catName": "光效、光学与镜头质感",
+   "layer": "optical",
+   "role": [
+    "punch",
+    "emotion",
+    "reveal"
+   ],
+   "kind": "grade",
+   "burstCapable": false,
+   "useInShot": false,
+   "tier": "光学",
+   "tierKey": "optical",
+   "beat": "全镜贯穿，不占 2 层额度，可叠加在氛围层上"
+  },
+  {
+   "name": "暗角",
+   "en": "vignette / subtle vignette",
+   "use": "真实镜头、聚焦中心",
+   "cat": "c",
+   "catName": "光效、光学与镜头质感",
+   "layer": "atmos",
+   "role": [
+    "cliff",
+    "emotion"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "光学",
+   "tierKey": "optical",
+   "beat": "全镜贯穿，不占 2 层额度，可叠加在氛围层上"
+  },
+  {
+   "name": "5%–8% 轻微暗角",
+   "en": "5–8% vignette",
+   "use": "去 AI 味",
+   "cat": "c",
+   "catName": "光效、光学与镜头质感",
+   "layer": "atmos",
+   "role": [
+    "cliff",
+    "emotion"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "光学",
+   "tierKey": "optical",
+   "beat": "全镜贯穿，不占 2 层额度，可叠加在氛围层上"
+  },
+  {
+   "name": "色差",
+   "en": "chromatic aberration",
+   "use": "高反差边缘的真实感",
+   "cat": "c",
+   "catName": "光效、光学与镜头质感",
+   "layer": "optical",
+   "role": [
+    "punch",
+    "emotion",
+    "reveal"
+   ],
+   "kind": "grade",
+   "burstCapable": false,
+   "useInShot": false,
+   "tier": "光学",
+   "tierKey": "optical",
+   "beat": "全镜贯穿，不占 2 层额度，可叠加在氛围层上"
+  },
+  {
+   "name": "胶片颗粒",
+   "en": "film grain",
+   "use": "复古、电影感",
+   "cat": "c",
+   "catName": "光效、光学与镜头质感",
+   "layer": "optical",
+   "role": [
+    "punch",
+    "emotion",
+    "reveal"
+   ],
+   "kind": "grade",
+   "burstCapable": false,
+   "useInShot": false,
+   "tier": "光学",
+   "tierKey": "optical",
+   "beat": "全镜贯穿，不占 2 层额度，可叠加在氛围层上"
+  },
+  {
+   "name": "35mm 胶片颗粒",
+   "en": "35mm film grain",
+   "use": "颗粒随 ISO 变化",
+   "cat": "c",
+   "catName": "光效、光学与镜头质感",
+   "layer": "optical",
+   "role": [
+    "punch",
+    "emotion",
+    "reveal"
+   ],
+   "kind": "grade",
+   "burstCapable": false,
+   "useInShot": false,
+   "tier": "光学",
+   "tierKey": "optical",
+   "beat": "全镜贯穿，不占 2 层额度，可叠加在氛围层上"
+  },
+  {
+   "name": "运动模糊",
+   "en": "motion blur",
+   "use": "速度感、真实运动",
+   "cat": "c",
+   "catName": "光效、光学与镜头质感",
+   "layer": "burst",
+   "role": [
+    "chase",
+    "punch"
+   ],
+   "kind": "normal",
+   "burstCapable": true,
+   "useInShot": true,
+   "tier": "光学",
+   "tierKey": "optical",
+   "beat": "全镜贯穿，不占 2 层额度，可叠加在氛围层上"
+  },
+  {
+   "name": "动态模糊强度 0.7",
+   "en": "motion blur 0.7",
+   "use": "控制模糊程度",
+   "cat": "c",
+   "catName": "光效、光学与镜头质感",
+   "layer": "burst",
+   "role": [
+    "chase",
+    "punch"
+   ],
+   "kind": "normal",
+   "burstCapable": true,
+   "useInShot": true,
+   "tier": "光学",
+   "tierKey": "optical",
+   "beat": "全镜贯穿，不占 2 层额度，可叠加在氛围层上"
+  },
+  {
+   "name": "传感器噪点",
+   "en": "sensor noise",
+   "use": "低光真实感",
+   "cat": "c",
+   "catName": "光效、光学与镜头质感",
+   "layer": "optical",
+   "role": [
+    "punch",
+    "emotion",
+    "reveal"
+   ],
+   "kind": "grade",
+   "burstCapable": false,
+   "useInShot": false,
+   "tier": "光学",
+   "tierKey": "optical",
+   "beat": "全镜贯穿，不占 2 层额度，可叠加在氛围层上"
+  },
+  {
+   "name": "过曝泛白",
+   "en": "overexposed white",
+   "use": "回忆、梦、冲击",
+   "cat": "c",
+   "catName": "光效、光学与镜头质感",
+   "layer": "burst",
+   "role": [
+    "punch",
+    "emotion",
+    "reveal"
+   ],
+   "kind": "normal",
+   "burstCapable": true,
+   "useInShot": true,
+   "tier": "爆点",
+   "tierKey": "burst",
+   "beat": "只放收拍（11.25–15s）或转拍末；同一时间仅 1 层"
+  },
+  {
+   "name": "高光溢出",
+   "en": "highlight bloom",
+   "use": "强光、梦幻",
+   "cat": "c",
+   "catName": "光效、光学与镜头质感",
+   "layer": "optical",
+   "role": [
+    "punch",
+    "emotion",
+    "reveal"
+   ],
+   "kind": "grade",
+   "burstCapable": false,
+   "useInShot": false,
+   "tier": "光学",
+   "tierKey": "optical",
+   "beat": "全镜贯穿，不占 2 层额度，可叠加在氛围层上"
+  },
+  {
+   "name": "轮廓光",
+   "en": "rim light",
+   "use": "主体边缘分离",
+   "cat": "c",
+   "catName": "光效、光学与镜头质感",
+   "layer": "atmos",
+   "role": [
+    "entrance",
+    "emotion"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "氛围",
+   "tierKey": "atmos",
+   "beat": "起拍建立、承拍保持、转拍可换；收拍让位给爆点"
+  },
+  {
+   "name": "逆光",
+   "en": "backlight",
+   "use": "剪影、氛围",
+   "cat": "c",
+   "catName": "光效、光学与镜头质感",
+   "layer": "atmos",
+   "role": [
+    "punch",
+    "emotion",
+    "reveal"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "氛围",
+   "tierKey": "atmos",
+   "beat": "起拍建立、承拍保持、转拍可换；收拍让位给爆点"
+  },
+  {
+   "name": "体积光",
+   "en": "volumetric light",
+   "use": "光柱、雾气中的光",
+   "cat": "c",
+   "catName": "光效、光学与镜头质感",
+   "layer": "optical",
+   "role": [
+    "punch",
+    "emotion",
+    "reveal"
+   ],
+   "kind": "grade",
+   "burstCapable": false,
+   "useInShot": false,
+   "tier": "氛围",
+   "tierKey": "atmos",
+   "beat": "起拍建立、承拍保持、转拍可换；收拍让位给爆点"
+  },
+  {
+   "name": "丁达尔光",
+   "en": "Tyndall effect / god rays",
+   "use": "林间、室内光柱",
+   "cat": "c",
+   "catName": "光效、光学与镜头质感",
+   "layer": "atmos",
+   "role": [
+    "establish",
+    "entrance"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "氛围",
+   "tierKey": "atmos",
+   "beat": "起拍建立、承拍保持、转拍可换；收拍让位给爆点"
+  },
+  {
+   "name": "镜头眩光",
+   "en": "lens glare",
+   "use": "强光直射",
+   "cat": "c",
+   "catName": "光效、光学与镜头质感",
+   "layer": "optical",
+   "role": [
+    "punch",
+    "emotion",
+    "reveal"
+   ],
+   "kind": "grade",
+   "burstCapable": false,
+   "useInShot": false,
+   "tier": "光学",
+   "tierKey": "optical",
+   "beat": "全镜贯穿，不占 2 层额度，可叠加在氛围层上"
+  },
+  {
+   "name": "光斑",
+   "en": "light spots / bokeh lights",
+   "use": "夜景虚化光斑",
+   "cat": "c",
+   "catName": "光效、光学与镜头质感",
+   "layer": "atmos",
+   "role": [
+    "punch",
+    "emotion",
+    "reveal"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "光学",
+   "tierKey": "optical",
+   "beat": "全镜贯穿，不占 2 层额度，可叠加在氛围层上"
+  },
+  {
+   "name": "色散",
+   "en": "dispersion",
+   "use": "高反差边缘彩色",
+   "cat": "c",
+   "catName": "光效、光学与镜头质感",
+   "layer": "optical",
+   "role": [
+    "punch",
+    "emotion",
+    "reveal"
+   ],
+   "kind": "grade",
+   "burstCapable": false,
+   "useInShot": false,
+   "tier": "光学",
+   "tierKey": "optical",
+   "beat": "全镜贯穿，不占 2 层额度，可叠加在氛围层上"
+  },
+  {
+   "name": "柔光",
+   "en": "soft light / diffusion",
+   "use": "柔和氛围",
+   "cat": "c",
+   "catName": "光效、光学与镜头质感",
+   "layer": "atmos",
+   "role": [
+    "punch",
+    "emotion",
+    "reveal"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "光学",
+   "tierKey": "optical",
+   "beat": "全镜贯穿，不占 2 层额度，可叠加在氛围层上"
+  },
+  {
+   "name": "硬光",
+   "en": "hard light",
+   "use": "强对比、悬疑",
+   "cat": "c",
+   "catName": "光效、光学与镜头质感",
+   "layer": "optical",
+   "role": [
+    "punch",
+    "emotion",
+    "reveal"
+   ],
+   "kind": "grade",
+   "burstCapable": false,
+   "useInShot": false,
+   "tier": "氛围",
+   "tierKey": "atmos",
+   "beat": "起拍建立、承拍保持、转拍可换；收拍让位给爆点"
+  },
+  {
+   "name": "低照度",
+   "en": "low-key lighting",
+   "use": "悬疑、黑色电影",
+   "cat": "c",
+   "catName": "光效、光学与镜头质感",
+   "layer": "atmos",
+   "role": [
+    "punch",
+    "emotion",
+    "reveal"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "风格",
+   "tierKey": "style",
+   "beat": "整镜统一覆写，不与局部特效混用"
+  },
+  {
+   "name": "高调光",
+   "en": "high-key lighting",
+   "use": "明亮、喜剧、广告",
+   "cat": "c",
+   "catName": "光效、光学与镜头质感",
+   "layer": "atmos",
+   "role": [
+    "punch",
+    "emotion",
+    "reveal"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "风格",
+   "tierKey": "style",
+   "beat": "整镜统一覆写，不与局部特效混用"
+  },
+  {
+   "name": "青橙对比",
+   "en": "teal and orange grade",
+   "use": "电影感调色",
+   "cat": "c",
+   "catName": "光效、光学与镜头质感",
+   "layer": "optical",
+   "role": [
+    "punch",
+    "emotion",
+    "reveal"
+   ],
+   "kind": "grade",
+   "burstCapable": false,
+   "useInShot": false,
+   "tier": "风格",
+   "tierKey": "style",
+   "beat": "整镜统一覆写，不与局部特效混用"
+  },
+  {
+   "name": "漂白效果",
+   "en": "bleach bypass",
+   "use": "战争、回忆、粗粝",
+   "cat": "c",
+   "catName": "光效、光学与镜头质感",
+   "layer": "optical",
+   "role": [
+    "punch",
+    "emotion",
+    "reveal"
+   ],
+   "kind": "grade",
+   "burstCapable": false,
+   "useInShot": false,
+   "tier": "风格",
+   "tierKey": "style",
+   "beat": "整镜统一覆写，不与局部特效混用"
+  },
+  {
+   "name": "低饱和",
+   "en": "low saturation",
+   "use": "冷静、压抑",
+   "cat": "c",
+   "catName": "光效、光学与镜头质感",
+   "layer": "optical",
+   "role": [
+    "punch",
+    "emotion",
+    "reveal"
+   ],
+   "kind": "grade",
+   "burstCapable": false,
+   "useInShot": false,
+   "tier": "风格",
+   "tierKey": "style",
+   "beat": "整镜统一覆写，不与局部特效混用"
+  },
+  {
+   "name": "HDR",
+   "en": "HDR",
+   "use": "高动态范围",
+   "cat": "c",
+   "catName": "光效、光学与镜头质感",
+   "layer": "optical",
+   "role": [
+    "punch",
+    "emotion",
+    "reveal"
+   ],
+   "kind": "grade",
+   "burstCapable": false,
+   "useInShot": false,
+   "tier": "光学",
+   "tierKey": "optical",
+   "beat": "全镜贯穿，不占 2 层额度，可叠加在氛围层上"
+  },
+  {
+   "name": "RAW 质感",
+   "en": "RAW texture",
+   "use": "真实、未加工感",
+   "cat": "c",
+   "catName": "光效、光学与镜头质感",
+   "layer": "optical",
+   "role": [
+    "punch",
+    "emotion",
+    "reveal"
+   ],
+   "kind": "grade",
+   "burstCapable": false,
+   "useInShot": false,
+   "tier": "光学",
+   "tierKey": "optical",
+   "beat": "全镜贯穿，不占 2 层额度，可叠加在氛围层上"
+  },
+  {
+   "name": "轻微桶形畸变",
+   "en": "subtle barrel distortion",
+   "use": "广角真实感",
+   "cat": "c",
+   "catName": "光效、光学与镜头质感",
+   "layer": "optical",
+   "role": [
+    "punch",
+    "emotion",
+    "reveal"
+   ],
+   "kind": "grade",
+   "burstCapable": false,
+   "useInShot": false,
+   "tier": "光学",
+   "tierKey": "optical",
+   "beat": "全镜贯穿，不占 2 层额度，可叠加在氛围层上"
+  },
+  {
+   "name": "镜头呼吸",
+   "en": "lens breathing",
+   "use": "焦点微动、真实镜头",
+   "cat": "c",
+   "catName": "光效、光学与镜头质感",
+   "layer": "atmos",
+   "role": [
+    "punch",
+    "emotion",
+    "reveal"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "光学",
+   "tierKey": "optical",
+   "beat": "全镜贯穿，不占 2 层额度，可叠加在氛围层上"
+  },
+  {
+   "name": "遮挡转场",
+   "en": "occlusion wipe",
+   "use": "遮挡物遮满画面后换场",
+   "cat": "d",
+   "catName": "转场特效",
+   "layer": "trans",
+   "role": [
+    "trans"
+   ],
+   "kind": "transition",
+   "burstCapable": false,
+   "useInShot": false,
+   "tier": "转场",
+   "tierKey": "trans",
+   "beat": "只放收拍末或镜与镜之间；起拍、承拍禁用"
+  },
+  {
+   "name": "匹配剪辑转场",
+   "en": "match cut transition",
+   "use": "形状/动作匹配",
+   "cat": "d",
+   "catName": "转场特效",
+   "layer": "trans",
+   "role": [
+    "trans"
+   ],
+   "kind": "transition",
+   "burstCapable": false,
+   "useInShot": false,
+   "tier": "转场",
+   "tierKey": "trans",
+   "beat": "只放收拍末或镜与镜之间；起拍、承拍禁用"
+  },
+  {
+   "name": "形变转场",
+   "en": "morph transition",
+   "use": "物体变形过渡",
+   "cat": "d",
+   "catName": "转场特效",
+   "layer": "trans",
+   "role": [
+    "trans"
+   ],
+   "kind": "transition",
+   "burstCapable": false,
+   "useInShot": false,
+   "tier": "转场",
+   "tierKey": "trans",
+   "beat": "只放收拍末或镜与镜之间；起拍、承拍禁用"
+  },
+  {
+   "name": "甩镜转场",
+   "en": "whip pan transition",
+   "use": "快速横摇衔接",
+   "cat": "d",
+   "catName": "转场特效",
+   "layer": "trans",
+   "role": [
+    "trans"
+   ],
+   "kind": "transition",
+   "burstCapable": false,
+   "useInShot": false,
+   "tier": "转场",
+   "tierKey": "trans",
+   "beat": "只放收拍末或镜与镜之间；起拍、承拍禁用"
+  },
+  {
+   "name": "闪白转场",
+   "en": "flash white transition",
+   "use": "冲击、回忆",
+   "cat": "d",
+   "catName": "转场特效",
+   "layer": "trans",
+   "role": [
+    "punch",
+    "twist"
+   ],
+   "kind": "transition",
+   "burstCapable": true,
+   "useInShot": false,
+   "tier": "转场",
+   "tierKey": "trans",
+   "beat": "只放收拍末或镜与镜之间；起拍、承拍禁用"
+  },
+  {
+   "name": "闪黑转场",
+   "en": "flash black transition",
+   "use": "悬疑、时间跳转",
+   "cat": "d",
+   "catName": "转场特效",
+   "layer": "trans",
+   "role": [
+    "twist",
+    "cliff"
+   ],
+   "kind": "transition",
+   "burstCapable": true,
+   "useInShot": false,
+   "tier": "转场",
+   "tierKey": "trans",
+   "beat": "只放收拍末或镜与镜之间；起拍、承拍禁用"
+  },
+  {
+   "name": "定格碎裂转场",
+   "en": "freeze frame shatters into transition",
+   "use": "闪回、MV",
+   "cat": "d",
+   "catName": "转场特效",
+   "layer": "trans",
+   "role": [
+    "trans"
+   ],
+   "kind": "transition",
+   "burstCapable": true,
+   "useInShot": false,
+   "tier": "转场",
+   "tierKey": "trans",
+   "beat": "只放收拍末或镜与镜之间；起拍、承拍禁用"
+  },
+  {
+   "name": "粒子消散转场",
+   "en": "particle dissolve transition",
+   "use": "魔法、梦幻",
+   "cat": "d",
+   "catName": "转场特效",
+   "layer": "trans",
+   "role": [
+    "trans"
+   ],
+   "kind": "transition",
+   "burstCapable": false,
+   "useInShot": false,
+   "tier": "转场",
+   "tierKey": "trans",
+   "beat": "只放收拍末或镜与镜之间；起拍、承拍禁用"
+  },
+  {
+   "name": "烟雾揭示转场",
+   "en": "smoke reveal transition",
+   "use": "雾散换场",
+   "cat": "d",
+   "catName": "转场特效",
+   "layer": "trans",
+   "role": [
+    "reveal"
+   ],
+   "kind": "transition",
+   "burstCapable": false,
+   "useInShot": false,
+   "tier": "转场",
+   "tierKey": "trans",
+   "beat": "只放收拍末或镜与镜之间；起拍、承拍禁用"
+  },
+  {
+   "name": "水雾揭示转场",
+   "en": "mist reveal transition",
+   "use": "水汽散开",
+   "cat": "d",
+   "catName": "转场特效",
+   "layer": "trans",
+   "role": [
+    "reveal"
+   ],
+   "kind": "transition",
+   "burstCapable": false,
+   "useInShot": false,
+   "tier": "转场",
+   "tierKey": "trans",
+   "beat": "只放收拍末或镜与镜之间；起拍、承拍禁用"
+  },
+  {
+   "name": "墨色扩散转场",
+   "en": "ink diffusion transition",
+   "use": "国风、水墨",
+   "cat": "d",
+   "catName": "转场特效",
+   "layer": "trans",
+   "role": [
+    "trans"
+   ],
+   "kind": "transition",
+   "burstCapable": false,
+   "useInShot": false,
+   "tier": "转场",
+   "tierKey": "trans",
+   "beat": "只放收拍末或镜与镜之间；起拍、承拍禁用"
+  },
+  {
+   "name": "液体金属转场",
+   "en": "liquid metal transition",
+   "use": "科幻、变形",
+   "cat": "d",
+   "catName": "转场特效",
+   "layer": "trans",
+   "role": [
+    "trans"
+   ],
+   "kind": "transition",
+   "burstCapable": false,
+   "useInShot": false,
+   "tier": "转场",
+   "tierKey": "trans",
+   "beat": "只放收拍末或镜与镜之间；起拍、承拍禁用"
+  },
+  {
+   "name": "裂纹蔓延转场",
+   "en": "cracks spreading transition",
+   "use": "破碎、变身",
+   "cat": "d",
+   "catName": "转场特效",
+   "layer": "trans",
+   "role": [
+    "trans"
+   ],
+   "kind": "transition",
+   "burstCapable": true,
+   "useInShot": false,
+   "tier": "转场",
+   "tierKey": "trans",
+   "beat": "只放收拍末或镜与镜之间；起拍、承拍禁用"
+  },
+  {
+   "name": "速度渐变转场",
+   "en": "speed ramp transition",
+   "use": "慢→快换场",
+   "cat": "d",
+   "catName": "转场特效",
+   "layer": "trans",
+   "role": [
+    "trans"
+   ],
+   "kind": "transition",
+   "burstCapable": true,
+   "useInShot": false,
+   "tier": "转场",
+   "tierKey": "trans",
+   "beat": "只放收拍末或镜与镜之间；起拍、承拍禁用"
+  },
+  {
+   "name": "叠化转场",
+   "en": "dissolve transition",
+   "use": "时间过渡",
+   "cat": "d",
+   "catName": "转场特效",
+   "layer": "trans",
+   "role": [
+    "trans"
+   ],
+   "kind": "transition",
+   "burstCapable": false,
+   "useInShot": false,
+   "tier": "转场",
+   "tierKey": "trans",
+   "beat": "只放收拍末或镜与镜之间；起拍、承拍禁用"
+  },
+  {
+   "name": "划变转场",
+   "en": "wipe transition",
+   "use": "空间切换",
+   "cat": "d",
+   "catName": "转场特效",
+   "layer": "trans",
+   "role": [
+    "dialogue",
+    "emotion"
+   ],
+   "kind": "transition",
+   "burstCapable": false,
+   "useInShot": false,
+   "tier": "转场",
+   "tierKey": "trans",
+   "beat": "只放收拍末或镜与镜之间；起拍、承拍禁用"
+  },
+  {
+   "name": "翻页转场",
+   "en": "page turn transition",
+   "use": "书、回忆",
+   "cat": "d",
+   "catName": "转场特效",
+   "layer": "trans",
+   "role": [
+    "trans"
+   ],
+   "kind": "transition",
+   "burstCapable": false,
+   "useInShot": false,
+   "tier": "转场",
+   "tierKey": "trans",
+   "beat": "只放收拍末或镜与镜之间；起拍、承拍禁用"
+  },
+  {
+   "name": "遮罩文字转场",
+   "en": "text appears through masking",
+   "use": "广告、片头",
+   "cat": "d",
+   "catName": "转场特效",
+   "layer": "trans",
+   "role": [
+    "trans"
+   ],
+   "kind": "transition",
+   "burstCapable": false,
+   "useInShot": false,
+   "tier": "转场",
+   "tierKey": "trans",
+   "beat": "只放收拍末或镜与镜之间；起拍、承拍禁用"
+  },
+  {
+   "name": "无缝渐变转场",
+   "en": "seamless gradient transition",
+   "use": "平滑换场",
+   "cat": "d",
+   "catName": "转场特效",
+   "layer": "trans",
+   "role": [
+    "trans"
+   ],
+   "kind": "transition",
+   "burstCapable": false,
+   "useInShot": false,
+   "tier": "转场",
+   "tierKey": "trans",
+   "beat": "只放收拍末或镜与镜之间；起拍、承拍禁用"
+  },
+  {
+   "name": "跳切转场",
+   "en": "jump cut transition",
+   "use": "时间压缩",
+   "cat": "d",
+   "catName": "转场特效",
+   "layer": "trans",
+   "role": [
+    "trans"
+   ],
+   "kind": "transition",
+   "burstCapable": false,
+   "useInShot": false,
+   "tier": "转场",
+   "tierKey": "trans",
+   "beat": "只放收拍末或镜与镜之间；起拍、承拍禁用"
+  },
+  {
+   "name": "画中画转场",
+   "en": "picture-in-picture transition",
+   "use": "多线叙事",
+   "cat": "d",
+   "catName": "转场特效",
+   "layer": "trans",
+   "role": [
+    "trans"
+   ],
+   "kind": "transition",
+   "burstCapable": false,
+   "useInShot": false,
+   "tier": "转场",
+   "tierKey": "trans",
+   "beat": "只放收拍末或镜与镜之间；起拍、承拍禁用"
+  },
+  {
+   "name": "分屏转场",
+   "en": "split screen transition",
+   "use": "同时空对照",
+   "cat": "d",
+   "catName": "转场特效",
+   "layer": "trans",
+   "role": [
+    "trans"
+   ],
+   "kind": "transition",
+   "burstCapable": false,
+   "useInShot": false,
+   "tier": "转场",
+   "tierKey": "trans",
+   "beat": "只放收拍末或镜与镜之间；起拍、承拍禁用"
+  },
+  {
+   "name": "旋转转场",
+   "en": "spin transition",
+   "use": "动感换场",
+   "cat": "d",
+   "catName": "转场特效",
+   "layer": "trans",
+   "role": [
+    "trans"
+   ],
+   "kind": "transition",
+   "burstCapable": false,
+   "useInShot": false,
+   "tier": "转场",
+   "tierKey": "trans",
+   "beat": "只放收拍末或镜与镜之间；起拍、承拍禁用"
+  },
+  {
+   "name": "缩放转场",
+   "en": "zoom transition",
+   "use": "推近/拉远换场",
+   "cat": "d",
+   "catName": "转场特效",
+   "layer": "trans",
+   "role": [
+    "trans"
+   ],
+   "kind": "transition",
+   "burstCapable": false,
+   "useInShot": false,
+   "tier": "转场",
+   "tierKey": "trans",
+   "beat": "只放收拍末或镜与镜之间；起拍、承拍禁用"
+  },
+  {
+   "name": "光效转场",
+   "en": "light flare transition",
+   "use": "强光遮镜换场",
+   "cat": "d",
+   "catName": "转场特效",
+   "layer": "trans",
+   "role": [
+    "trans"
+   ],
+   "kind": "transition",
+   "burstCapable": true,
+   "useInShot": false,
+   "tier": "转场",
+   "tierKey": "trans",
+   "beat": "只放收拍末或镜与镜之间；起拍、承拍禁用"
+  },
+  {
+   "name": "水墨化",
+   "en": "black-and-white ink wash style",
+   "use": "东方美学、功夫",
+   "cat": "e",
+   "catName": "变形、材质与风格化",
+   "layer": "optical",
+   "role": [
+    "twist",
+    "emotion"
+   ],
+   "kind": "style",
+   "burstCapable": false,
+   "useInShot": false,
+   "tier": "风格",
+   "tierKey": "style",
+   "beat": "整镜统一覆写，不与局部特效混用"
+  },
+  {
+   "name": "水墨太极动作",
+   "en": "ink wash tai chi",
+   "use": "国风动作",
+   "cat": "e",
+   "catName": "变形、材质与风格化",
+   "layer": "optical",
+   "role": [
+    "twist",
+    "emotion"
+   ],
+   "kind": "style",
+   "burstCapable": false,
+   "useInShot": false,
+   "tier": "风格",
+   "tierKey": "style",
+   "beat": "整镜统一覆写，不与局部特效混用"
+  },
+  {
+   "name": "裂纹蔓延",
+   "en": "cracks spreading",
+   "use": "变身、超能力",
+   "cat": "e",
+   "catName": "变形、材质与风格化",
+   "layer": "burst",
+   "role": [
+    "twist",
+    "emotion"
+   ],
+   "kind": "normal",
+   "burstCapable": true,
+   "useInShot": true,
+   "tier": "氛围",
+   "tierKey": "atmos",
+   "beat": "起拍建立、承拍保持、转拍可换；收拍让位给爆点"
+  },
+  {
+   "name": "粒子消散变形",
+   "en": "particles dissolve and morph",
+   "use": "Before/After",
+   "cat": "e",
+   "catName": "变形、材质与风格化",
+   "layer": "optical",
+   "role": [
+    "twist",
+    "emotion"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "风格",
+   "tierKey": "style",
+   "beat": "整镜统一覆写，不与局部特效混用"
+  },
+  {
+   "name": "衣物替换无缝转场",
+   "en": "seamless wardrobe change",
+   "use": "变身、换装",
+   "cat": "e",
+   "catName": "变形、材质与风格化",
+   "layer": "optical",
+   "role": [
+    "twist",
+    "emotion"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "风格",
+   "tierKey": "style",
+   "beat": "整镜统一覆写，不与局部特效混用"
+  },
+  {
+   "name": "金属化",
+   "en": "metallization",
+   "use": "科幻、装甲",
+   "cat": "e",
+   "catName": "变形、材质与风格化",
+   "layer": "optical",
+   "role": [
+    "twist",
+    "emotion"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "风格",
+   "tierKey": "style",
+   "beat": "整镜统一覆写，不与局部特效混用"
+  },
+  {
+   "name": "玻璃化",
+   "en": "glassification",
+   "use": "脆弱、艺术",
+   "cat": "e",
+   "catName": "变形、材质与风格化",
+   "layer": "optical",
+   "role": [
+    "twist",
+    "emotion"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "风格",
+   "tierKey": "style",
+   "beat": "整镜统一覆写，不与局部特效混用"
+  },
+  {
+   "name": "液化",
+   "en": "liquefaction",
+   "use": "恐怖、超现实",
+   "cat": "e",
+   "catName": "变形、材质与风格化",
+   "layer": "optical",
+   "role": [
+    "twist",
+    "emotion"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "风格",
+   "tierKey": "style",
+   "beat": "整镜统一覆写，不与局部特效混用"
+  },
+  {
+   "name": "沙化",
+   "en": "sandification",
+   "use": "消散、时间",
+   "cat": "e",
+   "catName": "变形、材质与风格化",
+   "layer": "optical",
+   "role": [
+    "twist",
+    "emotion"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "风格",
+   "tierKey": "style",
+   "beat": "整镜统一覆写，不与局部特效混用"
+  },
+  {
+   "name": "冻结",
+   "en": "freezing",
+   "use": "时间停止、冰系",
+   "cat": "e",
+   "catName": "变形、材质与风格化",
+   "layer": "optical",
+   "role": [
+    "twist",
+    "emotion"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "风格",
+   "tierKey": "style",
+   "beat": "整镜统一覆写，不与局部特效混用"
+  },
+  {
+   "name": "燃烧殆尽",
+   "en": "burning away",
+   "use": "消失、毁灭",
+   "cat": "e",
+   "catName": "变形、材质与风格化",
+   "layer": "burst",
+   "role": [
+    "twist",
+    "emotion"
+   ],
+   "kind": "normal",
+   "burstCapable": true,
+   "useInShot": true,
+   "tier": "爆点",
+   "tierKey": "burst",
+   "beat": "只放收拍（11.25–15s）或转拍末；同一时间仅 1 层"
+  },
+  {
+   "name": "像素化",
+   "en": "pixelation",
+   "use": "科技、故障",
+   "cat": "e",
+   "catName": "变形、材质与风格化",
+   "layer": "optical",
+   "role": [
+    "twist",
+    "emotion"
+   ],
+   "kind": "style",
+   "burstCapable": false,
+   "useInShot": false,
+   "tier": "风格",
+   "tierKey": "style",
+   "beat": "整镜统一覆写，不与局部特效混用"
+  },
+  {
+   "name": "故障艺术",
+   "en": "glitch art",
+   "use": "赛博、信号干扰",
+   "cat": "e",
+   "catName": "变形、材质与风格化",
+   "layer": "burst",
+   "role": [
+    "twist"
+   ],
+   "kind": "normal",
+   "burstCapable": true,
+   "useInShot": true,
+   "tier": "风格",
+   "tierKey": "style",
+   "beat": "整镜统一覆写，不与局部特效混用"
+  },
+  {
+   "name": "低多边形化",
+   "en": "low-poly morph",
+   "use": "风格化、游戏感",
+   "cat": "e",
+   "catName": "变形、材质与风格化",
+   "layer": "optical",
+   "role": [
+    "twist",
+    "emotion"
+   ],
+   "kind": "style",
+   "burstCapable": false,
+   "useInShot": false,
+   "tier": "风格",
+   "tierKey": "style",
+   "beat": "整镜统一覆写，不与局部特效混用"
+  },
+  {
+   "name": "素描线稿化",
+   "en": "sketch line art morph",
+   "use": "艺术、回忆",
+   "cat": "e",
+   "catName": "变形、材质与风格化",
+   "layer": "optical",
+   "role": [
+    "twist",
+    "emotion"
+   ],
+   "kind": "style",
+   "burstCapable": false,
+   "useInShot": false,
+   "tier": "风格",
+   "tierKey": "style",
+   "beat": "整镜统一覆写，不与局部特效混用"
+  },
+  {
+   "name": "油画笔触化",
+   "en": "oil painting brushstroke",
+   "use": "艺术、梦境",
+   "cat": "e",
+   "catName": "变形、材质与风格化",
+   "layer": "optical",
+   "role": [
+    "twist",
+    "emotion"
+   ],
+   "kind": "style",
+   "burstCapable": false,
+   "useInShot": false,
+   "tier": "风格",
+   "tierKey": "style",
+   "beat": "整镜统一覆写，不与局部特效混用"
+  },
+  {
+   "name": "黏土定格化",
+   "en": "clay stop-motion look",
+   "use": "怪诞、差异化",
+   "cat": "e",
+   "catName": "变形、材质与风格化",
+   "layer": "optical",
+   "role": [
+    "twist",
+    "emotion"
+   ],
+   "kind": "style",
+   "burstCapable": false,
+   "useInShot": false,
+   "tier": "风格",
+   "tierKey": "style",
+   "beat": "整镜统一覆写，不与局部特效混用"
+  },
+  {
+   "name": "2D 平涂化",
+   "en": "2D flat color",
+   "use": "国潮、低成本",
+   "cat": "e",
+   "catName": "变形、材质与风格化",
+   "layer": "optical",
+   "role": [
+    "twist",
+    "emotion"
+   ],
+   "kind": "style",
+   "burstCapable": false,
+   "useInShot": false,
+   "tier": "风格",
+   "tierKey": "style",
+   "beat": "整镜统一覆写，不与局部特效混用"
+  },
+  {
+   "name": "赛博霓虹化",
+   "en": "cyberpunk neon",
+   "use": "科幻、夜城",
+   "cat": "e",
+   "catName": "变形、材质与风格化",
+   "layer": "optical",
+   "role": [
+    "twist",
+    "emotion"
+   ],
+   "kind": "style",
+   "burstCapable": false,
+   "useInShot": false,
+   "tier": "风格",
+   "tierKey": "style",
+   "beat": "整镜统一覆写，不与局部特效混用"
+  },
+  {
+   "name": "蒸汽波",
+   "en": "vaporwave",
+   "use": "复古未来",
+   "cat": "e",
+   "catName": "变形、材质与风格化",
+   "layer": "optical",
+   "role": [
+    "twist",
+    "emotion"
+   ],
+   "kind": "style",
+   "burstCapable": false,
+   "useInShot": false,
+   "tier": "风格",
+   "tierKey": "style",
+   "beat": "整镜统一覆写，不与局部特效混用"
+  },
+  {
+   "name": "哥特化",
+   "en": "gothic",
+   "use": "暗黑、恐怖",
+   "cat": "e",
+   "catName": "变形、材质与风格化",
+   "layer": "optical",
+   "role": [
+    "twist",
+    "emotion"
+   ],
+   "kind": "style",
+   "burstCapable": false,
+   "useInShot": false,
+   "tier": "风格",
+   "tierKey": "style",
+   "beat": "整镜统一覆写，不与局部特效混用"
+  },
+  {
+   "name": "洛可可化",
+   "en": "rococo",
+   "use": "华丽、宫廷",
+   "cat": "e",
+   "catName": "变形、材质与风格化",
+   "layer": "optical",
+   "role": [
+    "twist",
+    "emotion"
+   ],
+   "kind": "style",
+   "burstCapable": false,
+   "useInShot": false,
+   "tier": "风格",
+   "tierKey": "style",
+   "beat": "整镜统一覆写，不与局部特效混用"
+  },
+  {
+   "name": "极简主义",
+   "en": "minimalism",
+   "use": "干净、高级",
+   "cat": "e",
+   "catName": "变形、材质与风格化",
+   "layer": "optical",
+   "role": [
+    "twist",
+    "emotion"
+   ],
+   "kind": "style",
+   "burstCapable": false,
+   "useInShot": false,
+   "tier": "风格",
+   "tierKey": "style",
+   "beat": "整镜统一覆写，不与局部特效混用"
+  },
+  {
+   "name": "超现实主义",
+   "en": "surrealism",
+   "use": "梦境、荒诞",
+   "cat": "e",
+   "catName": "变形、材质与风格化",
+   "layer": "optical",
+   "role": [
+    "twist",
+    "emotion"
+   ],
+   "kind": "style",
+   "burstCapable": false,
+   "useInShot": false,
+   "tier": "风格",
+   "tierKey": "style",
+   "beat": "整镜统一覆写，不与局部特效混用"
+  },
+  {
+   "name": "巨物恐惧",
+   "en": "megalophobia",
+   "use": "压迫、史诗",
+   "cat": "e",
+   "catName": "变形、材质与风格化",
+   "layer": "optical",
+   "role": [
+    "twist",
+    "emotion"
+   ],
+   "kind": "style",
+   "burstCapable": false,
+   "useInShot": false,
+   "tier": "风格",
+   "tierKey": "style",
+   "beat": "整镜统一覆写，不与局部特效混用"
+  },
+  {
+   "name": "雨",
+   "en": "rain",
+   "use": "氛围、情绪",
+   "cat": "f",
+   "catName": "环境、氛围与天气",
+   "layer": "atmos",
+   "role": [
+    "establish",
+    "cliff",
+    "atmosphere"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "氛围",
+   "tierKey": "atmos",
+   "beat": "起拍建立、承拍保持、转拍可换；收拍让位给爆点"
+  },
+  {
+   "name": "暴雨逆光",
+   "en": "rain backlit",
+   "use": "动作、灾难",
+   "cat": "f",
+   "catName": "环境、氛围与天气",
+   "layer": "atmos",
+   "role": [
+    "establish",
+    "cliff",
+    "atmosphere"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "氛围",
+   "tierKey": "atmos",
+   "beat": "起拍建立、承拍保持、转拍可换；收拍让位给爆点"
+  },
+  {
+   "name": "雪",
+   "en": "snow",
+   "use": "冬季、纯净",
+   "cat": "f",
+   "catName": "环境、氛围与天气",
+   "layer": "atmos",
+   "role": [
+    "establish",
+    "cliff",
+    "atmosphere"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "氛围",
+   "tierKey": "atmos",
+   "beat": "起拍建立、承拍保持、转拍可换；收拍让位给爆点"
+  },
+  {
+   "name": "雾",
+   "en": "fog / mist",
+   "use": "悬疑、隐藏",
+   "cat": "f",
+   "catName": "环境、氛围与天气",
+   "layer": "atmos",
+   "role": [
+    "reveal",
+    "establish"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "氛围",
+   "tierKey": "atmos",
+   "beat": "起拍建立、承拍保持、转拍可换；收拍让位给爆点"
+  },
+  {
+   "name": "烟尘",
+   "en": "smoke dust",
+   "use": "战斗、废墟",
+   "cat": "f",
+   "catName": "环境、氛围与天气",
+   "layer": "atmos",
+   "role": [
+    "dialogue",
+    "establish"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "氛围",
+   "tierKey": "atmos",
+   "beat": "起拍建立、承拍保持、转拍可换；收拍让位给爆点"
+  },
+  {
+   "name": "闪电侧光",
+   "en": "lightning side light",
+   "use": "暴雨、紧张",
+   "cat": "f",
+   "catName": "环境、氛围与天气",
+   "layer": "burst",
+   "role": [
+    "punch",
+    "twist"
+   ],
+   "kind": "normal",
+   "burstCapable": true,
+   "useInShot": true,
+   "tier": "爆点",
+   "tierKey": "burst",
+   "beat": "只放收拍（11.25–15s）或转拍末；同一时间仅 1 层"
+  },
+  {
+   "name": "风",
+   "en": "wind",
+   "use": "动态、自然",
+   "cat": "f",
+   "catName": "环境、氛围与天气",
+   "layer": "atmos",
+   "role": [
+    "establish",
+    "cliff",
+    "atmosphere"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "氛围",
+   "tierKey": "atmos",
+   "beat": "起拍建立、承拍保持、转拍可换；收拍让位给爆点"
+  },
+  {
+   "name": "沙尘暴",
+   "en": "sandstorm",
+   "use": "荒漠、压迫",
+   "cat": "f",
+   "catName": "环境、氛围与天气",
+   "layer": "atmos",
+   "role": [
+    "establish",
+    "cliff",
+    "atmosphere"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "氛围",
+   "tierKey": "atmos",
+   "beat": "起拍建立、承拍保持、转拍可换；收拍让位给爆点"
+  },
+  {
+   "name": "花瓣飘落",
+   "en": "falling petals",
+   "use": "浪漫、古风",
+   "cat": "f",
+   "catName": "环境、氛围与天气",
+   "layer": "atmos",
+   "role": [
+    "establish",
+    "cliff",
+    "atmosphere"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "氛围",
+   "tierKey": "atmos",
+   "beat": "起拍建立、承拍保持、转拍可换；收拍让位给爆点"
+  },
+  {
+   "name": "落叶",
+   "en": "falling leaves",
+   "use": "秋、时间",
+   "cat": "f",
+   "catName": "环境、氛围与天气",
+   "layer": "atmos",
+   "role": [
+    "establish",
+    "cliff",
+    "atmosphere"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "氛围",
+   "tierKey": "atmos",
+   "beat": "起拍建立、承拍保持、转拍可换；收拍让位给爆点"
+  },
+  {
+   "name": "萤火虫",
+   "en": "fireflies",
+   "use": "夏夜、梦幻",
+   "cat": "f",
+   "catName": "环境、氛围与天气",
+   "layer": "atmos",
+   "role": [
+    "establish",
+    "cliff",
+    "atmosphere"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "氛围",
+   "tierKey": "atmos",
+   "beat": "起拍建立、承拍保持、转拍可换；收拍让位给爆点"
+  },
+  {
+   "name": "极光",
+   "en": "aurora",
+   "use": "奇幻、史诗",
+   "cat": "f",
+   "catName": "环境、氛围与天气",
+   "layer": "atmos",
+   "role": [
+    "establish",
+    "cliff",
+    "atmosphere"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "氛围",
+   "tierKey": "atmos",
+   "beat": "起拍建立、承拍保持、转拍可换；收拍让位给爆点"
+  },
+  {
+   "name": "星空",
+   "en": "starry sky",
+   "use": "宏大、宁静",
+   "cat": "f",
+   "catName": "环境、氛围与天气",
+   "layer": "atmos",
+   "role": [
+    "establish",
+    "cliff",
+    "atmosphere"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "氛围",
+   "tierKey": "atmos",
+   "beat": "起拍建立、承拍保持、转拍可换；收拍让位给爆点"
+  },
+  {
+   "name": "晨雾",
+   "en": "morning mist",
+   "use": "江南、悬疑",
+   "cat": "f",
+   "catName": "环境、氛围与天气",
+   "layer": "atmos",
+   "role": [
+    "establish",
+    "cliff"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "氛围",
+   "tierKey": "atmos",
+   "beat": "起拍建立、承拍保持、转拍可换；收拍让位给爆点"
+  },
+  {
+   "name": "黄昏边缘光",
+   "en": "sunset rim light",
+   "use": "温暖、告别",
+   "cat": "f",
+   "catName": "环境、氛围与天气",
+   "layer": "atmos",
+   "role": [
+    "entrance",
+    "cliff"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "氛围",
+   "tierKey": "atmos",
+   "beat": "起拍建立、承拍保持、转拍可换；收拍让位给爆点"
+  },
+  {
+   "name": "霓虹灯反射",
+   "en": "neon reflections",
+   "use": "赛博、夜城",
+   "cat": "f",
+   "catName": "环境、氛围与天气",
+   "layer": "atmos",
+   "role": [
+    "establish",
+    "cliff",
+    "atmosphere"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "氛围",
+   "tierKey": "atmos",
+   "beat": "起拍建立、承拍保持、转拍可换；收拍让位给爆点"
+  },
+  {
+   "name": "水面倒影",
+   "en": "water reflection",
+   "use": "对称、情绪",
+   "cat": "f",
+   "catName": "环境、氛围与天气",
+   "layer": "atmos",
+   "role": [
+    "establish",
+    "cliff",
+    "atmosphere"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "氛围",
+   "tierKey": "atmos",
+   "beat": "起拍建立、承拍保持、转拍可换；收拍让位给爆点"
+  },
+  {
+   "name": "烟雾体积光",
+   "en": "volumetric smoke light",
+   "use": "舞台、神秘",
+   "cat": "f",
+   "catName": "环境、氛围与天气",
+   "layer": "atmos",
+   "role": [
+    "reveal",
+    "emotion"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "氛围",
+   "tierKey": "atmos",
+   "beat": "起拍建立、承拍保持、转拍可换；收拍让位给爆点"
+  },
+  {
+   "name": "爆炸碎片",
+   "en": "explosion debris",
+   "use": "动作、破坏",
+   "cat": "f",
+   "catName": "环境、氛围与天气",
+   "layer": "burst",
+   "role": [
+    "establish",
+    "cliff",
+    "atmosphere"
+   ],
+   "kind": "normal",
+   "burstCapable": true,
+   "useInShot": true,
+   "tier": "爆点",
+   "tierKey": "burst",
+   "beat": "只放收拍（11.25–15s）或转拍末；同一时间仅 1 层"
+  },
+  {
+   "name": "残留痕迹",
+   "en": "residue / aftermath",
+   "use": "特效结束后的真实感",
+   "cat": "f",
+   "catName": "环境、氛围与天气",
+   "layer": "atmos",
+   "role": [
+    "cliff"
+   ],
+   "kind": "normal",
+   "burstCapable": false,
+   "useInShot": true,
+   "tier": "氛围",
+   "tierKey": "atmos",
+   "beat": "起拍建立、承拍保持、转拍可换；收拍让位给爆点"
+  }
+ ],
+ "recipes": [
+  {
+   "code": "establish",
+   "name": "建置时空",
+   "sizeZh": "大远景/航拍",
+   "angle": "平视或俯拍",
+   "camera": [
+    "aerial shot",
+    "slow push in"
+   ],
+   "fx": [
+    "morning mist",
+    "Tyndall effect / god rays"
+   ],
+   "seconds": [
+    4,
+    6
+   ],
+   "rule": "先给空间再给人，运镜只做一次缓慢推进",
+   "cameraPool": [
+    "static shot / locked-off camera",
+    "aerial shot",
+    "epic drone reveal, slow rise",
+    "drone straight up",
+    "establishing shot",
+    "slow push in"
+   ],
+   "fxPool": [
+    "morning mist",
+    "Tyndall effect / god rays",
+    "fog / mist",
+    "atmospheric water mist reveal"
+   ]
+  },
+  {
+   "code": "entrance",
+   "name": "人物出场",
+   "sizeZh": "全景",
+   "angle": "低角度",
+   "camera": [
+    "low angle + push",
+    "slow push in"
+   ],
+   "fx": [
+    "rim light",
+    "dust motes in light"
+   ],
+   "seconds": [
+    3,
+    5
+   ],
+   "rule": "低角度抬人，推近停在半身",
+   "cameraPool": [
+    "static shot / locked-off camera",
+    "low angle + push",
+    "slow push in",
+    "medium shot",
+    "half orbit",
+    "pedestal up",
+    "following shot from behind"
+   ],
+   "fxPool": [
+    "rim light",
+    "sunset rim light",
+    "dust motes in light",
+    "backlight"
+   ]
+  },
+  {
+   "code": "dialogue",
+   "name": "对话推进",
+   "sizeZh": "中景",
+   "angle": "过肩/平视",
+   "camera": [
+    "static shot / locked-off camera",
+    "subtle orbit"
+   ],
+   "fx": [],
+   "seconds": [
+    3,
+    4
+   ],
+   "rule": "能固定就不动，需要空间关系才用轻环绕；特效默认为空",
+   "cameraPool": [
+    "static shot / locked-off camera",
+    "subtle orbit",
+    "over-the-shoulder",
+    "two-shot",
+    "50mm standard lens"
+   ],
+   "fxPool": [
+    "dust motes in light",
+    "cold white vapor"
+   ]
+  },
+  {
+   "code": "emotion",
+   "name": "情绪累积",
+   "sizeZh": "中近景",
+   "angle": "平视或略低",
+   "camera": [
+    "slow push in",
+    "rack focus foreground to background"
+   ],
+   "fx": [
+    "vignette / subtle vignette"
+   ],
+   "seconds": [
+    3,
+    5
+   ],
+   "rule": "推近要慢，占比不超过半身，靠焦点和暗角压情绪",
+   "note": "呼吸感焦点（moves#102 breathing focus）挂在 camera 位，不进特效层",
+   "cameraPool": [
+    "static shot / locked-off camera",
+    "slow push in",
+    "push in to close-up",
+    "rack focus foreground to background",
+    "breathing focus",
+    "medium close-up",
+    "following shot from behind"
+   ],
+   "fxPool": [
+    "vignette / subtle vignette",
+    "5–8% vignette",
+    "soft light / diffusion",
+    "low-key lighting"
+   ]
+  },
+  {
+   "code": "reveal",
+   "name": "信息揭示",
+   "sizeZh": "特写",
+   "angle": "平视",
+   "camera": [
+    "reveal through obstacle",
+    "pull back to wide shot"
+   ],
+   "fx": [
+    "smoke reveal transition",
+    "volumetric smoke light"
+   ],
+   "seconds": [
+    3,
+    5
+   ],
+   "rule": "挡住再揭，观众视线先被阻再被放",
+   "cameraPool": [
+    "static shot / locked-off camera",
+    "reveal through obstacle",
+    "pull back to wide shot",
+    "foreground occlusion",
+    "crane up",
+    "zoom out"
+   ],
+   "fxPool": [
+    "volumetric smoke light",
+    "atmospheric water mist reveal",
+    "smoke settling",
+    "dust motes in light"
+   ]
+  },
+  {
+   "code": "punch",
+   "name": "打脸/爽点",
+   "sizeZh": "中景转特写",
+   "angle": "平视",
+   "camera": [
+    "fast push in",
+    "whip pan transition"
+   ],
+   "fx": [
+    "flash white transition",
+    "spherical energy burst"
+   ],
+   "seconds": [
+    2,
+    4
+   ],
+   "rule": "第二动作才有爆点，闪白最多一帧，特效不遮脸",
+   "cameraPool": [
+    "static shot / locked-off camera",
+    "fast push in",
+    "whip pan transition",
+    "handheld + fast push",
+    "zoom blur",
+    "crash cam, ground level"
+   ],
+   "fxPool": [
+    "flash white transition",
+    "spherical energy burst",
+    "light particles splashing",
+    "flying sparks / embers"
+   ]
+  },
+  {
+   "code": "twist",
+   "name": "反转",
+   "sizeZh": "特写",
+   "angle": "荷兰角",
+   "camera": [
+    "snap focus / whip focus",
+    "Dutch angle"
+   ],
+   "fx": [
+    "flash black transition",
+    "glitch art"
+   ],
+   "seconds": [
+    2,
+    3
+   ],
+   "rule": "一次跳变完成反转，不加过渡",
+   "cameraPool": [
+    "static shot / locked-off camera",
+    "snap focus / whip focus",
+    "Dutch angle",
+    "FPV drone roll",
+    "tracking + handheld shake",
+    "roll / barrel roll"
+   ],
+   "fxPool": [
+    "flash black transition",
+    "glitch art",
+    "cracks spreading",
+    "particles freezing"
+   ]
+  },
+  {
+   "code": "chase",
+   "name": "追逐/动作",
+   "sizeZh": "全景/跟拍",
+   "angle": "低角度跟拍",
+   "camera": [
+    "handheld follow",
+    "low angle follow, near ground"
+   ],
+   "fx": [
+    "motion blur",
+    "flying sparks / embers"
+   ],
+   "seconds": [
+    2,
+    4
+   ],
+   "rule": "手持允许抖，运动方向要单一",
+   "cameraPool": [
+    "static shot / locked-off camera",
+    "handheld follow",
+    "low angle follow, near ground",
+    "long lens follow, 200mm",
+    "Steadicam follow",
+    "side tracking shot"
+   ],
+   "fxPool": [
+    "motion blur",
+    "flying sparks / embers",
+    "sandstorm",
+    "rain backlit"
+   ]
+  },
+  {
+   "code": "cliff",
+   "name": "悬念收尾",
+   "sizeZh": "特写/背影",
+   "angle": "低角度或背后",
+   "camera": [
+    "slow pull out",
+    "following shot from behind"
+   ],
+   "fx": [
+    "residue / aftermath",
+    "vignette / subtle vignette"
+   ],
+   "seconds": [
+    3,
+    5
+   ],
+   "rule": "拉远不切走，留一个未解决的视觉悬念",
+   "cameraPool": [
+    "static shot / locked-off camera",
+    "slow pull out",
+    "following shot from behind",
+    "pedestal down",
+    "fade in / fade out"
+   ],
+   "fxPool": [
+    "residue / aftermath",
+    "vignette / subtle vignette",
+    "morning mist",
+    "falling ash"
+   ]
+  },
+  {
+   "code": "trans",
+   "name": "转场",
+   "sizeZh": "任意",
+   "angle": "任意",
+   "camera": [
+    "whip pan transition",
+    "occlusion wipe"
+   ],
+   "fx": [
+    "ink diffusion",
+    "smoke wipe transition"
+   ],
+   "seconds": [
+    1,
+    2
+   ],
+   "rule": "转场镜单独标，不与叙事镜混排",
+   "cameraPool": [
+    "static shot / locked-off camera",
+    "whip pan transition",
+    "occlusion wipe",
+    "match cut",
+    "dissolve / crossfade",
+    "fade in / fade out"
+   ],
+   "fxPool": [
+    "ink diffusion",
+    "smoke wipe transition",
+    "smoke reveal transition",
+    "flash white transition"
+   ]
+  }
+ ],
+ "mix": {
+  "functionRatio": {
+   "establish": 0.1,
+   "dialogue": 0.3,
+   "emotion": 0.2,
+   "punch": 0.125,
+   "twist": 0.125,
+   "cliff": 0.15
+  },
+  "cameraClassRatio": {
+   "steady": 0.5,
+   "pushPullPan": 0.35,
+   "compoundSpecial": 0.15
+  },
+  "fxRatio": {
+   "none": 0.4,
+   "atmosOne": 0.35,
+   "burst": 0.25
+  }
+ }
+}

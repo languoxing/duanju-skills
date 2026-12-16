@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "note": "风格预设库。资产提示词只描述“是谁/是哪/是什么”，出图时在末尾追加本表里的 reference 段（参考图）或 shot 段（成片）。同一部剧只选一个 id，全批共用。",
+  "styles": [
+    {
+      "id": "guoman3d-warmteal",
+      "name": "国漫3D·姜黄暖调",
+      "desc": "正片基准：皮克斯级PBR质感、轻写实卡通比例、高调柔光棚拍，姜黄暖调压住低饱和阴影，纯白影棚干净锐利。",
+      "referenceZh": "国产3D动画电影风格化渲染，皮克斯级PBR质感，轻写实卡通人物比例，高调柔光棚拍布光，色彩明快低饱和阴影，姜黄暖色调，皮肤次表面散射，哑光雕刻感毛发，棉麻布料柔软垂坠，纯白影棚背景，干净锐利的高清离线渲染，8K超高清，电影级渲染，光线追踪，全局光照，次表面散射，细节丰富，锐利对焦，抗锯齿干净，专业概念设计稿质量",
+      "referenceEn": "Stylized Chinese 3D animated feature film render, Pixar-grade PBR materials, lightly realistic cartoon proportions, high-key soft studio lighting, bright colours with low-saturation shadows, ginger-yellow warm palette, subsurface scattering on skin, matte sculpted hair, soft draping cotton-linen fabric, pure white studio backdrop, clean crisp high-definition offline render, 8K ultra HD, cinematic render, ray tracing, global illumination, subsurface scattering, rich detail, sharp focus, clean anti-aliasing, professional concept-art quality",
+      "shotZh": "国产3D动画电影风格化渲染，皮克斯级PBR质感，轻写实卡通人物比例，高调柔光棚拍布光，色彩明快低饱和阴影，姜黄暖色调，皮肤次表面散射，哑光雕刻感毛发，棉麻布料柔软垂坠，纯白影棚背景，干净锐利的高清离线渲染，8K超高清，电影级渲染，光线追踪，全局光照，次表面散射，细节丰富，锐利对焦，抗锯齿干净，专业概念设计稿质量，竖屏9:16",
+      "shotEn": "Stylized Chinese 3D animated feature film render, Pixar-grade PBR materials, lightly realistic cartoon proportions, high-key soft studio lighting, bright colours with low-saturation shadows, ginger-yellow warm palette, subsurface scattering on skin, matte sculpted hair, soft draping cotton-linen fabric, pure white studio backdrop, clean crisp high-definition offline render, 8K ultra HD, cinematic render, ray tracing, global illumination, subsurface scattering, rich detail, sharp focus, clean anti-aliasing, professional concept-art quality, vertical 9:16",
+      "negativeZh": "低质量，模糊，噪点，畸形手指，肢体错乱，多余肢体，写实恐怖谷皮肤，油光塑料感，杂乱背景，重阴影，照片写实，文字，乱码，水印",
+      "negativeEn": "low quality, blurry, noise, deformed fingers, messed-up limbs, extra limbs, photoreal uncanny-valley skin, oily plastic look, cluttered background, heavy shadows, photo-realism, text, gibberish, watermark",
+      "sheetZh": "国产3D动画电影渲染质感，皮克斯级PBR，轻写实卡通人物比例，皮肤次表面散射，哑光雕刻感毛发，棉麻布料柔软垂坠，纯白影棚背景，干净锐利的高清离线渲染，非实拍照片"
+    },
+    {
+      "id": "guoman3d-coldink",
+      "name": "国漫3D·玄青冷调",
+      "desc": "把暖橙压到最低，只留灯焰一点暖；整体玄青、石绿，适合更硬的悬疑段落。",
+      "referenceZh": "国漫3D次世代CG，C4D建模，Octane渲染，PBR材质，国风玄幻卡通写实，玄青与石绿主导的冷色调，暖橙仅作点缀；平光棚拍，无体积光、无景深虚化，纯色背景可抠，细颗粒",
+      "referenceEn": "Chinese 3D CG animation look, C4D modeling, Octane render, PBR materials, stylized guofeng realism, cold palette dominated by deep cyan and mineral green with sparse warm orange accents; flat studio lighting, no volumetric light, no depth of field, clean cut-out background, fine grain",
+      "shotZh": "国漫3D次世代CG，C4D建模，Octane渲染，PBR材质，国风玄幻卡通写实，玄青与石绿主导的冷色调，暖橙仅作点缀，硬光穿雾，浅景深，细颗粒，竖屏9:16",
+      "shotEn": "Chinese 3D CG animation look, C4D modeling, Octane render, PBR materials, stylized guofeng realism, cold deep-cyan and mineral-green palette with sparse warm orange accents, hard light through fog, shallow depth of field, fine grain, vertical 9:16",
+      "sheetZh": "国漫3D次世代CG渲染质感，C4D建模，Octane渲染，PBR材质，国风玄幻卡通写实，冷调低饱和，非实拍照片"
+    },
+    {
+      "id": "guoman3d-cinnabar",
+      "name": "国漫3D·朱砂重彩",
+      "desc": "朱砂红、石黄、墨黑对比更强，民俗仪式感重，适合单元案与庙会段落。",
+      "referenceZh": "国漫3D次世代CG，C4D建模，Octane渲染，PBR材质，国风玄幻卡通写实，朱砂红、石黄与墨黑的强对比配色，色彩饱和中等偏高；平光棚拍，无体积光、无景深虚化，纯色背景可抠，轻微颗粒",
+      "referenceEn": "Chinese 3D CG animation look, C4D modeling, Octane render, PBR materials, stylized guofeng realism, strong contrast palette of cinnabar red, ochre yellow and ink black, medium-high saturation; flat studio lighting, no volumetric light, no depth of field, clean cut-out background, subtle grain",
+      "shotZh": "国漫3D次世代CG，C4D建模，Octane渲染，PBR材质，国风玄幻卡通写实，朱砂红、石黄与墨黑强对比，色彩饱和中等偏高，体积光穿香烟，浅景深，轻微颗粒，竖屏9:16",
+      "shotEn": "Chinese 3D CG animation look, C4D modeling, Octane render, PBR materials, stylized guofeng realism, strong contrast of cinnabar red, ochre yellow and ink black, medium-high saturation, volumetric light through incense smoke, shallow depth of field, subtle grain, vertical 9:16",
+      "sheetZh": "国漫3D次世代CG渲染质感，C4D建模，Octane渲染，PBR材质，国风玄幻卡通写实，朱砂红、石黄与墨黑强对比，非实拍照片"
+    },
+    {
+      "id": "guochao2d-paper",
+      "name": "2D国潮·纸本质感",
+      "desc": "扁平国潮插画，宣纸底、木刻线、朱砂印，成本最低，风格最统一。",
+      "referenceZh": "2D国潮插画，宣纸底纹，木刻版画线条，平涂上色，低饱和暖橙与青灰，朱砂印章点缀；正面平视，纯色背景可抠，无光影体积",
+      "referenceEn": "2D guochao illustration, xuan paper texture, woodblock-print linework, flat colour fills, low-saturation warm orange and teal, cinnabar seal accents; frontal flat view, clean cut-out background, no volumetric lighting",
+      "shotZh": "2D国潮插画，宣纸底纹，木刻版画线条，平涂上色，低饱和暖橙与青灰，朱砂印章点缀，层叠纸片景深，轻微纸纹颗粒，竖屏9:16",
+      "shotEn": "2D guochao illustration, xuan paper texture, woodblock-print linework, flat colour fills, low-saturation warm orange and teal, cinnabar seal accents, layered paper-cut depth, subtle paper grain, vertical 9:16",
+      "sheetZh": "2D国潮插画质感，宣纸底纹，木刻版画线条，平涂上色，非3D渲染、非实拍照片"
+    },
+    {
+      "id": "cinematic-lowkey",
+      "name": "写实电影·低照度",
+      "desc": "接近实拍的国风悬疑，低照度、硬阴影、真实材质；微恐靠光比，不靠卡通夸张。",
+      "referenceZh": "写实电影质感，国风民俗场景，低照度布光，真实材质与织物纹理，低饱和暖橙与青灰；平光棚拍校准，纯色背景可抠，细颗粒",
+      "referenceEn": "Photoreal cinematic look, Chinese folk setting, low-key lighting, realistic materials and fabric texture, low-saturation warm orange and teal; flat studio calibration lighting, clean cut-out background, fine grain",
+      "shotZh": "写实电影质感，国风民俗场景，低照度硬光，真实材质，低饱和暖橙与青灰，烟雾体积光，浅景深，细颗粒，竖屏9:16",
+      "shotEn": "Photoreal cinematic look, Chinese folk setting, low-key hard lighting, realistic materials, low-saturation warm orange and teal, volumetric haze, shallow depth of field, fine grain, vertical 9:16",
+      "sheetZh": "真实电影剧照实拍质感，真实相机拍摄，PBR超写实，可见清晰毛孔与皮肤纹理、细小汗毛"
+    },
+    {
+      "id": "clay-stopmotion",
+      "name": "黏土定格·微缩地宫",
+      "desc": "黏土/微缩模型质感，手工痕迹明显，恐怖感偏怪诞，适合短剧快速差异化。",
+      "referenceZh": "黏土定格动画质感，微缩模型，手工捏塑痕迹，布料与纸板材质，低饱和暖橙与青灰；平光棚拍，纯色背景可抠，轻微表面颗粒",
+      "referenceEn": "Clay stop-motion look, miniature set, visible hand-sculpted texture, fabric and cardboard materials, low-saturation warm orange and teal; flat studio lighting, clean cut-out background, subtle surface grain",
+      "shotZh": "黏土定格动画质感，微缩模型，手工捏塑痕迹，低饱和暖橙与青灰，微距浅景深，烟雾与灰尘粒子，竖屏9:16",
+      "shotEn": "Clay stop-motion look, miniature set, visible hand-sculpted texture, low-saturation warm orange and teal, macro shallow depth of field, smoke and dust particles, vertical 9:16",
+      "sheetZh": "黏土定格动画质感，微缩模型，手工捏塑痕迹，非实拍真人"
+    }
+  ]
+}
