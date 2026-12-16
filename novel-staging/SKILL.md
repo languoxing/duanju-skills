@@ -118,6 +118,14 @@ node {baseDir}/scripts/novel-staging.mjs render staging.json > staging-report.ht
 
 用户也可以用一句话要求调整（「把胡二爷挪到船头」）：照 `staging-pass.md`「按一句话调整」改，只动说到的人，再校验。
 
+⛔ **报告没落盘 = 本环节没跑完**。跑完 `render --html` 后必须执行：
+
+```bash
+node {baseDir}/../../scripts/report-gate.mjs <项目根> --only 05
+```
+
+gate 未绿，不得汇报「已完成」，先修报告再继续。全链末端跑一次不带 `--only` 的 gate，6/6 绿才算交付。
+
 ### Step 6 — 交给分镜
 
 ```bash

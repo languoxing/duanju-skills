@@ -381,6 +381,7 @@ const I18N = {
     secCards: '场景设定卡',
     secPropList: '道具清单',
     secPropCards: '道具设定卡',
+    propsEmpty: '本剧未提取到叙事道具（可选块）——场景与人物已完整，这一块按空处理',
     secGates: '质量门',
     propListCols: ['ID', '道具', '尺度', '状态', '关联场景', '出现集', '锚点'],
     statesTitle: '状态变体',
@@ -434,6 +435,7 @@ const I18N = {
     secCards: 'Scene sheets',
     secPropList: 'Prop list',
     secPropCards: 'Prop sheets',
+    propsEmpty: 'No narrative props extracted (optional block) — scenes and cast are complete; this block is intentionally empty',
     secGates: 'Quality gates',
     propListCols: ['ID', 'Prop', 'Scale', 'States', 'Related scenes', 'Episodes', 'Anchors'],
     statesTitle: 'Prop states',
@@ -598,6 +600,10 @@ export function renderMarkdown(doc, lang = null, style = null) {
     out.push(`**${t.promptSheet}**`, '', '```text', copyText(s.image.sheet, s.image.negativePrompt, style), '```', '');
     if (s.image.reverse) out.push(`**${t.promptReverse}**`, '', '```text', copyText(s.image.reverse, s.image.negativePrompt, style), '```', '');
     if (s.image.tags.length) out.push(`\`${s.image.tags.join('`, `')}\``, '');
+  }
+
+  if (!props.length) {
+    out.push('---', '', `## ${t.secPropList}`, '', t.propsEmpty, '');
   }
 
   if (props.length) {
@@ -906,6 +912,7 @@ td:first-child{font-family:var(--mono);font-size:12px;color:var(--ink-2);white-s
 .gate small{display:block;color:var(--ink-3)}
 .gsum{margin:10px 0 0;font-size:12px;color:var(--ink-2)}
 .gsum b{color:var(--seal)}
+.empty{margin:0;padding:22px 0;text-align:center;font-size:12px;color:var(--ink-3);border:1px dashed var(--rule);border-radius:10px}
 
 .foot{margin-top:40px;font-size:11px;color:var(--ink-3);border-top:1px solid var(--rule);padding-top:14px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -950,20 +957,20 @@ ${cards}
   </div>
 </section>
 
-${props.length ? `<section class="top-sec" id="sec-prop-list">
+<section class="top-sec" id="sec-prop-list">
   <div class="sec-h"><span class="no">03</span><h2>${esc(t.secPropList)}</h2></div>
-  ${table(t.propListCols, propListRows)}
+  ${props.length ? table(t.propListCols, propListRows) : `<p class="empty">${esc(t.propsEmpty)}</p>`}
 </section>
 
 <section class="top-sec" id="sec-prop-cards">
   <div class="sec-h"><span class="no">04</span><h2>${esc(t.secPropCards)}</h2></div>
-  <div class="cards">
+  ${props.length ? `<div class="cards">
 ${propCards}
-  </div>
-</section>` : ''}
+  </div>` : `<p class="empty">${esc(t.propsEmpty)}</p>`}
+</section>
 
 <section class="top-sec" id="sec-gates">
-  <div class="sec-h"><span class="no">${props.length ? '05' : '03'}</span><h2>${esc(t.secGates)}</h2></div>
+  <div class="sec-h"><span class="no">05</span><h2>${esc(t.secGates)}</h2></div>
   ${gateList}
   <p class="gsum">${failed.length ? `<b>${esc(t.gatesFail(failed.length))}</b>` : esc(t.gatesPass)}</p>
 </section>

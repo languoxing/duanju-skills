@@ -896,6 +896,12 @@ function arcBlocks(outline, langCode) {
     ruleCols: zh ? ['编号', '规矩', '执行口径', '破于'] : ['ID', 'Rule', 'Statement', 'Broken in'],
     costCols: zh ? ['编号', '代价', '兑现方式', '兑现于'] : ['ID', 'Cost', 'Payoff', 'Paid in'],
     spanLabel: (n) => (zh ? `${n} 集` : `${n} eps`),
+    empty: zh
+      ? '未启用强化包（可选，悬疑 / 恐怖 / 长线题材推荐）：stages / rules / costs 三块字段都没写，16 道基础门不受影响'
+      : 'Arc pack not used (optional, recommended for mystery / horror / long-form): no stages / rules / costs fields; the 16 base gates are unaffected',
+    emptyHow: zh
+      ? '要用就补三段数据（stages / rules / costs），再跑 arc 子命令校验'
+      : 'To enable, add the three blocks (stages / rules / costs) and run the arc subcommand',
   };
 }
 
@@ -949,6 +955,8 @@ export function renderMarkdown(outline, lang) {
   }
 
   const arc = arcBlocks(outline, t.langCode);
+  if (!arc.any) out.push(`## ${arc.title}`, '', arc.empty, '');
+
   if (arc.any) {
     out.push(`## ${arc.title}`, '');
     if (arc.stages.length) {
@@ -1290,14 +1298,14 @@ export function renderHtml(outline, lang) {
 
   // ---- 强化包：九段 / 规矩 / 代价（有数据才出，老大纲版面不变）----
   const arc = arcBlocks(outline, t.langCode);
-  const arcSection = arc.any
-    ? `<section id="sec-arc">
+  const arcSection = `<section id="sec-arc">
   ${secHead('09', arc.title, undefined)}
+  ${arc.any ? '' : `<p class="dnote">${esc(arc.empty)}</p>`}
   ${arc.stages.length ? `<h3 class="sub">${esc(arc.stagesTitle)}</h3>${htable(arc.stageCols, arc.stages.map((s) => [esc(s.name), esc(`${s.from}–${s.to}`), esc(arc.spanLabel(s.to - s.from + 1))]))}` : ''}
   ${arc.rules.length ? `<h3 class="sub">${esc(arc.rulesTitle)}</h3>${htable(arc.ruleCols, arc.rules.map((r) => [esc(r.id ?? '—'), esc(r.name), esc(r.statement), esc(fmtEps(r.brokenIn, t))]))}` : ''}
   ${arc.costs.length ? `<h3 class="sub">${esc(arc.costsTitle)}</h3>${htable(arc.costCols, arc.costs.map((c) => [esc(c.id ?? '—'), esc(c.name), esc(c.payoff), esc(fmtEps(c.paidIn, t))]))}` : ''}
-</section>` : '';
-  const gateNo = arc.any ? '10' : '09';
+</section>`;
+  const gateNo = '10';
 
   // ---- 质量门 ----
   const gateList = `<ul class="gate">

@@ -421,13 +421,19 @@ eq(FIXTURE.props.length, 2, '样例带两件叙事道具');
   d.props[0].states[0] = { state: '合上' };
   ok(validateArt(d).some((x) => x.includes('合上')), '状态缺提示词被拦且点名');
 }
-// 无道具的文档：道具门放行、报告不渲染道具区块
+// 无道具的文档：道具门放行；报告仍出道具区块，但走空态说明
 {
   const d = clone();
   delete d.props;
   eq(validateArt(d, NAMES).length, 0, '没有道具块也合法——道具是可选层');
   ok(gateReport(d).filter((g) => g.id.startsWith('prop-')).every((g) => g.ok), '无道具时四道道具门放行');
-  ok(!renderHtml(d).includes('>道具清单<'), '无道具时报告不渲染道具区块');
+  const h = renderHtml(d);
+  ok(h.includes('>道具清单<'), '无道具时报告仍保留道具清单区块（版面稳定）');
+  ok(h.includes('未提取到叙事道具'), '无道具时给出空态说明文案');
+  ok(!h.includes('id="sec-prop-list">\n  <table'), '无道具时不渲染空表格');
+  ok(h.includes('>05</span><h2>质量门</h2>'), '无道具时质量门序号固定为 05');
+  const m = renderMarkdown(d);
+  ok(m.includes('## 道具清单') && m.includes('未提取到叙事道具'), 'MD 无道具时同样出空态段');
 }
 // 渲染
 {

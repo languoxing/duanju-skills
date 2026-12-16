@@ -41,7 +41,7 @@ metadata:
 
 > **管线位置**：第 ⑥（末端，出四件套） 环。上游输入 `outline.json` + `cast.json` + `art.json` + `script.json` + `staging.json`；本环节产出 `storyboard.json`、`分镜表.md`、`assets-map.json`、`prompts/SHnn.txt`；下游接 无（出片环节，接生成工具）。
 > 全链路顺序与进位规则见仓库根 `README.md`：**上一步 `validate` 全绿才开下一步**。
-> **输出契约（强制）**：本环节产物只落 `<项目根>/06-storyboard/`，文件名 `<剧名>-storyboard.json` / `<剧名>-分镜表.md` / `<剧名>-storyboard.html` / `assets-map.json` / `prompts/`；中间件（seed / roster / eps / merged / summary / 调试快照）一律进 `<项目根>/.work/`，不对外声明。`<项目根>` = `<交付根>/<剧名>/`，**一个剧一个项目根，不按试验批次另建目录**。完整规则见仓库根 `README.md`。
+> **输出契约（强制）**：本环节产物只落 `<项目根>/06-storyboard/`，文件名 `<剧名>-storyboard.json` / `<剧名>-分镜表.md` / `storyboard-report.html` / `assets-map.json` / `prompts/`；中间件（seed / roster / eps / merged / summary / 调试快照）一律进 `<项目根>/.work/`，不对外声明。`<项目根>` = `<交付根>/<剧名>/`，**一个剧一个项目根，不按试验批次另建目录**。完整规则见仓库根 `README.md`。
 
 给 AI 短剧出**分镜**——管线里第一个直接面对视频模型的层。**前提刻在骨子里：镜头是生成出来的，多切一镜的成本几乎为零**，所以这里不心疼镜头数量，上限只有一个：视频模型单段生成的时长（默认 15 秒）。
 
@@ -168,6 +168,14 @@ node {baseDir}/scripts/novel-storyboard.mjs render <剧名>-storyboard.json --ht
     ├── f2.png …                   ← 子分镜图
     └── prompt.md                  ← H3 提示词（export 生成）
 ```
+
+⛔ **报告没落盘 = 本环节没跑完**。跑完 `render --html` 后必须执行：
+
+```bash
+node {baseDir}/../../scripts/report-gate.mjs <项目根> --only 06
+```
+
+gate 未绿，不得汇报「已完成」，先修报告再继续。全链末端跑一次不带 `--only` 的 gate，6/6 绿才算交付。
 
 ---
 

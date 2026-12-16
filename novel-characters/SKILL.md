@@ -3,7 +3,7 @@ name: novel-characters
 description: |
   从小说或短故事里拆出角色表、人物画像、形象提示词、音色提示词，
   其中形象提示词含一张五面板角色设定稿的完整版面指令（左 2/3 三格无头正面/无头90度/完整背面，右 1/3 两格正脸与45度侧脸（与左二格同侧同向）），
-  产出 JSON + Markdown + 可交互的 report.html。
+  产出 JSON + Markdown + 可交互的 characters-report.html。
   报告语言可指定（--lang），默认中文，任意语言都支持；零依赖、零 API key、不出图。
   Use when asked to 拆小说角色、分析人物、生成角色卡、character sheets from a novel。
 allowed-tools:
@@ -36,7 +36,7 @@ metadata:
 
 > **管线位置**：第 ② 环。上游输入 `novel-outline` 的 `outline.json`；本环节产出 `cast.json`、`cast.md`；下游接 `character-refs`、`novel-art`、`novel-script`。
 > 全链路顺序与进位规则见仓库根 `README.md`：**上一步 `validate` 全绿才开下一步**。
-> **输出契约（强制）**：本环节产物只落 `<项目根>/02-characters/`，文件名 `<剧名>-cast.json` / `<剧名>-cast.md`；中间件（seed / roster / eps / merged / summary / 调试快照）一律进 `<项目根>/.work/`，不对外声明。`<项目根>` = `<交付根>/<剧名>/`，**一个剧一个项目根，不按试验批次另建目录**。完整规则见仓库根 `README.md`。
+> **输出契约（强制）**：本环节产物只落 `<项目根>/02-characters/`，文件名 `<剧名>-cast.json` / `<剧名>-cast.md` / `characters-report.html`；中间件（seed / roster / eps / merged / summary / 调试快照）一律进 `<项目根>/.work/`，不对外声明。`<项目根>` = `<交付根>/<剧名>/`，**一个剧一个项目根，不按试验批次另建目录**。完整规则见仓库根 `README.md`。
 
 输入一篇小说/短故事，输出每个角色的：人物画像、形象提示词、音色提示词、角色设定图的版面指令。
 
@@ -197,7 +197,7 @@ node {baseDir}/scripts/novel-characters.mjs validate <cast.json> <book.txt>
 ```bash
 cd <输出目录>
 node {baseDir}/scripts/novel-characters.mjs render <cast.json> --md   > <书名>-cast.md
-node {baseDir}/scripts/novel-characters.mjs render <cast.json> --html > report.html
+node {baseDir}/scripts/novel-characters.mjs render <cast.json> --html > characters-report.html
 ```
 
 语言取 `cast.json` 里的 `lang`，要临时覆盖就加 `--lang <code>`。
@@ -205,7 +205,7 @@ node {baseDir}/scripts/novel-characters.mjs render <cast.json> --html > report.h
 `render` 默认去 cast.json 同级的 `images/<slug>-sheet.png` 找图；图在别处就用 `--images <目录>`
 指过去（任意路径）。**本 skill 不产生这些文件**——下游出完图，重跑一次 render 就能把图嵌进报告。
 
-report.html 的样式约定见 `{baseDir}/references/report-style.md`——要改样式先读它，别把它改回通用卡片墙。
+characters-report.html 的样式约定见 `{baseDir}/references/report-style.md`——要改样式先读它，别把它改回通用卡片墙。
 
 复制口径（每张图一条完整文本，互不夹带）：锚定图、三视图各自一个复制按钮，文本＝**正向提示词 → 风格后缀 → 反向提示词**（反向永远在最后一行）；「复制锚定图整段」只给锚定图，不夹带三视图；反向提示词不再单独占一段。
 
@@ -215,7 +215,7 @@ report.html 的样式约定见 `{baseDir}/references/report-style.md`——要�
 <输出目录>/
 ├── <书名>-cast.json
 ├── <书名>-cast.md
-├── report.html                    ← 双击就能开
+├── characters-report.html         ← 双击就能开（本环节主交付）
 └── images/                        ← 本 skill 不写这个目录
     └── <slug>-sheet.png           ← 下游出完图放这儿，render 会捡起来
 ```
@@ -225,6 +225,14 @@ report.html 的样式约定见 `{baseDir}/references/report-style.md`——要�
 一句话说清：角色数、报告路径。校验一次没过的话，说明修了什么。原文被截断要明确说清楚。
 
 **不要说「已出图」或「已生成设定图」**——这一步不存在了，交付的是提示词。
+
+⛔ **报告没落盘 = 本环节没跑完**。跑完 `render --html` 后必须执行：
+
+```bash
+node {baseDir}/../../scripts/report-gate.mjs <项目根> --only 02
+```
+
+gate 未绿，不得汇报「已完成」，先修报告再继续。全链末端跑一次不带 `--only` 的 gate，6/6 绿才算交付。
 
 ---
 

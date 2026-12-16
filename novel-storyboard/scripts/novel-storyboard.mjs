@@ -1362,6 +1362,7 @@ const I18N = {
     blockingLabel: '走位',
     compLine: (c) => [c.lens, c.cameraPosition, c.composition, c.eyeline && `视线 ${c.eyeline}`, c.focus && `焦点 ${c.focus}`, STABILITY[c.stability] ?? c.stability].filter(Boolean).join(' · '),
     showSegs: '▾ 展开全部段',
+  epEmpty: (ep) => `E${String(ep).padStart(2, '0')} 还没切镜——这一集是空的，先跑 Step 2 补段和切点`,
     hideSegs: '▴ 收起',
     copy: '复制', copied: '已复制', copyFailed: '复制失败',
     dialogueCols: ['段 · 切', '说话人', '台词', '台词秒数'],
@@ -1427,6 +1428,7 @@ const I18N = {
     blockingLabel: 'Blocking',
     compLine: (c) => [c.lens, c.cameraPosition, c.composition, c.eyeline && `eyeline ${c.eyeline}`, c.focus && `focus ${c.focus}`, ({ stable: 'stable', 'slight-shake': 'slight shake', handheld: 'handheld' })[c.stability] ?? c.stability].filter(Boolean).join(' · '),
     showSegs: '▾ Show all segments',
+  epEmpty: (ep) => `E${String(ep).padStart(2, '0')} has no shots yet — this episode is empty; run Step 2 to add segments and cuts`,
     hideSegs: '▴ Collapse',
     copy: 'Copy', copied: 'Copied', copyFailed: 'Copy failed',
     dialogueCols: ['Segment · cut', 'Speaker', 'Line', 'Seconds'],
@@ -1521,6 +1523,7 @@ export function renderMarkdown(board, ctx = {}) {
     const st = stats.episodes[i];
     const sEp = expanded.get(ep.ep);
     out.push(`## E${String(ep.ep).padStart(2, '0')}`, '', `> ${t.epHead(st.segments, st.cuts, st.totalSeconds, st.target)}`, '');
+    if (!ep.segments.length) out.push(`> ${t.epEmpty(ep.ep)}`, '');
     for (const seg of ep.segments) {
       const scene = sEp?.scenes?.[seg.sceneIndex - 1];
       out.push(`### ${seg.id} · ${scene ? t.withLighting(n.scene(scene.sceneId), scene.lighting) : '?'} · ${t.segHead(segSeconds(seg), seg.cuts.length)}`, '');
@@ -1645,7 +1648,7 @@ export function renderHtml(board, ctx = {}) {
           return `<span class="rseg" style="width:${r1(gw)}%">${segs}</span>`;
         })
         .join('');
-      return `<div class="rrow"><span class="rep">E${String(ep.ep).padStart(2, '0')}</span><div class="rtrack">${groups}</div><span class="rval">${esc(t.rhythmVal(st.segments, st.cuts, st.totalSeconds))}</span></div>`;
+      return `<div class="rrow"><span class="rep">E${String(ep.ep).padStart(2, '0')}</span><div class="rtrack">${groups || '<span class="rempty">未切镜</span>'}</div><span class="rval">${esc(t.rhythmVal(st.segments, st.cuts, st.totalSeconds))}</span></div>`;
     })
     .join('\n');
   const rhythmLegend = Object.keys(SHOT_SIZES)
@@ -1752,10 +1755,10 @@ ${cutRows}
   </header>
   <div class="shots clip">
     <div class="seggrid">
-${cards}
+${cards || `<p class="dnote">${esc(t.epEmpty(ep.ep))}</p>`}
     </div>
   </div>
-  <button class="shmore">${esc(t.showSegs)}</button>
+  ${ep.segments.length ? `<button class="shmore">${esc(t.showSegs)}</button>` : ''}
 </section>`;
     })
     .join('\n');
@@ -1844,6 +1847,8 @@ section.top-sec{margin-top:34px}
 .rrow{display:grid;grid-template-columns:44px minmax(0,1fr) 150px;gap:12px;align-items:center;padding:5px 0}
 .rep{font:500 12px/1 var(--mono);color:var(--ink-2)}
 .rtrack{display:flex;height:22px;border:1px solid var(--rule);border-radius:2px;overflow:hidden;background:var(--paper)}
+.rempty{display:flex;align-items:center;padding:0 8px;font:400 11px/1.5 var(--sans);color:var(--ink-3);background:repeating-linear-gradient(45deg,transparent 0 6px,rgba(0,0,0,.04) 6px 12px)}
+.dnote{margin:0;padding:22px 8px;text-align:center;font:400 12px/1.6 var(--sans);color:var(--ink-3);border:1px dashed var(--rule);border-radius:10px}
 .rseg{display:flex;border-right:2px solid var(--ink-2)}
 .rseg:last-child{border-right:0}
 .seg{display:block;border-right:1px solid var(--panel)}

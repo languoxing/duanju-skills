@@ -969,4 +969,20 @@ ok(html.includes('老周'), 'html 里 ID 换成名字');
   ok(renderMarkdown(doc, CTX).includes('| ots-shot-reverse |'), '不挂卡库时配方列退回裸 id');
   ok(renderMarkdown(FIXTURE, CTX).includes('| — |'), '没引用配方的切在配方列写 —');
 }
+/* ---------------- 空集：节奏条与分集块都走空态，不留白 ---------------- */
+
+{
+  const doc = clone(FIXTURE);
+  doc.episodes[0].segments = [];
+  delete doc.episodes[0].cuts;
+  const h = renderHtml(doc, CTX);
+  ok(h.includes('<span class="rempty">未切镜</span>'), '节奏条空集有占位，不塌成长条空白');
+  ok(h.includes('E01 还没切镜——这一集是空的，先跑 Step 2 补段和切点'), '分集块空集给出空态提示');
+  const sec = h.slice(h.indexOf('<section class="ep" id="ep-1">'), h.indexOf('<section class="ep" id="ep-2">'));
+  ok(sec.length > 0 && !sec.includes('class="shmore"'), '空集不渲染「展开全部段」按钮');
+  ok(renderHtml(doc, { ...CTX, lang: 'en' }).includes('E01 has no shots yet'), 'en 报告的空集提示英文');
+  const m = renderMarkdown(doc, CTX);
+  ok(m.includes('E01 还没切镜'), 'md 空集同样出空态行');
+}
+
 console.log(`✓ ${passed} 项自测全部通过`);

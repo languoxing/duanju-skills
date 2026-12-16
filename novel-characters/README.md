@@ -13,7 +13,7 @@
 - **角色设定图的版面指令** — **每个角色一条**：16:9 分三区，左侧约 34% 证件照式半身像（面部基准）、右上全身三视图、右下关键细节特写条，白底方便抠图。**本 skill 不出图**，交付的是这段指令
 - **关系图谱** — 报告里的一个全景视图：谁跟谁有关系、是什么关系，一眼看完。悬停一个人亮出他的全部关系，点一下跳到那个人的详情
 
-产出 `cast.json` + Markdown + 一个双击就能开的 `report.html`。
+产出 `cast.json` + Markdown + 一个双击就能开的 `characters-report.html`。
 
 **报告语言可指定**，默认中文：
 
@@ -30,7 +30,7 @@
 node scripts/novel-characters.mjs ui-template fr   # 打印待翻译的骨架
 ```
 
-![report.html](assets/report.webp)
+![characters-report.html](assets/report.webp)
 
 角色设定图（自带样例《渡口》的沈知微）：
 
@@ -92,7 +92,7 @@ node scripts/novel-characters.mjs seed outline.json > seed.json
   ≤ 14 条默认标出来，再多默认收起，顶部有开关
 - 悬停一个人亮出他的全部关系线，悬停关系表某一行只亮那一条，点谁跳谁
 
-圆环布局在 Node 里算好直接写进内联 SVG，**不引任何库**——report.html 始终是一个能离线双击打开的单文件。
+圆环布局在 Node 里算好直接写进内联 SVG，**不引任何库**——characters-report.html 始终是一个能离线双击打开的单文件。
 
 ### 导出 JSON
 
@@ -142,7 +142,7 @@ node scripts/novel-characters.mjs merge /tmp/wk                 # 归并 roster-
 node scripts/novel-characters.mjs merge /tmp/wk --apply m.json   # 落地复核后的合并
 node scripts/novel-characters.mjs assemble /tmp/wk --source 书名 # card-*.json 合成 cast.json，同档按戏份排序
 node scripts/novel-characters.mjs validate cast.json book.txt   # 校验
-node scripts/novel-characters.mjs render cast.json --html       # 出 report.html
+node scripts/novel-characters.mjs render cast.json --html       # 出 characters-report.html
 node scripts/novel-characters.mjs slug "胡二爷"                  # 安全文件名
 ```
 
@@ -165,7 +165,7 @@ references/
   profile-pass.md        第二趟：生成角色卡（8 条硬规则）
   schema.md              角色卡结构 + 字段语言归属
   sheet.md               角色设定图的版面规格
-  report-style.md        report.html 的设计约定
+  report-style.md        characters-report.html 的设计约定
 examples/
   渡口.txt                自带短故事，4 个角色
   渡口-cast.json          产出，同时是校验自检夹具

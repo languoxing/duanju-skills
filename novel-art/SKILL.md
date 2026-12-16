@@ -130,6 +130,14 @@ node {baseDir}/scripts/novel-art.mjs render <剧名>-art.json --html > art-repor
     └── <slug>-sheet.png           ← 下游出完图放这儿，render 会捡起来
 ```
 
+⛔ **报告没落盘 = 本环节没跑完**。跑完 `render --html` 后必须执行：
+
+```bash
+node {baseDir}/../../scripts/report-gate.mjs <项目根> --only 03
+```
+
+gate 未绿，不得汇报「已完成」，先修报告再继续。全链末端跑一次不带 `--only` 的 gate，6/6 绿才算交付。
+
 ---
 
 ## 风格预设（画面一致性）

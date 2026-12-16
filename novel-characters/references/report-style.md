@@ -1,4 +1,4 @@
-# report.html 的设计约定
+# characters-report.html 的设计约定
 
 报告由 `scripts/novel-characters.mjs render --html` 生成，样式全部内联在 `renderHtml()` 里。**改样式只改那一处**，不要另起模板。
 

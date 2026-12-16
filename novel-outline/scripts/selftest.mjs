@@ -715,6 +715,21 @@ ok(enMd.includes('**[Hook]**') && !enMd.includes('**【钩子】**'), 'EN MD 钩
   ok(threw.includes('zh / en'), '非法语言抛错——界面只内置 zh / en');
 }
 
+// 强化包（09）空态：三块字段都不写时仍然出段，给出「未启用」说明，质量门固定 10
+{
+  const o = clone();
+  delete o.stages;
+  delete o.rules;
+  delete o.costs;
+  const h = renderHtml(o);
+  ok(h.includes('id=\"sec-arc\"'), '无强化包时仍保留 09 区块（版面稳定）');
+  ok(h.includes('未启用强化包'), '无强化包时给出空态说明文案');
+  ok(h.includes('<span class="no">09</span><h2>九段弧线 · 硬规矩 · 能力代价</h2>'), '09 段标题恒在');
+  ok(h.includes('<span class="no">10</span><h2>质量门</h2>'), '质量门序号固定为 10');
+  const m = renderMarkdown(o);
+  ok(m.includes('九段弧线 · 硬规矩 · 能力代价') && m.includes('未启用强化包'), 'MD 无强化包时同样出空态段');
+}
+
 eq(DEFAULT_PER_VOLUME, 15, '默认每卷 15 章');
 
 console.log(`✓ ${passed} 项自测全部通过`);

@@ -174,7 +174,8 @@ git clone https://github.com/languoxing/duanju-skills.git
 │   └── outline-report.html
 ├── 02-characters/
 │   ├── <剧名>-cast.json
-│   └── <剧名>-cast.md
+│   ├── <剧名>-cast.md
+│   └── characters-report.html
 ├── 02b-refs/
 │   └── <角色名>/
 │       ├── asset.json
@@ -194,7 +195,7 @@ git clone https://github.com/languoxing/duanju-skills.git
 ├── 06-storyboard/
 │   ├── <剧名>-storyboard.json
 │   ├── <剧名>-分镜表.md
-│   ├── <剧名>-storyboard.html
+│   ├── storyboard-report.html
 │   ├── assets-map.json
 │   └── prompts/SH01.txt …
 └── .work/                        # 中间件，不对外、不声明、可整目录清掉
@@ -216,8 +217,9 @@ git clone https://github.com/languoxing/duanju-skills.git
 
 ## 4. 交付口径
 
-- **默认只交付 06-storyboard**：`<剧名>-storyboard.json`、`<剧名>-storyboard.html`、`<剧名>-分镜表.md`。
-- 上游五环（01–05）产物**留档不声明**，用户点名要看某环节报告时再单独交付。
+- 全链跑完必须产出 6 份报告预览：outline / characters / art / script / staging / storyboard，
+  路径见 §2，汇报时逐个给出路径，不得只给 JSON 或一段摘要。
+- `node scripts/report-gate.mjs <项目根>` 必须全绿，未绿视为未跑完。
 - `.work/` 任何情况都不交付。
 
 ## 5. 读路径规则（脚本必须双向兼容）
