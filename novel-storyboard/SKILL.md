@@ -137,6 +137,8 @@ node {baseDir}/scripts/board-draft.mjs --project <项目目录> [--out <storyboa
 
 **每段的镜头正文照 `{baseDir}/references/shot-writing.md` 写**（协议无关：一切一个运镜、动作要做得完、台词逐字、声音分层、不写画风）。发给哪个视频服务，就再套哪份协议语法：MiniMax H3 见 `{baseDir}/references/h3-prompt.md`，Seedance 见 `{baseDir}/references/seedance-prompt.md`。
 
+**若这一镜改成走文生图直出**（即梦 / SD / MJ / 多格分镜 / 系列连贯，一镜一张图而不是一段视频），改读 `{baseDir}/references/move-prompt-zh.md`：提示词公式与权重、运镜五要素与 16 类中文模板、情绪→运镜映射、运动量化参数、场景→运镜索引、多格与平台差异。那一侧要写风格词和权重数字，与 `shot-writing.md` 正相反，两条链路别混用。
+
 **每段写一条 `h3Prompt`**，照 `{baseDir}/references/h3-prompt.md` 写（官方方法论的内化版，**不依赖任何外部 skill**）。官方口径默认英文（`promptLang` 可切中文），**每个镜头独立一行**。要点：首行对齐指令和 `[Shot k]` 切点时刻**由分镜秒数推导，一个字符都不许漂**（validate 逐字对账）；认领台词**逐字**进 `<d>[Chinese] …</d>`；每切的运镜词写进自己那一行；声景与配乐分进后两个字段——**声景也是动作指令，画面改了声景一起改**。
 
 **Seedance 提示词不用写**：`render` 报告的提示词面板和 `export --protocol seedance` 都会从上面这些字段现拼。视觉风格由调用方提交时附加，全局约束用 `--constraints <文件>` 给。

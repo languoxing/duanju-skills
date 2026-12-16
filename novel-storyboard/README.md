@@ -134,6 +134,7 @@ scripts/
 references/
   schema.md              storyboard.json 结构 + 时长约束链
   h3-prompt.md           H3 提示词写法规范（官方方法论内化版）
+  move-prompt-zh.md      文生图/图文漫剧链路：提示词公式与权重、运镜 16 类模板、情绪→运镜、量化参数、场景索引、多格分镜、平台差异
   storyboard-pass.md     切镜：分段规则、导演运镜手感、常见病
   frame.md               分镜图的提示词与挂图合同
   report-style.md        报告的设计约定
