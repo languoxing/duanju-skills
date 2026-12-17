@@ -134,7 +134,7 @@ node scripts/novel-characters.mjs chunk book.txt /tmp/wk        # split
 node scripts/novel-characters.mjs merge /tmp/wk                 # merge roster-*.json, with merge candidates
 node scripts/novel-characters.mjs merge /tmp/wk --apply m.json   # apply reviewed merges
 node scripts/novel-characters.mjs assemble /tmp/wk --source Book # combine card-*.json into cast.json, prominence-ordered
-node scripts/novel-characters.mjs validate cast.json book.txt   # validate
+node scripts/novel-characters.mjs validate cast.json --book book.txt   # validate
 node scripts/novel-characters.mjs render cast.json --html       # build characters-report.html
 node scripts/novel-characters.mjs slug "胡二爷"                  # filesystem-safe name
 ```
@@ -152,7 +152,7 @@ node scripts/novel-characters.mjs slug "胡二爷"                  # filesystem
 SKILL.md                 the workflow the agent reads
 scripts/
   novel-characters.mjs   chunk / merge / assemble / validate / render / slug
-  selftest.mjs           340 assertions, never calls a model
+  selftest.mjs           388 assertions, never calls a model
 references/
   roster-pass.md         pass 1: scanning for characters
   profile-pass.md        pass 2: building a character sheet (8 hard rules)
@@ -173,6 +173,6 @@ In `examples/渡口.txt` the peddler is only ever referred to by a nickname and 
 node scripts/selftest.mjs
 ```
 
-340 assertions across chunking, alias merging, assembly, localization, validation, and rendering. No model calls, no quota, runs in about a second. Run it before anything else after touching the scripts.
+388 assertions across chunking, alias merging, assembly, localization, validation, and rendering. No model calls, no quota, runs in about a second. Run it before anything else after touching the scripts.
 
 **Only tested on macOS with Node 24.** There is no platform-specific code, so Linux and older Node releases should be fine, but that is **unverified**.

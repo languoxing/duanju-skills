@@ -315,6 +315,21 @@ const USAGE = `character-refs.mjs —— 角色参考图
       detail-hair detail-neck detail-sleeve detail-feet（第三档） face-45（第四档）`;
 
 async function main(argv) {
+  // 未知参数白名单：过去 `--bogus` 会被当成位置参数当路径读，最后抛一句
+  // `ENOENT: open '…/--bogus'`，让人以为文件丢了。这里直接报用法（复审报告 R4）。
+  const KNOWN_FLAGS = new Set([
+    '--anchor-model', '--codex-bin', '--confirm-anchor', '--custom', '--derive-model',
+    '--help', '--lang', '--look', '--model', '--no-confirm',
+    '--openai-base-url', '--openai-env-file', '--openai-model', '--out', '--outfit',
+    '--qwen-env-file', '--qwen-url', '--reason', '--seed', '--show',
+    '--tier', '--ui',
+  ]);
+  const unknownFlags = argv.filter((a) => /^--/.test(a) && !KNOWN_FLAGS.has(a.split('=')[0]));
+  if (unknownFlags.length) {
+    console.error(`✗ 未知参数：${unknownFlags.join('、')}`);
+    console.error(`用法见 node character-refs.mjs --help`);
+    process.exit(2);
+  }
   const [cmd, ...rest] = argv;
   if (!cmd || cmd === '-h' || cmd === '--help') { console.log(USAGE); return; }
   const oid = flag(rest, '--outfit', 'default');

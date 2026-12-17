@@ -1756,6 +1756,17 @@ function flag(rest, name, fallback = null) {
 }
 
 function main(argv) {
+  // 未知参数白名单：过去 `--bogus` 会被当成位置参数当路径读，最后抛一句
+  // `ENOENT: open '…/--bogus'`，让人以为文件丢了。这里直接报用法（复审报告 R4）。
+  const KNOWN_FLAGS = new Set([
+    '--help', '--html', '--lang', '--per-volume', '--stage',
+  ]);
+  const unknownFlags = argv.filter((a) => /^--/.test(a) && !KNOWN_FLAGS.has(a.split('=')[0]));
+  if (unknownFlags.length) {
+    console.error(`✗ 未知参数：${unknownFlags.join('、')}`);
+    console.error(`用法见 node novel-outline.mjs --help`);
+    process.exit(2);
+  }
   const [cmd, ...rest] = argv;
 
   if (!cmd || cmd === '-h' || cmd === '--help') {

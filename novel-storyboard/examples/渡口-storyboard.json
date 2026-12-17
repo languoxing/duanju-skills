@@ -177,7 +177,7 @@
               "vfx": [],
               "endHook": "货担稳稳落进舱底，两人同时松手",
               "soundHook": "货筐落地，小铜铃轻响一声",
-              "firstFrameRef": "C03_老周_锚定图.png"
+              "firstFrameRef": "S02_渡口栈桥_场景资产.png"
             },
             {
               "beats": [
@@ -450,7 +450,7 @@
               "vfx": [],
               "endHook": "船身一晃，货担挪了半寸",
               "soundHook": "",
-              "firstFrameRef": "C02_陆行远_锚定图.png"
+              "firstFrameRef": "S01_渡船船舱_场景资产.png"
             },
             {
               "beats": [
@@ -551,7 +551,7 @@
               "vfx": [],
               "endHook": "笑还挂着，眼睛在打量",
               "soundHook": "",
-              "firstFrameRef": "C04_胡二爷_锚定图.png"
+              "firstFrameRef": "S01_渡船船舱_场景资产.png"
             },
             {
               "beats": [
@@ -662,7 +662,7 @@
               "vfx": [],
               "endHook": "闷响过后，那只手没松",
               "soundHook": "手掌拍在皮面上的一声闷响",
-              "firstFrameRef": "C01_沈知微_锚定图.png"
+              "firstFrameRef": "S01_渡船船舱_场景资产.png"
             },
             {
               "beats": [
@@ -893,7 +893,7 @@
               "vfx": [],
               "endHook": "对方目光仍浮在舱外的雾里",
               "soundHook": "",
-              "firstFrameRef": "C02_陆行远_锚定图.png"
+              "firstFrameRef": "S01_渡船船舱_场景资产.png"
             },
             {
               "beats": [
@@ -1023,7 +1023,7 @@
               "vfx": [],
               "endHook": "口袋里的轮廓顶起一块",
               "soundHook": "",
-              "firstFrameRef": "C02_陆行远_锚定图.png"
+              "firstFrameRef": "S01_渡船船舱_场景资产.png"
             },
             {
               "beats": [
@@ -1132,7 +1132,7 @@
               ],
               "endHook": "雾漫进画面，铜扣被水汽糊住",
               "soundHook": "",
-              "firstFrameRef": "C01_沈知微_锚定图.png"
+              "firstFrameRef": "S01_渡船船舱_场景资产.png"
             },
             {
               "beats": [

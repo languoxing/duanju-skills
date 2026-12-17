@@ -1,11 +1,6 @@
 ---
 name: novel-characters
-description: |
-  从小说或短故事里拆出角色表、人物画像、形象提示词、音色提示词，
-  其中形象提示词含一张五面板角色设定稿的完整版面指令（左 2/3 三格无头正面/无头90度/完整背面，右 1/3 两格正脸与45度侧脸（与左二格同侧同向）），
-  产出 JSON + Markdown + 可交互的 characters-report.html。
-  报告语言可指定（--lang），默认中文，任意语言都支持；零依赖、零 API key、不出图。
-  Use when asked to 拆小说角色、分析人物、生成角色卡、character sheets from a novel。
+description: "从小说或短故事拆出角色表、人物画像、形象与音色提示词（含五面板角色设定稿的完整版面指令），产出 JSON + Markdown + 可交互报告，报告语言可指定。零依赖、不出图。触发：拆小说角色、分析人物、人物画像、角色卡、character sheets from a novel。"
 allowed-tools:
   - Read
   - Write
@@ -183,7 +178,7 @@ node {baseDir}/scripts/novel-characters.mjs assemble <workdir> \
 ### Step 7 — 校验 ⛔ 不能跳
 
 ```bash
-node {baseDir}/scripts/novel-characters.mjs validate <cast.json> <book.txt>
+node {baseDir}/scripts/novel-characters.mjs validate <cast.json> --book <book.txt>
 ```
 
 **`<book.txt>` 是要拿来做「引文逐字」对账的全文。** 单本书就传 `原文/<书名>.txt`；如果项目是「剧本已写、原文 txt 没落盘」的情况，传项目根下由剧本拼出来的 `校验用全文.md`——**不能空着跑**，空着等于放过所有编造的引文。原文被截断的部分，引文也查不到，报告里要说明截断到哪。
@@ -310,7 +305,7 @@ node {baseDir}/scripts/novel-characters.mjs render <cast.json> --md --style guom
 node {baseDir}/scripts/selftest.mjs
 ```
 
-379 项断言，不调模型、不花额度，覆盖分块 / 归并 / 合成 / 多语言 / 校验 / 渲染的全部确定性逻辑。改完脚本先跑这个。
+388 项断言，不调模型、不花额度，覆盖分块 / 归并 / 合成 / 多语言 / 校验 / 渲染的全部确定性逻辑。改完脚本先跑这个。
 
 ## 自带样例
 

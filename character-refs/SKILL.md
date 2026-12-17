@@ -1,14 +1,6 @@
 ---
 name: character-refs
-description: |
-  给任何故事里的角色真出参考图（小说改编、自己原创的故事、单独设计一个角色都行，不需要小说原文）：
-  一段话描述角色，拆成分层字段、补全后确认，
-  先出一张正面全身锚点，其余视图（大头照、90° 侧面、背面、细节、45° 大头照）都只参考这张锚点，
-  按需分档出图。每张图带标识、可单独重出，重出后自动标出哪些图过期。
-  支持 Qwen Image（ComfyUI）、codex 内置出图、OpenAI Images API（GPT Image 2）和自定义命令，主图与派生图可以使用不同模型。
-  产出 asset.json + 一组 PNG + 双击就能开的报告。零依赖。
-  只要提示词、不出图的话使用 novel-characters。
-  Use when asked to 出角色图、做角色参考图、给我的角色出图、定妆照、真出三视图、character reference images。
+description: "给故事角色真出参考图（不需要小说原文）：一段话拆成分层字段并补全，先出一张正面全身锚点，其余视图（大头照、90°侧面、背面、细节、45°大头照）只参考这张锚点，按需分档出图，重出后自动标出哪些图过期；支持 Qwen Image/ComfyUI、codex 内置出图、OpenAI Images、自定义命令。产出 asset.json + 一组 PNG + 报告。只要提示词不出图用 novel-characters。触发：出角色图、角色参考图、定妆照、三视图、character reference images。"
 allowed-tools:
   - Read
   - Write

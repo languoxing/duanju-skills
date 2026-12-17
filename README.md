@@ -43,7 +43,7 @@
 | ③ | `novel-art` | `outline.json` + `cast.json` | `art.json`、`art.md` | 10 |
 | ④ | `novel-script` | `outline.json` + `cast.json` + `art.json` | `script.json`、`script.md` | 11 |
 | ⑤ | `novel-staging` | `outline.json` + `script.json` + `art.json` | `staging.json`、`staging.md` | 8 |
-| ⑥ | `novel-storyboard` | 以上全部 | `storyboard.json`、`分镜表.md`、`assets-map.json`、`prompts/SHnn.txt` | 23 |
+| ⑥ | `novel-storyboard` | 以上全部 | `storyboard.json`、`分镜表.md`、`assets-map.json`、`prompts/SHnn.txt` | 24 |
 
 各环节一句话定位：
 
@@ -113,14 +113,11 @@ node novel-storyboard/scripts/novel-storyboard.mjs checkup
 ## 五、安装
 
 ```bash
-# 单装某个环节
-npx skills add https://github.com/languoxing/duanju-skills --skill novel-storyboard
-
-# 或整包克隆到 agent 的 skills 目录
+# 整包克隆到 agent 的 skills 目录（必须整包，不能只拷某一环的目录）
 git clone https://github.com/languoxing/duanju-skills.git
 ```
 
-每个 skill 是独立目录，可单装单用。只跑某一环时不要求上游 skill 存在，但**手上必须有上游的产物文件**。
+每个 skill 是独立目录、各带 `SKILL.md` 与 `selftest.mjs`，但**要整包一起装**：各 skill 的脚本会引用仓库根 `scripts/` 下的共享模块（`{baseDir}/../scripts/`），只把某一环的目录拷进 skills 目录，跑起来会直接报模块找不到。只跑某一环时，不要求上游 skill 存在，但**手上必须有上游的产物文件**（如只跑分镜，也要有 `script.json`）。
 
 运行环境：`node >= 18`；`runtimes` 声明 `claude-code`、`codex`，其他支持 Agent Skill 标准的客户端（Cursor / Windsurf 等）同理。
 
@@ -142,7 +139,7 @@ git clone https://github.com/languoxing/duanju-skills.git
 
 ## 七、自带样例
 
-每个 skill 都有 `examples/` 下的成品样例（`渡口` 系列），改参数重跑就能对照输出长什么样。`novel-storyboard/examples/渡口-storyboard.json` 是全链路最终态，可以当格式参考。
+每个 skill 都有 `examples/` 下的成品样例（`渡口` 系列），改参数重跑就能对照输出长什么样。`novel-storyboard/examples/渡口-storyboard.json` 是**第 1 集人工精修后的终态**（10 段 34 切、35 拍全覆盖、24 道门全过），只作**结构参考**：`seed` + `board-draft` 出来的草稿是骨架，切数与秒数都和它不一样，得按门输出逐条改；照抄示例的数字当成"草稿默认产出"会以为脚本跑错了。
 
 
 ---

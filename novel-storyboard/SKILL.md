@@ -1,17 +1,7 @@
 ---
 name: novel-storyboard
 version: 3.0.0
-description: |
-  给 AI 短剧出分镜——管线里第一个直接面对视频模型的层。镜头认领剧本节拍，不跨场次；
-  每段是一条可直接投喂模型的视频提示词（MiniMax H3 或 Seedance，程序拼装，台词逐字进块）。
-  每镜先定叙事功能（建置/出场/对话/情绪/揭示/爽点/反转/追逐/悬念/转场），
-  再由功能查配方取景别、角度、运镜（1–2 个）、特效（0–2 层），最后落时长、声音钩子、首帧参考。
-  运镜与特效的 150 条库随技能自带，不依赖任何外部文件，分镜里只写技法名不写编号。
-  24 道质量门全部由脚本确定性检查（节拍覆盖、段时长、每切 2–5 秒、台词装得下、
-  运镜特效按功能配方取且不超限、每镜有结尾状态与声音钩子、单集功能配比不塌……）。
-  交付 storyboard.json + 分镜表.md + 单镜提示词卡 + 资产引用表 + 单页评审报告。
-  零依赖、零 API key、不出图——出图与出片都在下游。
-  Use when asked to 分镜、出分镜、镜头脚本、分镜表、运镜、特效、storyboard for AI short drama。
+description: "给 AI 短剧出分镜——管线里直对视频模型的一层：镜头认领剧本节拍、不跨场，每镜先定叙事功能再查配方取景别/角度/运镜/特效，每段是一条可直接投喂 MiniMax H3 或 Seedance 的提示词；自带 150 条运镜与特效库，24 道质量门全由脚本确定性检查，交付 storyboard.json + 分镜表 + 提示词卡 + 评审报告。触发：分镜、出分镜、分镜表、镜头脚本、运镜、特效、storyboard。"
 allowed-tools:
   - Read
   - Write
@@ -91,7 +81,7 @@ node {baseDir}/scripts/novel-storyboard.mjs align <storyboard.json> \
 
 - `--outline` / `--cast`：提示词禁人名检查 + 报告里 C01 显示成人名
 - `--art`：报告里 S01 显示成场景名 + 批次单嵌场景设定图
-- `--shots <卡片目录>`：**可选**挂载 shot-recipes 的镜头配方卡库（指向 `shot-recipes/references/cards`，只接受目录不接受导出的 JSON），开第 18 道 `shot-recipe` 门。没装 shot-recipes 就别给——本 skill 自包含，不依赖它
+- `--shots <卡片目录>`：**可选**挂载 shot-recipes 的镜头配方卡库（指向 `shot-recipes/references/cards`，只接受目录不接受导出的 JSON），开 `shot-recipe` 门。没装 shot-recipes 就别给——本 skill 自包含，不依赖它
 
 **一次切几集**：跟剧本的批次走（剧本写到哪就分到哪），默认一批 ≤ 3 集。
 
@@ -108,10 +98,10 @@ node {baseDir}/scripts/novel-storyboard.mjs seed <script.json> --eps 1-3 --aspec
 ### Step 1b — 一键出草稿（具名运镜 + 画面特效）
 
 ```bash
-node {baseDir}/scripts/board-draft.mjs --project <项目目录> [--out <storyboard.json>] [--lang zh]
+node {baseDir}/scripts/board-draft.mjs --project <项目目录> [--out <storyboard.json>] [--lang zh]   # 其余开关见 --help
 ```
 
-读 `--project`（项目根 `output/<剧名>/`）下的六阶段产物：`04-script/*-script.json`、`01-outline/*-outline.json`、`02-characters/*-cast.json`、`03-art/*-art.json`，**自动找文件**；旧目录名（`script/` `outline/` `characters/` `art/`）继续兼容。不指定 `--out` 时草稿写到 `06-storyboard/<剧名>-storyboard.json`。一次排完全部集的段与切：
+读 `--project`（项目根 `output/<剧名>/`）下的六阶段产物：`04-script/*-script.json`、`01-outline/*-outline.json`、`02-characters/*-cast.json`、`03-art/*-art.json`，**自动找文件**；旧目录名（`script/` `outline/` `characters/` `art/`）继续兼容。不指定 `--out` 时草稿写到 `06-storyboard/<剧名>-storyboard.json`；**目标文件已存在时先留一份 `<名>.bak-<ISO 时间戳>` 再覆盖**，并在输出里告诉你备份名——草稿是重跑出来的，人工精修过的稿不要指望程序替你判断。一次排完全部集的段与切：
 
 - **节拍→切**：动作拍 2.5 秒、台词拍按 4.5 字/秒折算（`--wps` 可改），段 ≤15 秒不跨场，切 2–6 秒；
 - **叙事功能**：每切先定 `storyFunction`（establish 建置 / entrance 出场 / dialogue 对话推进 / emotion 情绪累积 / reveal 信息揭示 / punch 爽点 / twist 反转 / chase 追逐 / cliff 悬念收尾 / trans 转场），功能决定配方，不是凭感觉挑运镜；
@@ -130,10 +120,10 @@ node {baseDir}/scripts/board-draft.mjs --project <项目目录> [--out <storyboa
 
 每集一份任务，能并发就并发。每份任务拿到：
 
-- `{baseDir}/references/shot-writing.md` 和 `{baseDir}/references/schema.md`（读它们，照着做）
+- `{baseDir}/references/cutting.md`、`{baseDir}/references/shot-writing.md` 和 `{baseDir}/references/schema.md`（读它们，照着做）
 - 该集的 seedScenes 底稿 + 场景卡（art.json 的锚点与光照提示词）+ 角色卡（cast.json 的形象要点）
 
-流程：**先按剧情单元分段**（每段 9–15 秒、不跨场），**段内切 2–5 秒的分镜**（对话正反打、关键动作插入特写、进场三件套——切镜语法都在 shot-writing.md），每切写一条分镜图提示词（中文，直呼角色名）、一段镜头正文 `shot`（中文，通用身份）和六个构图字段；每段写 `blocking`、`soundscape`，有配乐再写 `music`。全部分镜图与下游生成图必须保持顶层 `aspectRatio` 指定的同一画幅。
+流程：**先按剧情单元分段**（每段 9–15 秒、不跨场），**段内切 2–5 秒的分镜**（对话正反打、关键动作插入特写、进场三件套——切镜语法都在 cutting.md），每切写一条分镜图提示词（中文，直呼角色名）、一段镜头正文 `shot`（中文，通用身份）和六个构图字段；每段写 `blocking`、`soundscape`，有配乐再写 `music`。全部分镜图与下游生成图必须保持顶层 `aspectRatio` 指定的同一画幅。
 
 **每段的镜头正文照 `{baseDir}/references/shot-writing.md` 写**（协议无关：一切一个运镜、动作要做得完、台词逐字、声音分层、不写画风）。发给哪个视频服务，就再套哪份协议语法：MiniMax H3 见 `{baseDir}/references/h3-prompt.md`，Seedance 见 `{baseDir}/references/seedance-prompt.md`。
 
@@ -153,7 +143,7 @@ node {baseDir}/scripts/novel-storyboard.mjs validate <storyboard.json> \
   [--shots </path/to/cards>]
 ```
 
-23 道质量门全是代码：节拍全覆盖（分镜级，恰好一次、按顺序、连续）、段 0 < 总秒 ≤ 15、**每切 2–5 秒**、台词装得进分镜、每集总时长在剧本目标 ±15% 内、同框 ≤ 3 人（超了必须带拆解说明）、段号 E01-01 格式连号、中文景别词在分镜图提示词里、运镜用 H3 词表且在自己的 [Shot k] 段落里、**H3 对齐指令由分镜结构推导逐字对账 + 切点时刻逐个对**、**认领台词逐字进 `<d>` 块**、**提示词语言与 promptLang 一致**（双向查：中文写成英文、英文混进中文都拦）、分镜图提示词中文非空、**视频提示词不含角色名**（H3 正文不分语言、Seedance 镜头正文都查；分镜图提示词直呼其名放行）、**构图量化字段齐全**、**Seedance 镜头正文合规**（中文非空，不写时间、镜头编号、图片引用和协议符号）、场次/人物/道具对账剧本、**镜头配方对账**（可选门，见下）；外加叙事功能驱动五门——`shot-function` 每切必须有合法叙事功能、`camera-move` 运镜 1–2 个且在 150 库内、`vfx-layer` 特效 0–2 层且不越层不误用转场、`shot-hook` 每切有结尾状态与声音钩子、`ep-mix` 单集功能配比不塌。
+24 道质量门全是代码：节拍全覆盖（分镜级，恰好一次、按顺序、连续）、段 0 < 总秒 ≤ 15、**每切 2–5 秒**、台词装得进分镜、每集总时长在剧本目标 ±15% 内、同框 ≤ 3 人（超了必须带拆解说明）、段号 E01-01 格式连号、中文景别词在分镜图提示词里、运镜用 H3 词表且在自己的 [Shot k] 段落里、**H3 对齐指令由分镜结构推导逐字对账 + 切点时刻逐个对**、**认领台词逐字进 `<d>` 块**、**提示词语言与 promptLang 一致**（双向查：中文写成英文、英文混进中文都拦）、分镜图提示词中文非空、**视频提示词不含角色名**（H3 正文不分语言、Seedance 镜头正文都查；分镜图提示词直呼其名放行）、**构图量化字段齐全**、**Seedance 镜头正文合规**（中文非空，不写时间、镜头编号、图片引用和协议符号）、场次/人物/道具对账剧本、**镜头配方对账**（可选门，见下）；外加叙事功能驱动五门——`shot-function` 每切必须有合法叙事功能、`camera-move` 运镜 1–2 个且在 150 库内、`vfx-layer` 特效 0–2 层且不越层不误用转场、`shot-hook` 每切有结尾状态与声音钩子、`ep-mix` 单集功能配比不塌。
 
 **跨文件一致性另跑一道**（`validate` 只管分镜自身，管不到分镜引用的上游事实是否真实存在）：
 
@@ -167,7 +157,19 @@ node {baseDir}/../scripts/cross-check.mjs <项目根>
 
 **有违规逐条修，改完重跑，直到通过。**
 
-**第 18 道 `shot-recipe`（可选挂载）**：给了 `--shots` 才查，不给就明说跳过。cut 上可以写一个可选的 `recipe`（配方卡 id，**cut 级不是 segment 级**，**多格配方靠连续同 id 的分镜表达**，不是数组），门查三条——id 在卡库里、卡片的每条 `must_phrases` 出现在该切的 `frame` 里（两边小写化后 `includes`）、卡片 `cuts` 下限 ≥ 2 时连续同 id 的分镜数不得低于该下限。卡片的**建议景别与运镜不设门**，只在报告的「配方」列和 `checkup` 末尾提示偏离：配方是语汇不是法条，可选挂载的东西一旦变严就没人挂。
+**`shot-recipe`（可选挂载，不在 24 道的固定序列里，给了 `--shots` 才开）**：给了 `--shots` 才查，不给就明说跳过。cut 上可以写一个可选的 `recipe`（配方卡 id，**cut 级不是 segment 级**，**多格配方靠连续同 id 的分镜表达**，不是数组），门查三条——id 在卡库里、卡片的每条 `must_phrases` 出现在该切的 `frame` 里（两边小写化后 `includes`）、卡片 `cuts` 下限 ≥ 2 时连续同 id 的分镜数不得低于该下限。卡片的**建议景别与运镜不设门**，只在报告的「配方」列和 `checkup` 末尾提示偏离：配方是语汇不是法条，可选挂载的东西一旦变严就没人挂。
+
+### Step 3b — 派生镜头卡三件套（可选）
+
+```bash
+node {baseDir}/scripts/novel-storyboard.mjs cards <剧名>-storyboard.json --out <输出目录>
+```
+
+从分镜**派生**出下游要用的三份东西：`分镜表.md`（逐切一行）、`assets-map.json`（每切引用了哪些角色/道具/首帧图）、`prompts/SHnn.txt`（单镜提示词，一镜一个文件，出图平台直接读）。
+
+- `--out` 只决定这三样往哪写，**不改写分镜本体**：指到 `06-storyboard` 也不会在里面多造一份 storyboard.json（下游按文件名挑数据，多一份就是隐患）；
+- `prompts/` 建在 `--out` 底下；如果 `--out` 本身已经指到 `prompts` 目录，**不再套一层**，不会出现 `prompts/prompts/`；
+- 分镜改了要重跑一次，`prompts/SHnn.txt` 跟着覆盖——它永远是分镜的派生品，不要在它上面手改。
 
 ### Step 4 — 输出与汇报
 
@@ -192,6 +194,9 @@ node {baseDir}/scripts/novel-storyboard.mjs render <剧名>-storyboard.json --ht
 ├── <剧名>-storyboard.json
 ├── <剧名>-storyboard.md
 ├── storyboard-report.html         ← 双击就能开
+├── 分镜表.md                      ← cards 派生（可选）
+├── assets-map.json                ← cards 派生（可选）
+├── prompts/SHnn.txt               ← cards 派生（可选，一镜一个文件）
 ├── manifest.json                  ← export 生成
 └── E01-01/                        ← 一段一个文件夹 = 一次 H3 生成的全部材料
     ├── f1.png                     ← 主分镜图（下游出完放这儿）

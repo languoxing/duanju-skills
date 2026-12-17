@@ -1897,7 +1897,7 @@ const USAGE = `novel-characters.mjs — novel-characters skill 的确定性工�
         [--summary <file>]         故事摘要文件（默认 <workdir>/summary.txt）
         [--ui <file>]              界面文案翻译（默认 <workdir>/ui.json，内置语言不需要）
         [--order merged.json]      同档角色的戏份顺序（默认自动找 <workdir>/merged.json）
-  validate <cast.json> <book.txt>  校验；有违规逐条打印并 exit 1
+  validate <cast.json> --book <book.txt>  校验；有违规逐条打印并 exit 1
   render <cast.json> [--html|--md] [--style <id>] 渲染报告到 stdout（默认 --md）；--style 附风格卡
   styles                           打印风格预设库（id / 名称 / 参考图后缀 / 成片后缀）
   voices                           打印声线档案库（13 套：10 角色 + 3 旁白）
@@ -1989,6 +1989,19 @@ function loadCast(path) {
 }
 
 function main(argv) {
+  // 未知参数白名单：过去 `--bogus` 会被当成位置参数当路径读，最后抛一句
+  // `ENOENT: open '…/--bogus'`，让人以为文件丢了。这里直接报用法（复审报告 R4）。
+  const KNOWN_FLAGS = new Set([
+    '--apply', '--book', '--help', '--html', '--images',
+    '--lang', '--order', '--out', '--source', '--style',
+    '--summary', '--ui',
+  ]);
+  const unknownFlags = argv.filter((a) => /^--/.test(a) && !KNOWN_FLAGS.has(a.split('=')[0]));
+  if (unknownFlags.length) {
+    console.error(`✗ 未知参数：${unknownFlags.join('、')}`);
+    console.error(`用法见 node novel-characters.mjs --help`);
+    process.exit(2);
+  }
   const [cmd, ...rest] = argv;
 
   if (!cmd || cmd === '-h' || cmd === '--help') {
@@ -2124,8 +2137,27 @@ function main(argv) {
   }
 
   if (cmd === 'validate') {
-    const [castPath, bookPath] = rest;
-    if (!castPath) throw new Error('用法：validate <cast.json> <book.txt>');
+    // 统一约定：第一个位置参数是数据文件，其余选项一律 --xxx；原文推荐 --book，
+    // 旧的第二个位置参数 <book.txt> 继续接受（老脚本不会因为改约定就断）
+    const positional = [];
+    let bookPath = null;
+    for (let i = 0; i < rest.length; i += 1) {
+      const token = rest[i];
+      if (token === '--book') {
+        bookPath = rest[i + 1] ?? null;
+        i += 1;
+        continue;
+      }
+      if (token === '--lang') {
+        i += 1;
+        continue;
+      }
+      if (token.startsWith('--')) throw new Error(`未知参数：${token}\n用法：validate <cast.json> [--book <book.txt>] [--lang zh|en]`);
+      positional.push(token);
+    }
+    const castPath = positional[0];
+    if (!castPath) throw new Error('用法：validate <cast.json> [--book <book.txt>] [--lang zh|en]');
+    if (!bookPath && positional[1]) bookPath = positional[1];
     const { characters, summary, lang: castLang, ui } = loadCast(castPath);
     const lang = flag(rest, '--lang', castLang);
     const source = bookPath ? readFileSync(resolve(bookPath), 'utf8') : null;

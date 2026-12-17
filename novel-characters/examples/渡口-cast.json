@@ -270,6 +270,68 @@
         "prompt": "Mid-40s male, bright brassy tenor, mid-high pitch, broad forward ring, strong breath support. Loud carrying volume, fast tumbling pace, wide springy intonation, laughter breaking in. Rural northern accent, wide open vowels. Unguardedly cheerful.",
         "referenceHint": "像一个隔着两条街就能听见他招呼你的人"
       }
+    },
+    {
+      "code": "C05",
+      "name": "岸上挑灯的更夫",
+      "aliases": [
+        "打更的",
+        "桥头更夫"
+      ],
+      "importance": "minor",
+      "oneLiner": "桥头挑灯夜巡的更夫，隔着雾喊一句靠岸，又添一句绕路，末了望着船影自语。",
+      "persona": {
+        "gender": "男",
+        "ageRange": "五十来岁（推断）",
+        "identity": "县城桥头巡夜更夫",
+        "appearance": "瘦而挺，五十来岁，肩上罩一件洗得发白的旧棉袄，腰间系一条粗布带，梆子别在带子里。灯笼系在竹竿上，杆子半扛半拄。脸被灯火从下往上照，颧骨高、眼窝深，鬓角花白。（推断）裤脚挽起，鞋面沾着夜里踩的湿泥。",
+        "personality": [
+          "谨慎",
+          "眼毒",
+          "话留半句",
+          "守规矩"
+        ],
+        "temperament": "他不多事，也不多话。抬灯把人看清了，也只抬一抬，什么都没有问。唯一主动的一句是提醒城门口新添了岗、走西巷稳当——不是热心，是他在这条桥上看了太多年，知道该提醒谁。大纲定为 functional 角色：原著只有岸上一点灯火，这里让它有了梆子声。",
+        "motivation": "走完这一趟更，天亮前回桥头交差。",
+        "arc": "从一句例行公事的报岸，到最后一个望着船影的自语——三个月没停过的夜巡，第一次替自己问了一句。属大纲原创角色：把原著里「岸上远远的灯火」拟人化成可拍的人。（推断）",
+        "relationships": [
+          {
+            "name": "老周",
+            "relation": "同在这条河上做夜里营生的老相识"
+          },
+          {
+            "name": "沈知微",
+            "relation": "夜过的渡客，多看了两眼"
+          },
+          {
+            "name": "陆行远",
+            "relation": "夜过的渡客，抬灯照过，没问"
+          }
+        ],
+        "evidence": []
+      },
+      "image": {
+        "prompt": "单人全身正面锚定图，正面平视镜头，纯白无缝背景，无场景、无文字。五十来岁中国男性，1930年代民国江南，县城桥头持梆巡夜的守夜人。瘦而挺拔，肩窄腰直，头身比约 7.1。长方脸，颧骨高、眼窝深，眼角有纹，唇薄抿紧，鬓角花白，头顶半秃；皮肤暗黄干瘦，颧骨处泛红。旧棉袄洗得发白、肩头有补丁，粗布腰带束腰，腰间别一只木梆子，深色长裤，挽起的裤脚，布鞋面有干泥。识别锚点是那盏系在竹竿上的纸灯笼（杖式挑灯）和腰间的梆子。构图：人物居中，头顶留白约 8%，双脚完整入画、与肩同宽，一手扶竿、一手自然垂放。柔和均匀棚拍光，主光左上约 45°，轻微环境补光，无强投影、无轮廓光；纯白底，脚下淡接触阴影。比例真实不变形，五官清晰，服装纹理可辨；不出现第二个人、文字、水印、姓名标签、多余手指。",
+        "negativePrompt": "年轻的脸，西装，过度磨皮，完全对称的脸，没有高光的死眼，头盔状无碎发的头发，僵硬人台姿势，比例失调，多余手指，肢体错乱，文字，水印，姓名标签，第二个人，场景背景",
+        "tags": [
+          "1930年代",
+          "更夫",
+          "旧棉袄",
+          "纸灯笼",
+          "木梆子"
+        ],
+        "sheet": "",
+        "turnaroundSkip": "龙套，全剧只在结尾一场出现，锚定图足够；不需要别的角度。"
+      },
+      "voice": {
+        "timbre": "沙哑的男中低音，带一点夜里喊话的毛边",
+        "pitch": "中低",
+        "pace": "慢，字与字之间留空，尾字往下压",
+        "accent": "本地县城口音，入声短促",
+        "emotion": "平静、例行公事，末一句转为低语",
+        "prompt": "Male, around 50, hoarse mid-low baritone with a rasp from calling across water at night. Mid-low pitch, narrow range. Slow delivery, gaps between words, sentence endings dropping down. Local county accent, clipped entering tones. Matter-of-fact and routine, fading into a low murmur on the last line.",
+        "referenceHint": "像一个在雾里喊了半辈子「靠岸」的人，声音比人先到"
+      }
     }
   ]
 }

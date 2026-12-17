@@ -8,7 +8,12 @@
  * 分镜里只写「技法名：作用说明」，不带编号）。
  *
  * 用法：
- *   node scripts/board-draft.mjs --project <项目目录> [--out <storyboard.json>] [--lang zh]
+ *   node scripts/board-draft.mjs --project <项目目录> [--out <storyboard.json>] [--lang zh] [--no-balance]
+ *
+ * 时长口径：草稿切完会按剧本 targetSeconds±tolerance 配平（差额按各镜余量摊回，
+ * 不破单镜上下限）；加 --no-balance 看未配平的原始切分。配平后仍不达标的集、
+ * 以及单句台词超单镜上限的镜，都会在结尾逐条列出——那是剧本层要改的清单，
+ * 本脚本绝不靠放宽参数把红变绿。
  *
  * 产出可直接喂给：
  *   node scripts/novel-storyboard.mjs validate <out> --script ... --outline ... --cast ... --art ...
@@ -144,8 +149,24 @@ const round1 = (n) => Math.round(n * 10 + 1e-6) / 10;
 /* ------------------------------------------------------------------ */
 /* 参数与上游产物定位                                                   */
 /* ------------------------------------------------------------------ */
+const USAGE = `用法：node scripts/board-draft.mjs --project <项目目录> [选项]
+
+  --project, -p <dir>   项目根（output/<剧名>/），自动找 01–04 阶段产物
+  --out, -o <file>      草稿写哪；默认 <项目根>/06-storyboard/<剧名>-storyboard.json
+  --lang <zh|en>        报告与提示词语言，默认 zh
+  --wps <n>             台词折算速度（字/秒），默认 4.5
+  --actionSec <n>       动作拍统一秒数；默认按拍位推
+  --minCut <n>          单镜下限秒数，默认 2
+  --maxCut <n>          单镜上限秒数，默认 5
+  --segSec <n>          段上限秒数，默认 15
+  --tol <n>             集时长容差，默认 0.15（±15%）
+  --balance | --no-balance  是否按 targetSeconds 配平，默认配平
+  --help, -h            打印本用法
+
+目标文件已存在时先写 <名>.bak-<ISO> 备份再覆盖，备份名会在输出里告诉你。`;
+
 function parseArgs(argv) {
-  const a = { project: null, out: null, lang: 'zh', wps: 4.5, actionSec: 0, minCut: 2, maxCut: 5, segSec: 15, tol: 0.15 };
+  const a = { project: null, out: null, lang: 'zh', wps: 4.5, actionSec: 0, minCut: 2, maxCut: 5, segSec: 15, tol: 0.15, balance: true };
   for (let i = 0; i < argv.length; i++) {
     const k = argv[i];
     if (k === '--project' || k === '-p') a.project = argv[++i];
@@ -156,6 +177,11 @@ function parseArgs(argv) {
     else if (k === '--maxCut') a.maxCut = Number(argv[++i]) || a.maxCut;
     else if (k === '--segSec') a.segSec = Number(argv[++i]) || a.segSec;
     else if (k === '--tol') a.tol = Number(argv[++i]) || a.tol;
+    else if (k === '--no-balance') a.balance = false;
+    else if (k === '--balance') a.balance = true;
+    else if (k === '--help' || k === '-h') { console.log(USAGE); process.exit(0); }
+    else if (k === '--actionSec') a.actionSec = Number(argv[++i]) || 0;
+    else { console.error(`未知参数：${k}\n\n${USAGE}`); process.exit(2); }
   }
   return a;
 }
@@ -313,6 +339,7 @@ function findProps(text, sceneProps = []) {
 const USED = new Map();   // 技法全系列用量
 const OVER = [];          // 台词比单镜上限长的镜（剧本层问题，必须报出来）
 const DURATION = [];      // 集总时长偏离 targetSeconds±tolerance 的集
+const BALANCE = [];       // 每集配平前后的秒数（配平也救不回来的会同时进 DURATION）
 const FXSERIES = new Map(); // 特效全系列用量
 
 function pickMove(tag, size, usedSet) {
@@ -410,7 +437,10 @@ function buildCut(epNo, scene, beats, idx) {
     note = '同框人数超过三人，生成时拆成两组反应镜头分别认领';
     onScreen = onScreen.slice(0, 3);
   }
-  const actionSec = beats.filter((b) => b.action).length * args.actionSec;
+  const actBeats = beats.filter((b) => b.action).length;
+  const actPerBeat = args.actionSec > 0 ? args.actionSec : 2.5;
+  const actExact = actBeats * actPerBeat;
+  const actionSec = actBeats * args.actionSec;
   // 台词秒数逐拍取一位小数再累加，与 novel-storyboard 的 expandScript 完全同口径，
   // 闸怎么算这里就怎么算，避免两边差 0.02 秒互相打架。
   // 动作拍不再单独占秒：一镜里人边说边动才是常态，若动作另起一镜，60 秒剧本会被撑到 140 秒。
@@ -422,7 +452,10 @@ function buildCut(epNo, scene, beats, idx) {
   // 台词撑不出下限就给下限，撑破上限就如实记 OVER——绝不悄悄放宽上限掩盖剧本超量
   // 台词秒必须被分镜秒完全覆盖：先向上取到 0.1 网格，再兜一层浮点——2.9000000000000004 这种
   // 二进制误差会让闸判「2.9 秒装不进 2.9 秒」，所以网格值一旦小于台词秒就再进一档。
-  let sec = Math.ceil(dlgExact * 10 - 1e-9) / 10;
+  // 纯动作镜没有台词可摊，早先一律给下限 2 秒——剧本层按「动作拍 × 2.5 秒」折算，
+  // 草稿只给 2 秒，一集十几拍就凭空少掉二三十秒，必然落在集时长门外（复审报告 R2）。
+  // 有台词的镜仍以台词秒为准（边说边动，不叠加，否则 60 秒剧本会撑到 140 秒）。
+  let sec = Math.ceil(Math.max(dlgExact, actExact) * 10 - 1e-9) / 10;
   if (sec < dlgExact) sec = Math.round(sec * 10 + 1) / 10;
   sec = round1(Math.min(cap, Math.max(floor, sec)));
   const hasLine = beats.some((b) => b.line);
@@ -469,7 +502,7 @@ function buildCut(epNo, scene, beats, idx) {
     focus: props.length && ['close', 'extreme-close'].includes(size) ? `锁定${props.map(propName).join('、')}细节` : `锁定${onScreen.map(shortOf).join('、') || '场景主体'}上半身`,
     stability: 'stable',
     ...(note ? { note } : {}),
-    _body: body, _hasLine: hasLine, _base: base, _line: speakers.length ? beats.filter((b) => b.line).map((b) => b.line).join('；') : '', _idx0: idx0,
+    _body: body, _hasLine: hasLine, _base: base, _dlg: round1(dlgExact), _line: speakers.length ? beats.filter((b) => b.line).map((b) => b.line).join('；') : '', _idx0: idx0,
     _beats: beats,
   };
 }
@@ -600,6 +633,15 @@ function emitSegment(seg, epFx) {
   cuts.forEach((c, i) => finalize(c, i, cuts.length, scene, scene.lighting ?? '', usedSet, fxState));
   epFx.n = fxState.ep;
 
+  // 首帧引用：段首镜给本场场景资产（交代在哪儿），其余按本镜第一个角色的锚定图给，
+  // 保证每段至少一条场景资产、且角色锚定图取自本场在场人物——两道引用门才都过得去。
+  const sceneRef = `${scene.sceneId}_${sceneName}_场景资产.png`;
+  cuts.forEach((c, i) => {
+    const cid = (c.characters ?? [])[0];
+    const charRef = cid && CHARS.get(cid) ? `${cid}_${CHARS.get(cid).name}_锚定图.png` : null;
+    c.firstFrameRef = i === 0 ? sceneRef : (charRef ?? sceneRef);
+  });
+
   const chars = [...new Set(cuts.flatMap((c) => c.characters))];
   const shortOf = (id) => genericOf(id).replace(/^一名|^一只/gu, '').split('，').pop();
   const blocking = `${sceneName}内，${chars.map(shortOf).join('、') || '在场人物'}按剧本站位分列画面两侧，相距约两步，面朝对方或场景主体；本段镜头沿节拍依次推进。`;
@@ -621,7 +663,7 @@ function emitSegment(seg, epFx) {
   return {
     id: `E${String(epNo).padStart(2, '0')}-${String(segNo).padStart(2, '0')}`,
     sceneIndex: scene.sceneIndex,
-    cuts: cuts.map(({ _body, _hasLine, _base, _line, _idx0, _beats, _lay, _fx, ...rest }) => rest),
+    cuts: cuts.map(({ _body, _hasLine, _base, _dlg, _line, _idx0, _beats, _lay, _fx, ...rest }) => rest),
     blocking,
     soundscape: sound,
     music,
@@ -633,9 +675,9 @@ function emitSegment(seg, epFx) {
    一镜的台词装到 1.8 秒（约 8 字）才封口，短句不许自己占一镜——
    60 秒剧本里 31 句台词，若每句都独立成镜，光最短 2 秒的下限就能把片子撑到 90 秒以上。
    动作拍不占秒，跟着同一镜走：人边说边动才是分镜常态。 */
-function planGroups(beats) {
+function planGroups(beats, minDlg = 2.4) {
   const cap = Number(args.maxCut) || 5;
-  const MIN_DLG = 2.4;
+  const MIN_DLG = minDlg;
   // 与 expandScript 同口径：逐句取一位小数再累加，闸怎么算这里就怎么算
   const dlgOf = (g) => g.reduce((n, b) => n + (b.line ? round1(lc(b.line) / args.wps) : 0), 0);
   const groups = [];
@@ -650,19 +692,102 @@ function planGroups(beats) {
   return groups;
 }
 
+/* 时长配平：草稿的秒数是「台词够不够装」算出来的，比剧本折算模型（台词 + 动作拍）
+   系统性短。这里按 targetSeconds±tolerance 反算，把差额按各镜余量摊回去：
+   短镜先涨、长镜后涨，一律不破单镜上限；超目标的集反向削到台词刚好装得下为止。
+   削不动、涨不满的差额如实打印，让人知道该去剧本层加/删拍，而不是放宽闸。 */
+function balanceEpisode(ep, sceneCuts) {
+  if (!args.balance) return null;
+  const target = Number(ep.targetSeconds) || Number(script.params?.targetSeconds) || 0;
+  if (!target) return null;
+  const tol = Number(script.params?.tolerance ?? args.tol);
+  const lo = target * (1 - tol);
+  const hi = target * (1 + tol);
+  const cuts = sceneCuts.flatMap((x) => x.cuts);
+  if (!cuts.length) return null;
+  const cap = Number(args.maxCut) || 5;
+  const floor = Number(args.minCut) || 2;
+  const total0 = round1(cuts.reduce((n, c) => n + c.seconds, 0));
+  if (total0 >= lo - 1e-9 && total0 <= hi + 1e-9) return { ep: Number(ep.ep), total0, total: total0, target, changed: false };
+
+  // 每镜的可涨余量（涨到单镜上限）与可削余量（削到台词刚好装得下、不低于下限）
+  const up = cuts.map((c) => round1(Math.max(0, cap - c.seconds)));
+  const down = cuts.map((c) => round1(Math.max(0, c.seconds - Math.max(floor, Math.min(cap, Number(c._dlg) || 0)))));
+  const sumUp = round1(up.reduce((a, b) => a + b, 0));
+  const sumDown = round1(down.reduce((a, b) => a + b, 0));
+
+  const apply = (delta) => {
+    // delta>0 涨、delta<0 削；按余量比例分摊，再逐 0.1 修正到落进区间
+    const pool = delta > 0 ? up : down;
+    const sum = delta > 0 ? sumUp : sumDown;
+    if (!sum) return;
+    const want = Math.min(Math.abs(delta), sum) * Math.sign(delta);
+    cuts.forEach((c, i) => {
+      const step = round1((want * pool[i]) / sum);
+      c.seconds = round1(Math.max(floor, Math.min(cap, round1(c.seconds + step))));
+    });
+  };
+
+  let total = total0;
+  const needUp = round1(lo - total);
+  if (needUp > 0) apply(needUp);
+  total = round1(cuts.reduce((n, c) => n + c.seconds, 0));
+  // 比例分摊会因逐镜取整留残差，逐 0.1 补到下限为止
+  while (total < lo - 1e-9) {
+    const c = cuts.filter((x) => x.seconds < cap - 1e-9).sort((a, b) => a.seconds - b.seconds)[0];
+    if (!c) break;
+    c.seconds = round1(c.seconds + 0.1);
+    total = round1(total + 0.1);
+  }
+  const needDown = round1(total - hi);
+  if (needDown > 0) {
+    apply(-needDown);
+    total = round1(cuts.reduce((n, c) => n + c.seconds, 0));
+    while (total > hi + 1e-9) {
+      const c = cuts
+        .filter((x) => x.seconds - 0.1 >= Math.max(floor, Math.min(cap, Number(x._dlg) || 0)) - 1e-9)
+        .sort((a, b) => b.seconds - a.seconds)[0];
+      if (!c) break;
+      c.seconds = round1(c.seconds - 0.1);
+      total = round1(total - 0.1);
+    }
+  }
+  return { ep: Number(ep.ep), total0, total, target, lo, hi, changed: true };
+}
+
 function planEpisode(ep) {
-  const segs = [];
-  let segNo = 0;
-  (ep.scenes ?? []).forEach((raw, si) => {
+  // 先把每场的切排完（不切段），配平时才能看到整集总量
+  const build = (minDlg) => (ep.scenes ?? []).map((raw, si) => {
     const scene = {
       sceneIndex: si + 1, sceneId: raw.sceneId, lighting: raw.lighting ?? '',
       characters: raw.characters ?? [], props: raw.props ?? [],
     };
     const beats = (raw.flow ?? []).map((b, i) => ({ ...b, _n: i + 1 }));
+    return { scene, cuts: planGroups(beats, minDlg).map((g, gi) => buildCut(ep.ep, scene, g, gi)) };
+  });
+  // 配平只能用「单镜上限」这条余量，切数不够时怎么摊都够不着 targetSeconds。
+  // 这时把装填阈值调细（一镜少装一句台词 → 组更多 → 切更多），逐级重排到进区间为止，
+  // 仍进不去就停在最细一档并如实报缺口——不许靠放宽单镜上限制造假绿（复审报告 R2）。
+  let sceneCuts = build(2.4);
+  let bal = balanceEpisode(ep, sceneCuts);
+  let usedMinDlg = 2.4;
+  for (const minDlg of [1.2, 0.6, 0]) {
+    if (!bal || bal.changed === false || bal.total >= bal.lo - 1e-9) break;
+    const next = build(minDlg);
+    const nextBal = balanceEpisode(ep, next);
+    if (!nextBal) break;
+    const gained = nextBal.total > bal.total + 1e-9;
+    sceneCuts = next; bal = nextBal; usedMinDlg = minDlg;
+    if (!gained) break;
+  }
+  if (bal) BALANCE.push({ ...bal, minDlg: usedMinDlg });
+
+  const segs = [];
+  let segNo = 0;
+  for (const { scene, cuts } of sceneCuts) {
     let bucket = [];
     let bucketSec = 0;
-    planGroups(beats).forEach((g, gi) => {
-      const cut = buildCut(ep.ep, scene, g, gi);
+    for (const cut of cuts) {
       if (bucket.length && round1(bucketSec + cut.seconds) > args.segSec) {
         segNo += 1;
         segs.push(prepareSegment(ep.ep, scene, bucket, segNo));
@@ -670,12 +795,12 @@ function planEpisode(ep) {
       }
       bucket.push(cut);
       bucketSec = round1(bucketSec + cut.seconds);
-    });
+    }
     if (bucket.length) {
       segNo += 1;
       segs.push(prepareSegment(ep.ep, scene, bucket, segNo));
     }
-  });
+  }
   return segs;
 }
 
@@ -721,7 +846,13 @@ function buildEp(ep) {
   const target = Number(ep.targetSeconds) || Number(script.params?.targetSeconds) || 0;
   const tol = Number(script.params?.tolerance ?? args.tol);
   if (target && (total > target * (1 + tol) + 1e-9 || total < target * (1 - tol) - 1e-9)) {
-    DURATION.push({ ep: Number(ep.ep), total, target, tol });
+    const lo = round1(target * (1 - tol));
+    const hi = round1(target * (1 + tol));
+    DURATION.push({
+      ep: Number(ep.ep), total, target, tol,
+      cuts: segments.reduce((n, s) => n + s.cuts.length, 0),
+      gap: round1(total < lo ? lo - total : total - hi),
+    });
   }
   return { ep: Number(ep.ep), segments };
 }
@@ -743,6 +874,12 @@ const board = {
 
 const out = args.out ?? path.join(PJ, '06-storyboard', `${board.source}-storyboard.json`);
 fs.mkdirSync(path.dirname(out), { recursive: true });
+// 覆盖前先留底：这份草稿是人工精修的起点，被无声覆盖过一次就等于白改一遍
+let backup = null;
+if (fs.existsSync(out)) {
+  backup = `${out}.bak-${new Date().toISOString().replace(/[:.]/gu, '-').slice(0, 19)}`;
+  fs.copyFileSync(out, backup);
+}
 fs.writeFileSync(out, JSON.stringify(board, null, 2), 'utf8');
 
 const all = board.episodes.flatMap((e) => e.segments.flatMap((s) => s.cuts));
@@ -753,15 +890,23 @@ const mixTxt = [...fns.entries()].sort((a, b) => b[1] - a[1]).map(([k, v]) => `$
 const epTotals = board.episodes.map((e) => `${e.ep}:${round1(e.segments.flatMap((s) => s.cuts).reduce((n, c) => n + c.seconds, 0))}s`).join(' ');
 
 console.log(`✓ 草稿 → ${out}`);
+if (backup) console.log(`  旧稿已备份 → ${path.basename(backup)}（确认新稿没问题后可删）`);
 console.log(`  ${board.episodes.length} 集 / ${board.episodes.reduce((n, e) => n + e.segments.length, 0)} 段 / ${all.length} 切 / ${round1(all.reduce((n, c) => n + c.seconds, 0))}s（${epTotals}）`);
 console.log(`  运镜 ${USED.size} 种，叙事功能 ${fns.size} 类（${mixTxt}）`);
 console.log(`  画面特效 ${fxN} 镜（${Math.round((100 * fxN) / all.length)}%）`);
+const balTxt = BALANCE.filter((b) => b.changed)
+  .map((b) => `E${String(b.ep).padStart(2, '0')} ${b.total0}→${b.total}s`);
+if (balTxt.length) console.log(`  时长配平（按剧本 targetSeconds 摊回单镜余量）：${balTxt.join('｜')}`);
 
 let bad = 0;
 if (DURATION.length) {
   bad += 1;
   for (const d of DURATION) {
-    console.log(`  ✗ 时长门：E${String(d.ep).padStart(2, '0')} 实 ${d.total}s，目标 ${d.target}s±${Math.round(d.tol * 100)}%（${round1(d.target * (1 - d.tol))}–${round1(d.target * (1 + d.tol))}s）——台词总量撑不住，回剧本层删压台词`);
+    const short = d.total < round1(d.target * (1 - d.tol));
+    const why = short
+      ? `本集 ${d.cuts} 个切已全部顶到 ${args.maxCut}s 单镜上限，仍差 ${d.gap}s——内容量不够，回剧本层加拍或调 targetSeconds`
+      : `已削到台词刚好装得下仍超 ${d.gap}s——回剧本层删句或调 targetSeconds`;
+    console.log(`  ✗ 时长门：E${String(d.ep).padStart(2, '0')} 实 ${d.total}s，目标 ${d.target}s±${Math.round(d.tol * 100)}%（${round1(d.target * (1 - d.tol))}–${round1(d.target * (1 + d.tol))}s）——${why}`);
   }
 }
 if (OVER.length) {

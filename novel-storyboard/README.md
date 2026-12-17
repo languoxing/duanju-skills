@@ -22,7 +22,7 @@
 
 ![storyboard-report.html](assets/report.webp)
 
-## 质量门：18 道，全是代码
+## 质量门：24 道，全是代码
 
 与仓库里另外四个 skill 同一主张：**checklist 交给模型自觉是靠不住的**。
 
@@ -35,6 +35,12 @@
 | 每集总时长 | Σ段 落在剧本 `targetSeconds` ±15% 内 |
 | 同框上限 | 单个分镜 ≤ 3 人，超了必须带拆解说明 |
 | 段号纪律 | `E01-01` 格式、按顺序连号——段号就是素材文件名 |
+| **叙事功能** | 每镜必须标 `storyFunction`：运镜与特效按功能配方选，不凭手感堆 |
+| **运镜配额** | 每镜运镜 1 个（上限 `MAX_MOVES_PER_SHOT`），id 取自 150 条运镜库，超了拆镜 |
+| **特效层数** | 每镜特效 0–2 层，氛围/爆点各最多 1 层，取自 150 条特效库 |
+| **段内拍位** | 每镜标起/承/转/收，按段总时长等比四分对账；爆点只许落收拍或转拍末（铺垫不够就炸=拦） |
+| **结尾状态** | 每镜写 `endHook`：下一镜接得上的具体状态，不许「人还站在那里」这类空话 |
+| **每集功能覆盖** | 一集里镜头功能 ≥ 5 类，防整集只有一种镜头 |
 | 景别词 | 「特写」这类中文景别词必须出现在分镜图提示词里 |
 | 运镜词表 | 运镜直接用 H3 官方词表（`Push In` / `Pan Left` / `Tracking Shot`…），且必须出现在**自己的 [Shot k] 段落**里 |
 | **H3 结构** | 首行对齐指令**由分镜结构按语言推导、逐字对账**；三字段按序；每个 `[Shot k]` 的切点时刻等于前面分镜秒数的累计 |
@@ -106,15 +112,21 @@ node scripts/novel-storyboard.mjs validate sb.json \
      --script script.json --outline outline.json --cast cast.json
 node scripts/novel-storyboard.mjs checkup sb.json --script script.json
 node scripts/novel-storyboard.mjs validate sb.json --script script.json \
-     --shots /path/to/cards                                              # 可选：开第 18 道配方门
+     --shots /path/to/cards                                              # 可选：开镜头配方门
 node scripts/novel-storyboard.mjs render sb.json --html \
      --script script.json --outline outline.json --art art.json > storyboard-report.html
 node scripts/novel-storyboard.mjs render sb.json --html --lang en \
      --script script.json --outline outline.json --art art.json > storyboard-report.html   # 英文界面报告
 node scripts/novel-storyboard.mjs export sb.json --script script.json   # H3 投产包
+node scripts/novel-storyboard.mjs cards sb.json --out 06-storyboard      # 派生分镜表 / assets-map / 单镜提示词
+node scripts/board-draft.mjs --project <项目根>                          # 一键出草稿（已有分镜先留 .bak）
 ```
 
 `export` 的投产结构固定：**每段一个文件夹** `E01-01/`——分镜图 `f1..fN.png` 和 `prompt.md` 同住（头部 Picture ↔ 文件对照表**明确 f1.png 是首帧**、各图钉在第几秒，分隔线以下是 h3Prompt 原样），根部 `manifest.json` 带 Picture 序图清单、切点时刻表、缺图标注。一个段文件夹 = 一次 H3 生成的全部材料。
+
+`board-draft` 出的是骨架稿，不是成片稿：它按剧本节拍切镜、按 `targetSeconds` 做时长配平（先摊单镜余量，摊满仍欠就把装填阈值从 2.4 秒逐级调细到一拍一镜，让切数补上）。配平后还差几秒就是内容量不够，脚本会如实打印「本集 N 个切已全部顶到 5 秒上限，仍差 X 秒」，绝不靠放宽单镜上限造绿。目标文件已存在时先写 `.bak-<ISO>` 再覆盖；参数与开关（`--maxCut`/`--minCut`/`--segSec`/`--tol`/`--actionSec`/`--balance`）用 `node scripts/board-draft.mjs --help` 看全。
+
+`cards` 是**派生**不是另存：`--out` 决定 `分镜表.md` / `assets-map.json` / `prompts/SHnn.txt` 往哪写，**不回写分镜本体**——指到 `06-storyboard` 也不会多造一份 `storyboard.json`；`--out` 本身已经是 `prompts` 目录时不再嵌套，不会出现 `prompts/prompts/`。分镜改了重跑一次即可，这三样永远跟着分镜走。
 
 ## 边界
 

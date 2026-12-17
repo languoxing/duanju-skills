@@ -826,7 +826,12 @@ export function gateReport(board, ctx = {}) {
         const sRefs = cuts
           .map((c) => String(c?.firstFrameRef ?? '').match(/^([CSP]\d{2,})_(.+)_(锚定图|场景资产)\.png$/))
           .filter((m) => m && m[1].startsWith('S'));
-        // 本段只要引用了场景资产，就必须指向本场；一个不挂交给跨文件门 cross-check 判
+        // schema.md「引用上游」是两半：①本段至少一镜挂本场场景资产；②挂上去的指向本场。
+        // 两半都在这里拦——只做②的话，缺挂的段只有跨文件门 cross-check 报，
+        // 单装这个 skill 的用户永远看不到红灯（复审报告 H1）。
+        if (!sRefs.length) {
+          bad.refs.push(`${sid} 未挂本场场景资产：第${seg.sceneIndex}场（${wantSid}）至少一镜的 firstFrameRef 应为 ${wantSid}_<场景名>_场景资产.png`);
+        }
         const wrong = [...new Set(sRefs.filter((m) => m[1] !== wantSid).map((m) => m[1]))];
         if (wrong.length) {
           bad.refs.push(`${sid} 场景错位：本段是第${seg.sceneIndex}场（${wantSid}），却引用了 ${wrong.join('、')}`);
@@ -2382,27 +2387,30 @@ const USAGE = `novel-storyboard.mjs — novel-storyboard skill 的确定性工�
   seed <script.json> [--eps 1-3]              从剧本预填节拍工作底稿（打印到 stdout）
          [--aspect 16:9|9:16]                 正式画幅字段（默认 16:9）
   validate <sb.json> --script <script.json>   校验；有违规逐条打印并 exit 1
-           [--outline] [--cast] [--art]       outline/cast 查提示词人名；art 只管显示名字
+           [--outline <o.json>] [--cast <c.json>] [--art <a.json>]
+                                               outline/cast 查提示词人名；art 只管显示名字
            [--shots <卡片目录>]                挂载镜头配方卡库，开 shot-recipe 门（不给就跳过）
   checkup <sb.json> --script <script.json>    只打印质量门 ✓/✗，有未过项 exit 1
           [--shots <卡片目录>]
   render <sb.json> --script <script.json>     渲染报告到 stdout（默认 --md）
-         [--html|--md] [--outline] [--art]
+         [--html|--md] [--outline <o.json>] [--art <a.json>]
          [--frames <dir>]                     分镜图目录，找 <dir>/<段号>/f<切序>.png（默认当前目录）
          [--images <dir>]                     场景设定图目录，找 <dir>/<场景 slug>-sheet.png（默认 ./images）
                                               两个目录都可以是任意路径；报告里的图片路径按「报告写在当前目录」计算
          [--lang zh|en]                       报告界面语言（默认 zh；未指定时读取 JSON 顶层 lang 字段）
          [--shots <卡片目录>]                  报告的「配方」列显示卡名并标注建议景别／运镜的偏离
          [--constraints <file>]               Seedance 全局约束，一行一条（程序补上无字幕、多人禁双胞胎）
-  cards <sb.json> [--out <dir>]               落成镜头卡四件套：storyboard.json / 分镜表.md /
-         [--title <剧名>]                     assets-map.json / prompts/SHnn.txt（单镜提示词）
+  cards <sb.json> [--out <dir>]               从分镜派生镜头卡三件套：分镜表.md / assets-map.json /
+         [--title <剧名>]                     prompts/SHnn.txt（单镜提示词）；不改写分镜本体，
+                                              --out 指到 06-storyboard 也不会多造一份分镜数据
   export <sb.json> --script <script.json>     导出投产包，每段一个文件夹
          [--protocol h3|seedance]             h3（默认）：<段号>/prompt.md + f1..fN.png，根部 manifest.json
                                               seedance：<段号>/seedance.md + 附件，根部 seedance-manifest.json
          [--out .]                            输出目录
          [--frames <dir>]                     从这里把 <段号>/f<切序>.png 拷进投产包；不给就只认包里现成的图
          [--images <dir>]                     Seedance 参考图路径的设定图目录（默认 ./images），找到就拷进包
-         [--outline] [--art] [--constraints]  名字与全局约束，同 render
+         [--outline <o.json>] [--art <a.json>] [--constraints <file>]
+                                              名字与全局约束，同 render
   stats                                       读当前目录的 .gates.jsonl，汇总哪道门最常响、
                                               哪道门从没响过（validate/checkup 会自动累积）
   slug <name>                                 剧名转安全文件名
@@ -2466,6 +2474,21 @@ function main(argv) {
     process.exit(cmd ? 0 : 1);
   }
 
+  // 参数白名单：未知 --x 过去会被当成位置参数继续往下走，最后抛一句
+  // `ENOENT: open '…/--bogus'`——让人以为是文件没了。这里直接报用法（复审报告 R4）。
+  const KNOWN_FLAGS = new Set([
+    '--script', '--outline', '--cast', '--art', '--shots', '--constraints',
+    '--out', '--title', '--protocol', '--frames', '--images', '--lang',
+    '--eps', '--aspect', '--html', '--apply', '--no-log', '--help', '--quiet',
+  ]);
+  // 子命令位写成开关（如 `--bogus`）过去落到「未知命令」并 exit 1，与其它脚本口径不一
+  const unknownFlags = [/^--/.test(cmd) ? cmd : null, ...rest.filter((a) => /^--/.test(a) && !KNOWN_FLAGS.has(a))].filter(Boolean);
+  if (unknownFlags.length) {
+    console.error(`✗ 未知参数：${unknownFlags.join('、')}\n`);
+    console.log(USAGE);
+    process.exit(2);
+  }
+
   if (cmd === 'seed') {
     const [path] = rest;
     if (!path) throw new Error('使用方法：seed <script.json> [--eps 1-3] [--aspect 16:9|9:16]');
@@ -2483,7 +2506,7 @@ function main(argv) {
 
   if (cmd === 'validate' || cmd === 'checkup') {
     const [path] = rest;
-    if (!path) throw new Error(`用法：${cmd} <storyboard.json> --script <script.json> [--outline] [--cast]`);
+    if (!path) throw new Error(`用法：${cmd} <storyboard.json> --script <script.json> [--outline outline.json] [--cast cast.json]`);
     const board = readJson(path);
     const ctx = loadCtx(rest);
     if (!ctx.script) throw new Error('分镜离开剧本没有意义——必须给 --script <script.json>');
@@ -2504,7 +2527,11 @@ function main(argv) {
       logGates(gates);
       for (const g of gates) console.log(`${g.ok ? '✓' : '✗'} ${g.label}${g.detail ? ` — ${g.detail}` : ''}`);
       const failedN = gates.filter((g) => !g.ok).length;
-      console.log(failedN ? `\n✗ ${failedN} 项未过` : '\n✓ 全部通过');
+      // 门数由这里报，文档不再写死数字——上一轮 README 与 SKILL.md 写 23、
+      // 脚本实际 24，改了三处还漏一处（复审报告 H4）
+      console.log(failedN
+        ? `\n✗ ${failedN}/${gates.length} 门未过`
+        : `\n✓ ${gates.length}/${gates.length} 门通过`);
       // 建议景别／运镜的偏离只在这里提示，不进门——配方是语汇不是法条，
       // 而且可选挂载的东西一旦变严就没人挂了
       if (ctx.recipes) {
@@ -2541,7 +2568,7 @@ function main(argv) {
 
   if (cmd === 'render') {
     const [path] = rest;
-    if (!path) throw new Error('用法：render <storyboard.json> --script <script.json> [--html|--md] [--lang zh|en] [--outline] [--art]');
+    if (!path) throw new Error('用法：render <storyboard.json> --script <script.json> [--html|--md] [--lang zh|en] [--outline <o.json>] [--art <a.json>]');
     const board = readJson(path);
     const ctx = loadCtx(rest);
     if (!ctx.script) throw new Error('分镜离开剧本没有意义——必须给 --script <script.json>');
@@ -2570,7 +2597,10 @@ function main(argv) {
       'extreme-wide': '大远景', wide: '全景', medium: '中景',
       'medium-close': '中近景', close: '近景', 'extreme-close': '特写',
     };
-    mkdirSync(join(outDir, 'prompts'), { recursive: true });
+    // `--out` 已经指到 prompts 目录时不再套一层，避免 prompts/prompts 双嵌套。
+    // 只认绝对路径的最后一节，`06-storyboard` 这种正常目录照旧生成 <out>/prompts/。
+    const promptsDir = /[\\/]prompts$/i.test(outDir) ? outDir : join(outDir, 'prompts');
+    mkdirSync(promptsDir, { recursive: true });
     const rows = [];
     const assets = { generatedFrom: basename(path), totalShots: 0, shots: [] };
     let n = 0;
@@ -2600,7 +2630,7 @@ function main(argv) {
             `${secs}秒`, String(cut?.endHook ?? '').trim(),
           ].map((x) => String(x ?? '').trim()).filter(Boolean);
           const prompt = parts.join('，').replace(/，{2,}/g, '，');
-          writeFileSync(join(outDir, 'prompts', `${id}.txt`), `${prompt}\n`, 'utf8');
+          writeFileSync(join(promptsDir, `${id}.txt`), `${prompt}\n`, 'utf8');
           rows.push({
             id, ep: epNo(ep, epi), seg: seg?.id ?? '', cut: ci + 1,
             fn: cut?.storyFunction ?? '', size, angle,
@@ -2619,7 +2649,9 @@ function main(argv) {
       }
     }
     assets.totalShots = n;
-    writeFileSync(join(outDir, 'storyboard.json'), `${JSON.stringify(board, null, 2)}\n`, 'utf8');
+    // 不复写分镜本体：cards 是「从分镜派生出镜头卡」，不是「再存一份分镜」。
+    // 早先这里写了个裸 storyboard.json，`--out` 指到 06-storyboard 时就在同一目录造出
+    // 第二份分镜数据——下游 make-reports 按字典序挑文件，读到哪份纯属巧合（复审报告 R3）。
     writeFileSync(join(outDir, 'assets-map.json'), `${JSON.stringify(assets, null, 2)}\n`, 'utf8');
 
     const head = ['# 分镜表', ''];
@@ -2635,7 +2667,7 @@ function main(argv) {
     ];
     writeFileSync(join(outDir, '分镜表.md'), `${lines.join('\n')}\n`, 'utf8');
     console.log(`✓ ${n} 镜 → ${outDir}`);
-    console.log('  storyboard.json / 分镜表.md / assets-map.json / prompts/SHnn.txt');
+    console.log('  分镜表.md / assets-map.json / prompts/SHnn.txt（不改写分镜本体）');
     return;
   }
 

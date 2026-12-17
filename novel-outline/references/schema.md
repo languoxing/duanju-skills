@@ -116,7 +116,7 @@
 
 ```bash
 node scripts/novel-outline.mjs validate outline.json --stage skeleton|beats|full
-node scripts/novel-outline.mjs checkup outline.json   # 只打印 14 道质量门 ✓/✗
+node scripts/novel-outline.mjs checkup outline.json   # 只打印 16 道质量门 ✓/✗
 ```
 
 stage 就是流程门：骨架拍板前过 `skeleton`，**写分集之前必须过 `beats`**（爽点间隔和 major 时机错了，分集写完全废），交付前过 `full`。

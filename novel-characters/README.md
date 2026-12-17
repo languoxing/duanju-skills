@@ -141,7 +141,7 @@ node scripts/novel-characters.mjs chunk book.txt /tmp/wk        # 切块
 node scripts/novel-characters.mjs merge /tmp/wk                 # 归并 roster-*.json，附疑似同人候选
 node scripts/novel-characters.mjs merge /tmp/wk --apply m.json   # 落地复核后的合并
 node scripts/novel-characters.mjs assemble /tmp/wk --source 书名 # card-*.json 合成 cast.json，同档按戏份排序
-node scripts/novel-characters.mjs validate cast.json book.txt   # 校验
+node scripts/novel-characters.mjs validate cast.json --book book.txt   # 校验
 node scripts/novel-characters.mjs render cast.json --html       # 出 characters-report.html
 node scripts/novel-characters.mjs slug "胡二爷"                  # 安全文件名
 ```
@@ -159,7 +159,7 @@ node scripts/novel-characters.mjs slug "胡二爷"                  # 安全文�
 SKILL.md                 给 agent 读的工作流
 scripts/
   novel-characters.mjs   chunk / merge / assemble / validate / render / slug
-  selftest.mjs           379 项断言，不调模型
+  selftest.mjs           388 项断言，不调模型
 references/
   roster-pass.md         第一趟：扫描角色
   profile-pass.md        第二趟：生成角色卡（8 条硬规则）
@@ -180,6 +180,6 @@ examples/
 node scripts/selftest.mjs
 ```
 
-379 项断言，覆盖分块 / 别名归并 / 合成 / 多语言 / 校验 / 渲染。不调模型、不花额度、1 秒跑完。改完脚本先跑这个。
+388 项断言，覆盖分块 / 别名归并 / 合成 / 多语言 / 校验 / 渲染。不调模型、不花额度、1 秒跑完。改完脚本先跑这个。
 
 **只在 macOS + Node 24 上实测过。** 代码没有平台相关调用，Linux 和更低版本 Node 理论上没问题，但**没验过**。

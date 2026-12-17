@@ -982,7 +982,7 @@ const USAGE = `novel-script.mjs — novel-script skill 的确定性工具（剧�
   seed <outline.json> [--eps 1-6]           从大纲预填每集骨架（打印到 stdout）
   validate <script.json> [--outline o.json] 校验；有违规逐条打印并 exit 1
            [--art a.json]                   给了上游才做对账（角色 / 场景光照道具 / 爽点认领）
-  checkup <script.json> [--outline] [--art] 只打印质量门 ✓/✗，有未过项 exit 1
+  checkup <script.json> [--outline o.json] [--art a.json] 只打印质量门 ✓/✗，有未过项 exit 1
   render <script.json> [--html|--md]        渲染报告到 stdout（默认 --md）
          [--lang zh|en]                     报告界面语言（默认中文，或跟 script.json 的 lang 字段）
          [--outline o.json] [--art a.json]  给了上游就把 ID 显示成名字
@@ -1007,6 +1007,18 @@ function loadCtx(rest) {
 }
 
 function main(argv) {
+  // 未知参数白名单：过去 `--bogus` 会被当成位置参数当路径读，最后抛一句
+  // `ENOENT: open '…/--bogus'`，让人以为文件丢了。这里直接报用法（复审报告 R4）。
+  const KNOWN_FLAGS = new Set([
+    '--art', '--cast', '--eps', '--help', '--html',
+    '--lang', '--outline',
+  ]);
+  const unknownFlags = argv.filter((a) => /^--/.test(a) && !KNOWN_FLAGS.has(a.split('=')[0]));
+  if (unknownFlags.length) {
+    console.error(`✗ 未知参数：${unknownFlags.join('、')}`);
+    console.error(`用法见 node novel-script.mjs --help`);
+    process.exit(2);
+  }
   const [cmd, ...rest] = argv;
 
   if (!cmd || cmd === '-h' || cmd === '--help') {
