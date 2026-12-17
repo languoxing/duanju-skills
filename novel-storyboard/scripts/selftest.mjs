@@ -1039,4 +1039,40 @@ ok(html.includes('老周'), 'html 里 ID 换成名字');
   eq(again.diffs.length, 0, 'align 幂等：对齐过的分镜再跑不产生改动');
 }
 
+/* ---------------- board-draft 端到端：示例剧本 + 默认参数应零报红 ----------------
+   盯的是「草稿秒数比剧本折算系统性短」那个旧缺陷：过去 planGroups 只盯台词秒数，
+   纯动作拍（台词 0 秒）会被一路并进同一镜、再被单镜 5 秒上限截断，整部剧少掉一百多秒
+   还倒过来说剧本内容量不够。剧本 210 拍折算 652.1s，一拍一镜的切数下限也就是 210。 */
+{
+  const { spawnSync } = await import('node:child_process');
+  const { mkdtempSync, mkdirSync, copyFileSync, readFileSync: rf, rmSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const up = join(here, '../references/test-fixtures/upstream');
+  const tmp = mkdtempSync(join(tmpdir(), 'boardselftest-'));
+  for (const [dir, file] of [
+    ['01-outline', '渡口-outline.json'],
+    ['02-characters', '渡口-cast.json'],
+    ['03-art', '渡口-art.json'],
+    ['04-script', '渡口-script.json'],
+  ]) {
+    mkdirSync(join(tmp, dir), { recursive: true });
+    copyFileSync(join(up, file), join(tmp, dir, file));
+  }
+  const out = join(tmp, 'storyboard.json');
+  const r = spawnSync(process.execPath, [join(here, 'board-draft.mjs'), '--project', tmp, '--out', out], { encoding: 'utf8' });
+  eq(r.status, 0, 'board-draft 对示例剧本零报红（时长门与单镜门全过）');
+  const draft = JSON.parse(rf(out, 'utf8'));
+  const cutsOf = (e) => e.segments.flatMap((g) => g.cuts);
+  eq(draft.episodes.length, 6, '草稿六集');
+  ok(draft.episodes.every((e) => {
+    const s = cutsOf(e).reduce((n, c) => n + Number(c.seconds || 0), 0);
+    return s >= 102 && s <= 138;
+  }), '每集配平后落进 ±15% 容差带');
+  const allCuts = draft.episodes.flatMap(cutsOf);
+  const total = allCuts.reduce((n, c) => n + Number(c.seconds || 0), 0);
+  ok(total >= 660, `草稿总秒数不短于剧本折算（实际 ${total.toFixed(1)}s / 剧本 652.1s）`);
+  ok(allCuts.length >= 210, `切数不少于剧本拍数（实际 ${allCuts.length} 切 / 剧本 210 拍）`);
+  rmSync(tmp, { recursive: true, force: true });
+}
+
 console.log(`✓ ${passed} 项自测全部通过`);

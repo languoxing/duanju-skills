@@ -124,7 +124,7 @@ node scripts/board-draft.mjs --project <项目根>                          # �
 
 `export` 的投产结构固定：**每段一个文件夹** `E01-01/`——分镜图 `f1..fN.png` 和 `prompt.md` 同住（头部 Picture ↔ 文件对照表**明确 f1.png 是首帧**、各图钉在第几秒，分隔线以下是 h3Prompt 原样），根部 `manifest.json` 带 Picture 序图清单、切点时刻表、缺图标注。一个段文件夹 = 一次 H3 生成的全部材料。
 
-`board-draft` 出的是骨架稿，不是成片稿：它按剧本节拍切镜、按 `targetSeconds` 做时长配平（先摊单镜余量，摊满仍欠就把装填阈值从 2.4 秒逐级调细到一拍一镜，让切数补上）。配平后还差几秒就是内容量不够，脚本会如实打印「本集 N 个切已全部顶到 5 秒上限，仍差 X 秒」，绝不靠放宽单镜上限造绿。目标文件已存在时先写 `.bak-<ISO>` 再覆盖；参数与开关（`--maxCut`/`--minCut`/`--segSec`/`--tol`/`--actionSec`/`--balance`）用 `node scripts/board-draft.mjs --help` 看全。
+`board-draft` 出的是骨架稿，不是成片稿：它按剧本节拍切镜，**切分口径与剧本折算一致**——每镜时长把台词秒与动作拍秒（`--actionSec`，默认 2.5 秒一拍）逐拍累加，纯动作拍照样占时长，不会被并进同一镜再被单镜上限截断；一镜装不下就再切一镜，所以草稿秒数本来就贴着剧本折算。切完按 `targetSeconds` 做时长配平（先摊单镜余量，摊满仍欠就把装填阈值从 2.4 秒逐级调细到一拍一镜，让切数补上）。配平后还差几秒就是内容量不够，脚本会如实打印「本集 N 个切已全部顶到 5 秒上限，仍差 X 秒」，绝不靠放宽单镜上限造绿。目标文件已存在时先写 `.bak-<ISO>` 再覆盖；参数与开关（`--maxCut`/`--minCut`/`--segSec`/`--tol`/`--actionSec`/`--balance`）用 `node scripts/board-draft.mjs --help` 看全。
 
 `cards` 是**派生**不是另存：`--out` 决定 `分镜表.md` / `assets-map.json` / `prompts/SHnn.txt` 往哪写，**不回写分镜本体**——指到 `06-storyboard` 也不会多造一份 `storyboard.json`；`--out` 本身已经是 `prompts` 目录时不再嵌套，不会出现 `prompts/prompts/`。分镜改了重跑一次即可，这三样永远跟着分镜走。
 
@@ -142,7 +142,7 @@ node scripts/board-draft.mjs --project <项目根>                          # �
 SKILL.md                 给 agent 读的工作流
 scripts/
   novel-storyboard.mjs   seed / validate / checkup / render / export / stats / cards / slug / align
-  selftest.mjs           365 项断言，不调模型
+  selftest.mjs           370 项断言，不调模型
 references/
   schema.md              storyboard.json 结构 + 时长约束链
   h3-prompt.md           H3 提示词写法规范（官方方法论内化版）
@@ -162,6 +162,6 @@ assets/
 node scripts/selftest.mjs
 ```
 
-365 项断言，覆盖节拍展开 / H3 骨架推导 / Seedance 拼装 / 统计与批次 / 质量门逐项击穿 / 配方卡库解析与挂载 / seed / 渲染（含中英界面、图位画幅）/ H3 与 Seedance 导出。不调模型、不花额度、1 秒跑完。改完脚本先跑这个。
+370 项断言，覆盖节拍展开 / H3 骨架推导 / Seedance 拼装 / 统计与批次 / 质量门逐项击穿 / 配方卡库解析与挂载 / seed / 渲染（含中英界面、图位画幅）/ H3 与 Seedance 导出，外加一条 `board-draft` 端到端用例（示例剧本拼成项目目录跑草稿，盯「草稿秒数不得短于剧本折算」与「每集落进容差带」）。不调模型、不花额度、1 秒跑完。改完脚本先跑这个。
 
 **只在 macOS + Node 24 上实测过。** 代码没有平台相关调用，Linux 和更低版本 Node 理论上没问题，但**没验过**。

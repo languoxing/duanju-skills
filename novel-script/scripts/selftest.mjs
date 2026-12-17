@@ -70,7 +70,7 @@ eq(sceneSeconds(sc, { ...DEFAULT_PARAMS, charsPerSecond: 9 }).dialogue, 1, '语�
 const stats = computeStats(FIXTURE);
 eq(stats.totals.episodes, 6, '样例全六集');
 eq(stats.totals.scenes, 9, '样例九场');
-eq(stats.totals.lines, 123, '样例台词句数');
+eq(stats.totals.lines, 144, '样例台词句数');
 ok(stats.totals.estSeconds > 600 && stats.totals.estSeconds < 750, '预估总时长在目标带附近');
 eq(stats.totals.targetSeconds, 720, '目标秒数汇总');
 ok(stats.episodes.every((e) => e.est >= 102 && e.est <= 138), '每一集都落在 ±15% 容差带内');

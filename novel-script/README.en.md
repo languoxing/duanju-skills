@@ -90,6 +90,6 @@ node scripts/selftest.mjs
 
 157 assertions — timing engine, stats, gate-defeating cases, seed, rendering (both UI languages), export. No model calls, runs in about a second.
 
-The bundled example (`examples/渡口-script.json`) is a **complete 6-episode script** — 9 scenes, 123 lines, every episode inside the ±15% band, all gates passing against the outline and art fixtures.
+The bundled example (`examples/渡口-script.json`) is a **complete 6-episode script** — 9 scenes, 144 lines (each kept under the 22-character cap that a 5-second single shot can hold), every episode inside the ±15% band, all gates passing against the outline and art fixtures.
 
 **Only tested on macOS + Node 24.**

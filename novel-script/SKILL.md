@@ -175,4 +175,4 @@ node {baseDir}/scripts/selftest.mjs
 
 ## 自带样例
 
-`{baseDir}/examples/渡口-script.json`：《渡口》**全 6 集完整剧本**（9 场 123 句台词，每集冷开场兑现钩子、都落在 120 秒 ±15% 内），对着 novel-outline 与 novel-art 的样例全部质量门通过。当质量基准，也是自测夹具。
+`{baseDir}/examples/渡口-script.json`：《渡口》**全 6 集完整剧本**（9 场 144 句台词，每句不超过单镜 5 秒的 22 字上限，每集冷开场兑现钩子、都落在 120 秒 ±15% 内），对着 novel-outline 与 novel-art 的样例全部质量门通过。当质量基准，也是自测夹具。

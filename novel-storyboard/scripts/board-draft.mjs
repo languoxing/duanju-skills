@@ -678,23 +678,34 @@ function emitSegment(seg, epFx) {
 function planGroups(beats, minDlg = 2.4) {
   const cap = Number(args.maxCut) || 5;
   const MIN_DLG = minDlg;
+  const actSec = Number(args.actionSec) > 0 ? Number(args.actionSec) : 2.5;
   // 与 expandScript 同口径：逐句取一位小数再累加，闸怎么算这里就怎么算
   const dlgOf = (g) => g.reduce((n, b) => n + (b.line ? round1(lc(b.line) / args.wps) : 0), 0);
+  // 过去的合并只盯台词秒数，纯动作拍（台词 0 秒）会被一路并进同一镜，
+  // 再被单镜 5s 上限截断——短剧里动作拍是先后发生的，不是同时发生的，
+  // 逐拍累加才对得上剧本折算，否则草稿系统性比剧本短一截（复审报告 R2）。
+  const beatSec = (b) => {
+    const dlg = b.line ? round1(lc(b.line) / args.wps) : 0;
+    const act = (Number(b.actBeats) || 1) * actSec;
+    return b.line ? Math.max(dlg, act) : act;
+  };
+  const secOf = (g) => g.reduce((n, b) => n + beatSec(b), 0);
   const groups = [];
   let cur = [];
   const flush = () => { if (cur.length) { groups.push(cur); cur = []; } };
   for (const b of beats) {
-    if (cur.length && dlgOf([...cur, b]) > cap) flush();
+    if (cur.length && (secOf([...cur, b]) > cap + 1e-9 || dlgOf([...cur, b]) > cap)) flush();
     cur.push(b);
-    if (dlgOf(cur) >= MIN_DLG) flush();
+    if (secOf(cur) >= MIN_DLG || dlgOf(cur) >= MIN_DLG) flush();
   }
   flush();
   return groups;
 }
 
-/* 时长配平：草稿的秒数是「台词够不够装」算出来的，比剧本折算模型（台词 + 动作拍）
-   系统性短。这里按 targetSeconds±tolerance 反算，把差额按各镜余量摊回去：
-   短镜先涨、长镜后涨，一律不破单镜上限；超目标的集反向削到台词刚好装得下为止。
+/* 时长配平：切分口径与剧本折算一致（台词秒与动作拍秒逐拍累加，纯动作拍也占时长），
+   草稿秒数本就贴着剧本折算；配平只负责把零头摊到各镜余量上，让每集落进
+   targetSeconds±tolerance：短镜先涨、长镜后涨，一律不破单镜上限；
+   超目标的集反向削到台词刚好装得下为止。
    削不动、涨不满的差额如实打印，让人知道该去剧本层加/删拍，而不是放宽闸。 */
 function balanceEpisode(ep, sceneCuts) {
   if (!args.balance) return null;
