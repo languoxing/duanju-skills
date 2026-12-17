@@ -637,7 +637,7 @@ eq(GATE_LOG, '.gates.jsonl', '日志文件名固定');
 
   // 参考图路径（没有分镜图）：场景 → 人物 → 道具，名字就是附件标签
   const e06 = build('E01-06');
-  eq(e06.refs.map((r) => r.label).join(','), '渡船船舱,沈知微,胡二爷,老周,旧皮箱', '附件顺序：场景 → 人物（首次出场序）→ 道具');
+  eq(e06.refs.map((r) => r.label).join(','), '渡船船舱,沈知微,胡二爷,老周,旧皮箱,竹篙', '附件顺序：场景 → 人物（首次出场序）→ 道具');
   ok(e06.prompt.startsWith('@[图片1] = 渡船船舱\n@[图片2] = 沈知微'), '先声明参考图，编号按附件顺序');
   ok(e06.refs.every((r) => r.kind === 'sheet' && r.file.endsWith('-sheet.png')), '参考图路径挂的是设定图');
   ok(e06.prompt.includes(`【人物关系与构图逻辑】\n${segOf('E01-06').blocking}`), '段级走位原样进');
@@ -724,9 +724,9 @@ eq(GATE_LOG, '.gates.jsonl', '日志文件名固定');
   ok(md.includes('视觉风格（画风层）在提交时附加'), '明说画风不在包里');
   ok(md.includes('---\n\n@[图片1] = S01'), '分隔线以下是程序拼的提示词，不给 art 时场景退回 ID');
   const m = pack.manifest.find((x) => x.segment === 'E01-06');
-  eq(m.attachments.length, 5, '附件逐个列出');
+  eq(m.attachments.length, 6, '附件逐个列出');
   eq(m.attachments[1].path, 'sd/E01-06/ref-2.png', '设定图拷成 ref-<n>.png');
-  eq(m.missing.length, 4, '缺的附件逐个标注');
+  eq(m.missing.length, 5, '缺的附件逐个标注');
   ok(pack.copies.some((c) => c.file === '沈知微-sheet.png' && c.to === 'sd/E01-06/ref-2.png'), '找得到的设定图交给 CLI 拷进包');
   ok(!JSON.stringify(pack).includes('recipe'), '配方同样不进 Seedance 包');
 }
@@ -1026,11 +1026,11 @@ ok(html.includes('老周'), 'html 里 ID 换成名字');
   ok(r3.blockers.some((b) => b.msg.includes('C99')), '不存在的编号报 blocker');
 
   // 外观越界／道具未声明：只标红，一个字都不改
-  const d4 = mk([cut({ firstFrameRef: `${SID}_${NAME}_场景资产.png`, frame: '她穿着旗袍站在桥头', props: ['P99'] })]);
+  const d4 = mk([cut({ firstFrameRef: `${SID}_${NAME}_场景资产.png`, frame: '她穿着和服站在桥头', props: ['P99'] })]);
   const r4 = alignBoard(d4, CTX);
-  ok(r4.warns.some((w) => w.msg.includes('旗袍')), '上游没写的外观词被标红');
+  ok(r4.warns.some((w) => w.msg.includes('和服')), '上游没写的外观词被标红');
   ok(r4.warns.some((w) => w.msg.includes('P99')), 'props 写了不存在的道具被标红');
-  eq(d4.episodes[0].segments[0].cuts[0].frame, '她穿着旗袍站在桥头', '标红不改创作正文');
+  eq(d4.episodes[0].segments[0].cuts[0].frame, '她穿着和服站在桥头', '标红不改创作正文');
 
   // 幂等：已经对齐的分镜再跑一遍，不该再改动任何东西
   const clean = clone(FIXTURE);

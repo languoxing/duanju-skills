@@ -101,13 +101,14 @@ node {baseDir}/scripts/novel-storyboard.mjs seed <script.json> --eps 1-3 --aspec
 node {baseDir}/scripts/board-draft.mjs --project <项目目录> [--out <storyboard.json>] [--lang zh]   # 其余开关见 --help
 ```
 
-读 `--project`（项目根 `output/<剧名>/`）下的六阶段产物：`04-script/*-script.json`、`01-outline/*-outline.json`、`02-characters/*-cast.json`、`03-art/*-art.json`，**自动找文件**；旧目录名（`script/` `outline/` `characters/` `art/`）继续兼容。不指定 `--out` 时草稿写到 `06-storyboard/<剧名>-storyboard.json`；**目标文件已存在时先留一份 `<名>.bak-<ISO 时间戳>` 再覆盖**，并在输出里告诉你备份名——草稿是重跑出来的，人工精修过的稿不要指望程序替你判断。一次排完全部集的段与切：
+读 `--project`（项目根 `output/<剧名>/`）下的六阶段产物：`04-script/*-script.json`、`01-outline/*-outline.json`、`02-characters/*-cast.json`、`03-art/*-art.json`，**自动找文件**；旧目录名（`script/` `outline/` `characters/` `art/`）继续兼容。不指定 `--out` 时草稿写到 `06-storyboard/<剧名>-storyboard.json`；**目标文件已存在时先留一份 `<名>.bak-<ISO 时间戳>` 再覆盖**，并在输出里告诉你备份名——草稿是重跑出来的，人工精修过的稿不要指望程序替你判断；备份默认只留最近 3 份，更早的自动清掉，`--no-backup` 可完全不备份直接覆盖。一次排完全部集的段与切：
 
 - **节拍→切**：动作拍 2.5 秒、台词拍按 4.5 字/秒折算（`--wps` 可改），段 ≤15 秒不跨场，切 2–6 秒；
 - **叙事功能**：每切先定 `storyFunction`（establish 建置 / entrance 出场 / dialogue 对话推进 / emotion 情绪累积 / reveal 信息揭示 / punch 爽点 / twist 反转 / chase 追逐 / cliff 悬念收尾 / trans 转场），功能决定配方，不是凭感觉挑运镜；
 - **运镜**：从 `assets/shot-lexicon-150.json` 的 `moves150`（150 种，A–F 六类）按**叙事功能**取 1–2 个写进 `cameraMove`，超过 2 个拆镜。`camera` 字段的 H3 官方运镜词取自同一库 `moves150[].enum`，不另设词表
 - **画面特效**：150 个里只挂有物理动机、咬得住本场光照与场景的（摔手机才玻璃碎裂、袜子被扯才布料撕裂），一镜一个、每集最多 8 镜；
 - **通用身份**：从 cast 的 `gender/ageRange/identity` 自动推，撞上姓名/别名就降级成年龄性别，保证「禁角色名」门不炸；
+- **道具挂载**：画面里提到的道具自动挂进 `cut.props`，判定复用 `scripts/refs-lexicon.mjs` 的同一套同义词组——剧本写「撑篙」、道具名叫「竹篙」也能对上；只在本场 `props` 里挑，不跨场借道具，成品里没那件东西就不许画进去；
 - **音景**：室内/户外给一句底，项目里放 `<项目>/storyboard/ambience.json`（`{"S01": "…"}`）可逐场覆盖。
 
 画幅与 `promptLang` 从 `project.json` 的 `aspect` 取，`--lang` 可覆盖。产出直接进 Step 3 校验。
@@ -251,7 +252,7 @@ node {baseDir}/scripts/novel-storyboard.mjs stats
 node {baseDir}/scripts/selftest.mjs
 ```
 
-365 项断言，不调模型、不花额度。24 道质量门每一道都有击穿用例。改完脚本先跑这个。
+370 项断言，不调模型、不花额度。24 道质量门每一道都有击穿用例。改完脚本先跑这个——**项数以 selftest 末尾实测打印为准**，文档里的数字只是快照。
 
 ## 自带样例
 

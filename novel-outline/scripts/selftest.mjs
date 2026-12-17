@@ -138,9 +138,9 @@ eq(gateReport(FIXTURE).length, 16, '质量门共 16 项');
   ok(gate(a, 'refs').detail.includes('P09'), '点名是哪个 id');
 
   // --- 击穿：登记了但从没在任何一集出现 ---
-  const b = clone(); b.props.push({ id: 'P03', name: '油纸伞', function: '没人用它' });
+  const b = clone(); b.props.push({ id: 'P09', name: '油纸伞', function: '没人用它' });
   ok(!gate(b, 'refs').ok, '零集使用的道具被拦下——跟失业角色同一个判据');
-  ok(gate(b, 'refs').detail.includes('P03'), '点名是哪件道具');
+  ok(gate(b, 'refs').detail.includes('P09'), '点名是哪件道具');
 
   // --- 击穿：beatIds 指向不存在的爽点 ---
   const c = clone(); c.props[0].beatIds = ['B99'];
@@ -148,13 +148,14 @@ eq(gateReport(FIXTURE).length, 16, '质量门共 16 项');
 
   // --- 击穿：超过上限 ---
   const d = clone();
-  for (let i = 3; i <= 10; i += 1) {
+  const base = d.props.length;
+  for (let i = base + 1; i <= base + 8; i += 1) {
     const id = `P${String(i).padStart(2, '0')}`;
     d.props.push({ id, name: `道具${i}`, function: '凑数' });
     d.episodes[0].propIds.push(id);
   }
   ok(!gate(d, 'prop-cap').ok, '道具超过 8 件被拦下');
-  ok(gate(d, 'prop-cap').detail.includes('10'), '报出实际件数');
+  ok(gate(d, 'prop-cap').detail.includes(String(d.props.length)), '报出实际件数');
 
   // --- 击穿：结构层 ---
   const e1 = clone(); delete e1.props[0].function;
@@ -580,10 +581,11 @@ ok(/@media print\{[\s\S]*\.epswrap\.clip \.eps \.ep\{display:block!important/.te
 
 // 每集调度矩阵：角色 + 场景 + 道具同一张网格
 ok(html.includes('每集调度矩阵'), '有调度矩阵');
-eq((html.match(/class="mc[ "]/g) || []).length, (5 + 3 + 2) * 6, '矩阵格数 =（角色+场景+道具）× 集数');
+eq((html.match(/class="mc[ "]/g) || []).length, (FIXTURE.characters.length + FIXTURE.scenes.length + FIXTURE.props.length) * FIXTURE.params.episodes, '矩阵格数 =（角色+场景+道具）× 集数');
 ok(html.includes('场　景'), '矩阵里有场景分带');
 ok(html.includes('道　具'), '矩阵里有道具分带');
-eq((html.match(/class="mc on pp"/g) || []).length, 7, '道具亮格数 = 各道具出现集之和');
+const litPropCells = FIXTURE.props.reduce((n, pr) => n + FIXTURE.episodes.filter((e) => (e.propIds ?? []).includes(pr.id)).length, 0);
+eq((html.match(/class="mc on pp"/g) || []).length, litPropCells, '道具亮格数 = 各道具出现集之和');
 ok(html.includes('1 ⚠'), '一次性场景在合计列带警示');
 {
   // 旧大纲（无 props）整段不出，不留一个空标题

@@ -279,11 +279,11 @@ ok(/<script\s+src=/.test('<script src="x.js">'), '外部脚本检测正则有效
 eq((html.match(/class="kpi[ "]/g) || []).length, 4, 'KPI 带 4 张卡（场景/道具/锚点/光照）');
 ok(html.includes('主场景 2 · 变体 1'), 'KPI 场景卡带分类');
 ok(html.includes('叙事道具'), 'KPI 有叙事道具卡');
-eq((html.match(/class="scene" /g) || []).length, 5, '5 张设定卡（3 场景 + 2 道具）');
+eq((html.match(/class="scene" /g) || []).length, FIXTURE.scenes.length + FIXTURE.props.length, `设定卡数=场景+道具（${FIXTURE.scenes.length}+${FIXTURE.props.length}）`);
 ok(html.includes('>场景清单<') && html.includes('>场景设定卡<') && html.includes('>道具清单<') && html.includes('>道具设定卡<') && html.includes('>质量门<'), '五个区块都在');
 ok(html.indexOf('>场景设定卡<') < html.indexOf('>道具清单<') && html.indexOf('>道具设定卡<') < html.indexOf('>质量门<'), '道具在场景后、质量门前');
 ok(html.indexOf('>场景清单<') < html.indexOf('>场景设定卡<'), '清单在卡片前');
-eq((html.match(/class="anchors"/g) || []).length, 5, '每张卡有锚点列表（3 场景 + 2 道具）');
+eq((html.match(/class="anchors"/g) || []).length, FIXTURE.scenes.length + FIXTURE.props.length, '每张卡都有锚点列表');
 ok(html.includes('变体来源：<b>S02</b>'), '变体卡标母场景');
 ok(html.includes('plate-empty'), '没出图时有占位');
 ok(html.includes('class="cards"'), '设定卡一排两张的网格');
@@ -350,7 +350,7 @@ ok(html.includes('参考图一律无人'), '页脚写明无人原则（道具另
 /* ---------------- 道具（叙事道具层）---------------- */
 
 eq(Object.keys(PROP_SCALES).join(','), '手持级,桌面级,家具级', '尺度三档');
-eq(FIXTURE.props.length, 2, '样例带两件叙事道具');
+ok(FIXTURE.props.length >= 2, `样例带多件叙事道具（${FIXTURE.props.map((x) => x.id).join('/')}）`);
 
 // 道具四道门逐项击穿
 {

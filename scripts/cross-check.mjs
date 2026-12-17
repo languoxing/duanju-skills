@@ -70,7 +70,7 @@ const castMap = new Map();
 });
 const missingCode = (cast.characters || []).filter((c) => !c.code).length;
 if (!quiet) {
-  console.log('--- cast 编号映射（按数组顺序推导，请确认顺序正确）---');
+  console.log(`--- cast 编号映射（${missingCode ? '按数组顺序推导，请确认顺序正确' : '取自 cast.json 的 code 字段'}）---`);
   for (const [k, v] of castMap) console.log(`  ${k} → ${v.name}${v.prompt ? '' : '  ⚠️ 无 image.prompt'}`);
   if (missingCode) {
     console.log(`  ⚠️ ${missingCode} 个角色没有 code 字段，编号靠数组顺序推导——上游补 code 才算稳`);

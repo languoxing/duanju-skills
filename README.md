@@ -68,7 +68,7 @@
 node novel-outline/scripts/novel-outline.mjs chunk    <book.txt> <workdir>   # 长文本才需要
 node novel-outline/scripts/novel-outline.mjs validate <outline.json>
 node novel-outline/scripts/novel-outline.mjs render   <outline.json>
-node novel-outline/scripts/novel-outline.mjs checkup                 # 全绿才进下一步
+node novel-outline/scripts/novel-outline.mjs checkup  <outline.json>  # 全绿才进下一步
 
 # ② 角色
 node novel-characters/scripts/novel-characters.mjs seed     <outline.json>
@@ -95,8 +95,10 @@ node novel-storyboard/scripts/board-draft.mjs --project <workdir>          # 可
 node novel-storyboard/scripts/novel-storyboard.mjs seed     <script.json> [--eps 1-3]
 node novel-storyboard/scripts/novel-storyboard.mjs validate <storyboard.json>
 node novel-storyboard/scripts/novel-storyboard.mjs cards    <storyboard.json> --out <dir> --title <剧名>
-node novel-storyboard/scripts/novel-storyboard.mjs checkup
+node novel-storyboard/scripts/novel-storyboard.mjs checkup  <storyboard.json> --script <script.json>
 ```
+
+每个有门检查的 skill 都支持 `checkup`，**必须带产物路径**（只打印门 ✓/✗，有未过项就非零退出）：`novel-outline checkup <outline.json>`、`novel-art checkup <art.json> [--cast cast.json]`、`novel-script checkup <script.json> [--outline o.json] [--art a.json]`、`novel-staging checkup <staging.json> [--script s.json] [--art a.json]`、`novel-storyboard checkup <storyboard.json> --script <script.json>`。
 
 每个 skill 都有 `selftest.mjs`，怀疑脚本本身坏了先跑它：`node <skill>/scripts/selftest.mjs`。
 

@@ -26,6 +26,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { beatLayout, burstAllowed } from './beat.mjs';
+import { GROUPS, hasWord } from './refs-lexicon.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 /* 运镜与特效只认技能目录内的 150 条库，不读项目侧任何本地文件 */
@@ -161,12 +162,14 @@ const USAGE = `用法：node scripts/board-draft.mjs --project <项目目录> [�
   --segSec <n>          段上限秒数，默认 15
   --tol <n>             集时长容差，默认 0.15（±15%）
   --balance | --no-balance  是否按 targetSeconds 配平，默认配平
+  --backup | --no-backup    覆盖目标时是否留 .bak 备份，默认留；--no-backup 不留
   --help, -h            打印本用法
 
-目标文件已存在时先写 <名>.bak-<ISO> 备份再覆盖，备份名会在输出里告诉你。`;
+目标文件已存在时默认先写 <名>.bak-<ISO> 备份再覆盖，备份名会在输出里告诉你；
+批量重排不想要备份时加 --no-backup。同一目录里只保留最近 3 份 .bak，更早的自动清掉。`;
 
 function parseArgs(argv) {
-  const a = { project: null, out: null, lang: 'zh', wps: 4.5, actionSec: 0, minCut: 2, maxCut: 5, segSec: 15, tol: 0.15, balance: true };
+  const a = { project: null, out: null, lang: 'zh', wps: 4.5, actionSec: 0, minCut: 2, maxCut: 5, segSec: 15, tol: 0.15, balance: true, backup: true };
   for (let i = 0; i < argv.length; i++) {
     const k = argv[i];
     if (k === '--project' || k === '-p') a.project = argv[++i];
@@ -179,6 +182,7 @@ function parseArgs(argv) {
     else if (k === '--tol') a.tol = Number(argv[++i]) || a.tol;
     else if (k === '--no-balance') a.balance = false;
     else if (k === '--balance') a.balance = true;
+    else if (k === '--no-backup') a.backup = false;
     else if (k === '--help' || k === '-h') { console.log(USAGE); process.exit(0); }
     else if (k === '--actionSec') a.actionSec = Number(argv[++i]) || 0;
     else { console.error(`未知参数：${k}\n\n${USAGE}`); process.exit(2); }
@@ -324,11 +328,17 @@ function findChars(text, whitelist) {
 
 function findProps(text, sceneProps = []) {
   const out = [];
+  const t = String(text ?? '');
   for (const pid of sceneProps) {
     const p = art.props.find((x) => x.id === pid);
     if (!p) continue;
     const base = p.name.split('（')[0].split('(')[0];
-    if (base && text.includes(base) && !out.includes(pid)) out.push(pid);
+    if (base && t.includes(base) && !out.includes(pid)) { out.push(pid); continue; }
+    // 同义词兜底：道具名与画面用词常常不是一套说法（「竹篙」vs「篙」），
+    // 词表只在 refs-lexicon 里维护一份，这里复用同一组判定口径
+    const propText = `${p.name ?? ''} ${p.image?.prompt ?? ''}`;
+    const hit = GROUPS.some((g) => g.some((v) => hasWord(propText, v)) && g.some((v) => hasWord(t, v)));
+    if (hit && !out.includes(pid)) out.push(pid);
   }
   return out;
 }
@@ -887,9 +897,20 @@ const out = args.out ?? path.join(PJ, '06-storyboard', `${board.source}-storyboa
 fs.mkdirSync(path.dirname(out), { recursive: true });
 // 覆盖前先留底：这份草稿是人工精修的起点，被无声覆盖过一次就等于白改一遍
 let backup = null;
+let pruned = 0;
 if (fs.existsSync(out)) {
-  backup = `${out}.bak-${new Date().toISOString().replace(/[:.]/gu, '-').slice(0, 19)}`;
-  fs.copyFileSync(out, backup);
+  if (args.backup) {
+    backup = `${out}.bak-${new Date().toISOString().replace(/[:.]/gu, '-').slice(0, 19)}`;
+    fs.copyFileSync(out, backup);
+    // 同一目标的历史备份只留最近 3 份，免得 06 目录被 .bak 堆满
+    const dir = path.dirname(out);
+    const base = `${path.basename(out)}.bak-`;
+    const olds = fs.readdirSync(dir).filter((f) => f.startsWith(base)).sort();
+    for (const f of olds.slice(0, Math.max(0, olds.length - 3))) {
+      fs.rmSync(path.join(dir, f), { force: true });
+      pruned += 1;
+    }
+  }
 }
 fs.writeFileSync(out, JSON.stringify(board, null, 2), 'utf8');
 
@@ -902,6 +923,8 @@ const epTotals = board.episodes.map((e) => `${e.ep}:${round1(e.segments.flatMap(
 
 console.log(`✓ 草稿 → ${out}`);
 if (backup) console.log(`  旧稿已备份 → ${path.basename(backup)}（确认新稿没问题后可删）`);
+if (pruned) console.log(`  已清掉 ${pruned} 份更早的 .bak（同一目标只留最近 3 份）`);
+if (!args.backup) console.log('  --no-backup：未留备份，直接覆盖');
 console.log(`  ${board.episodes.length} 集 / ${board.episodes.reduce((n, e) => n + e.segments.length, 0)} 段 / ${all.length} 切 / ${round1(all.reduce((n, c) => n + c.seconds, 0))}s（${epTotals}）`);
 console.log(`  运镜 ${USED.size} 种，叙事功能 ${fns.size} 类（${mixTxt}）`);
 console.log(`  画面特效 ${fxN} 镜（${Math.round((100 * fxN) / all.length)}%）`);
