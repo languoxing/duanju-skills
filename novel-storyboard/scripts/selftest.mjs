@@ -419,6 +419,17 @@ for (const [bad, why] of [
   doc.episodes[0].segments[0].sceneIndex = 9;
   ok(!gate(doc, 'refs').ok, '不存在的场次被拦');
 }
+{
+  const doc = clone(FIXTURE);
+  doc.episodes[0].segments[0].cuts[1].firstFrameRef = 'S01_渡船船舱_场景资产.png';
+  const g = gate(doc, 'refs');
+  ok(!g.ok && g.detail.includes('场景错位'), '场景资产挂到别的场被拦——须与剧本该场逐字同源');
+}
+{
+  const doc = clone(FIXTURE);
+  doc.episodes[0].segments[0].cuts[1].firstFrameRef = 'S02_渡口栈桥_锚定图.png';
+  ok(!gate(doc, 'refs').ok, '场景资产写成锚定图被拦');
+}
 
 /* ---------------- 镜头配方卡库（可选挂载） ---------------- */
 /*

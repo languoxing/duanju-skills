@@ -115,14 +115,14 @@ node {baseDir}/scripts/board-draft.mjs --project <项目目录> [--out <storyboa
 
 - **节拍→切**：动作拍 2.5 秒、台词拍按 4.5 字/秒折算（`--wps` 可改），段 ≤15 秒不跨场，切 2–6 秒；
 - **叙事功能**：每切先定 `storyFunction`（establish 建置 / entrance 出场 / dialogue 对话推进 / emotion 情绪累积 / reveal 信息揭示 / punch 爽点 / twist 反转 / chase 追逐 / cliff 悬念收尾 / trans 转场），功能决定配方，不是凭感觉挑运镜；
-- **运镜**：从 `assets/shot-lexicon-150.json` 的 `moves150`（150 种，A–F 六类）按**叙事功能**取 1–2 个写进 `cameraMove`，超过 2 个拆镜。旧的 `assets/shot-lexicon.json` 100 词表继续负责 `camera` 字段的 H3 官方枚举，两层并存：150 库管怎么想，100 词表管怎么写进官方指令
-- **画面特效**：100 个里只挂有物理动机、咬得住本场光照与场景的（摔手机才玻璃碎裂、袜子被扯才布料撕裂），一镜一个、每集最多 8 镜；
+- **运镜**：从 `assets/shot-lexicon-150.json` 的 `moves150`（150 种，A–F 六类）按**叙事功能**取 1–2 个写进 `cameraMove`，超过 2 个拆镜。`camera` 字段的 H3 官方运镜词取自同一库 `moves150[].enum`，不另设词表
+- **画面特效**：150 个里只挂有物理动机、咬得住本场光照与场景的（摔手机才玻璃碎裂、袜子被扯才布料撕裂），一镜一个、每集最多 8 镜；
 - **通用身份**：从 cast 的 `gender/ageRange/identity` 自动推，撞上姓名/别名就降级成年龄性别，保证「禁角色名」门不炸；
 - **音景**：室内/户外给一句底，项目里放 `<项目>/storyboard/ambience.json`（`{"S01": "…"}`）可逐场覆盖。
 
 画幅与 `promptLang` 从 `project.json` 的 `aspect` 取，`--lang` 可覆盖。产出直接进 Step 3 校验。
 
-**语汇规则、功能池对照表、特效触发条件、转场类为什么不进正文、通用身份怎么推**，见 `{baseDir}/references/shot-lexicon.md`；只想改词条就动 `assets/shot-lexicon.json`，想改映射就动脚本顶部的 `POOLS / FX_RULES / FX_ADAPT`。
+**语汇规则、功能池对照表、特效触发条件、转场类为什么不进正文、通用身份怎么推**，见 `{baseDir}/references/shot-lexicon.md`；只想改词条就动 `assets/shot-lexicon-150.json`，想改映射就动脚本顶部的 `POOLS / FX_RULES / FX_ADAPT`。
 
 **这一步只到骨架**：表演层次、正反打反应镜头、段末留钩、对白合并成过肩 2-shot 仍按 Step 2 精修——草稿器保证的是「一次过闸、语汇专业」，不是导演手感。
 
@@ -130,10 +130,10 @@ node {baseDir}/scripts/board-draft.mjs --project <项目目录> [--out <storyboa
 
 每集一份任务，能并发就并发。每份任务拿到：
 
-- `{baseDir}/references/storyboard-pass.md` 和 `{baseDir}/references/schema.md`（读它们，照着做）
+- `{baseDir}/references/shot-writing.md` 和 `{baseDir}/references/schema.md`（读它们，照着做）
 - 该集的 seedScenes 底稿 + 场景卡（art.json 的锚点与光照提示词）+ 角色卡（cast.json 的形象要点）
 
-流程：**先按剧情单元分段**（每段 9–15 秒、不跨场），**段内切 2–5 秒的分镜**（对话正反打、关键动作插入特写、进场三件套——切镜语法都在 storyboard-pass.md），每切写一条分镜图提示词（中文，直呼角色名）、一段镜头正文 `shot`（中文，通用身份）和六个构图字段；每段写 `blocking`、`soundscape`，有配乐再写 `music`。全部分镜图与下游生成图必须保持顶层 `aspectRatio` 指定的同一画幅。
+流程：**先按剧情单元分段**（每段 9–15 秒、不跨场），**段内切 2–5 秒的分镜**（对话正反打、关键动作插入特写、进场三件套——切镜语法都在 shot-writing.md），每切写一条分镜图提示词（中文，直呼角色名）、一段镜头正文 `shot`（中文，通用身份）和六个构图字段；每段写 `blocking`、`soundscape`，有配乐再写 `music`。全部分镜图与下游生成图必须保持顶层 `aspectRatio` 指定的同一画幅。
 
 **每段的镜头正文照 `{baseDir}/references/shot-writing.md` 写**（协议无关：一切一个运镜、动作要做得完、台词逐字、声音分层、不写画风）。发给哪个视频服务，就再套哪份协议语法：MiniMax H3 见 `{baseDir}/references/h3-prompt.md`，Seedance 见 `{baseDir}/references/seedance-prompt.md`。
 
@@ -153,7 +153,7 @@ node {baseDir}/scripts/novel-storyboard.mjs validate <storyboard.json> \
   [--shots </path/to/cards>]
 ```
 
-18 道质量门全是代码：节拍全覆盖（分镜级，恰好一次、按顺序、连续）、段 0 < 总秒 ≤ 15、**每切 2–5 秒**、台词装得进分镜、每集总时长在剧本目标 ±15% 内、同框 ≤ 3 人（超了必须带拆解说明）、段号 E01-01 格式连号、中文景别词在分镜图提示词里、运镜用 H3 词表且在自己的 [Shot k] 段落里、**H3 对齐指令由分镜结构推导逐字对账 + 切点时刻逐个对**、**认领台词逐字进 `<d>` 块**、**提示词语言与 promptLang 一致**（双向查：中文写成英文、英文混进中文都拦）、分镜图提示词中文非空、**视频提示词不含角色名**（H3 正文不分语言、Seedance 镜头正文都查；分镜图提示词直呼其名放行）、**构图量化字段齐全**、**Seedance 镜头正文合规**（中文非空，不写时间、镜头编号、图片引用和协议符号）、场次/人物/道具对账剧本、**镜头配方对账**（可选门，见下）；外加叙事功能驱动五门——`shot-function` 每切必须有合法叙事功能、`camera-move` 运镜 1–2 个且在 150 库内、`vfx-layer` 特效 0–2 层且不越层不误用转场、`shot-hook` 每切有结尾状态与声音钩子、`ep-mix` 单集功能配比不塌。
+23 道质量门全是代码：节拍全覆盖（分镜级，恰好一次、按顺序、连续）、段 0 < 总秒 ≤ 15、**每切 2–5 秒**、台词装得进分镜、每集总时长在剧本目标 ±15% 内、同框 ≤ 3 人（超了必须带拆解说明）、段号 E01-01 格式连号、中文景别词在分镜图提示词里、运镜用 H3 词表且在自己的 [Shot k] 段落里、**H3 对齐指令由分镜结构推导逐字对账 + 切点时刻逐个对**、**认领台词逐字进 `<d>` 块**、**提示词语言与 promptLang 一致**（双向查：中文写成英文、英文混进中文都拦）、分镜图提示词中文非空、**视频提示词不含角色名**（H3 正文不分语言、Seedance 镜头正文都查；分镜图提示词直呼其名放行）、**构图量化字段齐全**、**Seedance 镜头正文合规**（中文非空，不写时间、镜头编号、图片引用和协议符号）、场次/人物/道具对账剧本、**镜头配方对账**（可选门，见下）；外加叙事功能驱动五门——`shot-function` 每切必须有合法叙事功能、`camera-move` 运镜 1–2 个且在 150 库内、`vfx-layer` 特效 0–2 层且不越层不误用转场、`shot-hook` 每切有结尾状态与声音钩子、`ep-mix` 单集功能配比不塌。
 
 **跨文件一致性另跑一道**（`validate` 只管分镜自身，管不到分镜引用的上游事实是否真实存在）：
 
@@ -202,7 +202,7 @@ node {baseDir}/scripts/novel-storyboard.mjs render <剧名>-storyboard.json --ht
 ⛔ **报告没落盘 = 本环节没跑完**。跑完 `render --html` 后必须执行：
 
 ```bash
-node {baseDir}/../../scripts/report-gate.mjs <项目根> --only 06
+node {baseDir}/../scripts/report-gate.mjs <项目根> --only 06
 ```
 
 gate 未绿，不得汇报「已完成」，先修报告再继续。全链末端跑一次不带 `--only` 的 gate，6/6 绿才算交付。
@@ -246,7 +246,7 @@ node {baseDir}/scripts/novel-storyboard.mjs stats
 node {baseDir}/scripts/selftest.mjs
 ```
 
-346 项断言，不调模型、不花额度。24 道质量门每一道都有击穿用例。改完脚本先跑这个。
+365 项断言，不调模型、不花额度。24 道质量门每一道都有击穿用例。改完脚本先跑这个。
 
 ## 自带样例
 

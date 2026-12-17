@@ -150,7 +150,7 @@ report 里自带：KPI 带、关键决策（拍板三件事，大爆点列表和
 ⛔ **报告没落盘 = 本环节没跑完**。跑完 `render --html` 后必须执行：
 
 ```bash
-node {baseDir}/../../scripts/report-gate.mjs <项目根> --only 01
+node {baseDir}/../scripts/report-gate.mjs <项目根> --only 01
 ```
 
 gate 未绿，不得汇报「已完成」，先修报告再继续。全链末端跑一次不带 `--only` 的 gate，6/6 绿才算交付。
@@ -216,7 +216,7 @@ node {baseDir}/scripts/novel-outline.mjs render <outline.json> --html > outline-
 node {baseDir}/scripts/selftest.mjs
 ```
 
-255 项断言，不调模型、不花额度。16 道质量门每一道都有击穿用例——证明它真的会拦。改完脚本先跑这个。
+260 项断言，不调模型、不花额度。16 道质量门每一道都有击穿用例——证明它真的会拦。改完脚本先跑这个。
 
 ## 自带样例
 

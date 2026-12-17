@@ -72,7 +72,7 @@ export const CAMERA_MOVES = {
 
 /* ------------------------------------------------------------------ */
 /* 150 条运镜 + 150 条特效：叙事功能驱动的镜头卡字段                     */
-/* 数据源 assets/shot-lexicon.json（moves150 / fx150 / recipes / mix）   */
+/* 数据源 assets/shot-lexicon-150.json（moves150 / fx150 / recipes / mix） */
 /* 这里内联校验所需的最小索引，保证门不依赖运行时读文件                   */
 /* ------------------------------------------------------------------ */
 
@@ -821,6 +821,20 @@ export function gateReport(board, ctx = {}) {
       if (scene) {
         if (seg.sceneIndex < prevSceneIndex) bad.coverage.push(`${sid} 场次顺序倒退`);
         prevSceneIndex = Math.max(prevSceneIndex, seg.sceneIndex);
+        // 场景同源：本段至少一镜挂本场场景资产，且编号与剧本该场逐字一致（schema.md「引用上游」）
+        const wantSid = scene.sceneId || `S${String(seg.sceneIndex).padStart(2, '0')}`;
+        const sRefs = cuts
+          .map((c) => String(c?.firstFrameRef ?? '').match(/^([CSP]\d{2,})_(.+)_(锚定图|场景资产)\.png$/))
+          .filter((m) => m && m[1].startsWith('S'));
+        // 本段只要引用了场景资产，就必须指向本场；一个不挂交给跨文件门 cross-check 判
+        const wrong = [...new Set(sRefs.filter((m) => m[1] !== wantSid).map((m) => m[1]))];
+        if (wrong.length) {
+          bad.refs.push(`${sid} 场景错位：本段是第${seg.sceneIndex}场（${wantSid}），却引用了 ${wrong.join('、')}`);
+        }
+        const wrongKind = [...new Set(sRefs.filter((m) => m[3] !== '场景资产').map((m) => m[1]))];
+        if (wrongKind.length) {
+          bad.refs.push(`${sid} 场景引用 ${wrongKind.join('、')} 的类型应为「场景资产」`);
+        }
       }
 
       const layouts = beatLayout(cuts);

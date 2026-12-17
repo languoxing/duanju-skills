@@ -75,7 +75,7 @@
               ],
               "endHook": "木栈桥从雾里显出全貌，船头有人",
               "soundHook": "远处梆子声闷闷响两下",
-              "firstFrameRef": "S01_渡船_场景资产.png"
+              "firstFrameRef": "S02_渡口栈桥_场景资产.png"
             },
             {
               "beats": [
@@ -409,7 +409,7 @@
               ],
               "endHook": "灯笼隐入雾里，画面只剩水声",
               "soundHook": "",
-              "firstFrameRef": "S01_渡船_场景资产.png"
+              "firstFrameRef": "S02_渡口栈桥_场景资产.png"
             }
           ],
           "h3Prompt": "How the reference pictures align with the target video — Picture 1 (from Shot 1) aligns with the 0.00-second mark of the target video; Picture 2 (from Shot 2) aligns with the 4.00-second mark of the target video; Picture 3 (from Shot 3) aligns with the 7.00-second mark of the target video; Picture 4 (from Shot 4) aligns with the 10.00-second mark of the target video.\n\nintegrated_multimodal_description:\n[Shot 1] Holding the two-figure composition of <Picture 1> near the bow, the old ferryman keeps coiling rope without lifting his eyes; the camera holds a static shot as the weathered old boatman with a flat, indifferent voice (S1) mutters: <d>[Chinese] 箱子沉就搁船头，掉河里我可不捞。</d>\n[Shot 2] At 00:04.000, the camera cuts to the close framing of <Picture 2>: the young woman tightens both arms around the suitcase, a gentle push in with small amplitude, and the quiet young woman with a soft but unyielding voice (S2) answers: <d>[Chinese] 不劳烦。它跟我。</d>\n[Shot 3] At 00:07.000, the shot cuts to <Picture 3>: the old ferryman gives her one brief glance without a word, then pulls the gangplank aboard; the camera holds a static shot.\n[Shot 4] At 00:10.000, the shot cuts to <Picture 4> and a slow pull out opens across the dark water as (S1) plants the pole and calls: <d>[Chinese] 坐稳——开船。</d> — the ferry slides forward and the pier lantern dissolves into fog.\n\noverall_soundscape: Rope fibers rasp over the gunwale, the bamboo pole knocks once and dips with a heavy push, and the gangplank planks are dragged aboard.\n\nnon_diegetic_music: Sparse low strings at a slow tempo fade in for a few seconds and out again.",
@@ -793,7 +793,7 @@
               ],
               "endHook": "整条船在雾里只剩一个影子",
               "soundHook": "",
-              "firstFrameRef": "S01_渡船_场景资产.png"
+              "firstFrameRef": "S01_渡船船舱_场景资产.png"
             },
             {
               "beats": [

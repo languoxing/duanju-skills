@@ -59,14 +59,13 @@
 
 ## 三、命令约定
 
-每个 skill 的脚本都在自己的 `scripts/` 下，命令形状统一：`node {baseDir}/scripts/<name>.mjs <子命令>`。`{baseDir}` = 该 skill 的 `SKILL.md` 所在目录。
+每个 skill 的脚本都在自己的 `scripts/` 下，命令形状统一：`node {baseDir}/scripts/<name>.mjs <子命令>`。`{baseDir}` = 该 skill 的 `SKILL.md` 所在目录。仓库级共享脚本（`report-gate.mjs` / `cross-check.mjs` / `make-reports.mjs`）在根 `scripts/` 下，按 `{baseDir}/../scripts/` 调用——技能包必须整仓使用，单独拷走一个目录会缺这几个脚本。
 
 主线的四件套固定是 **seed → validate → render**（部分加 `checkup`）：
 
 ```bash
 # ① 大纲
 node novel-outline/scripts/novel-outline.mjs chunk    <book.txt> <workdir>   # 长文本才需要
-node novel-outline/scripts/novel-outline.mjs seed     <workdir>
 node novel-outline/scripts/novel-outline.mjs validate <outline.json>
 node novel-outline/scripts/novel-outline.mjs render   <outline.json>
 node novel-outline/scripts/novel-outline.mjs checkup                 # 全绿才进下一步
@@ -77,7 +76,7 @@ node novel-characters/scripts/novel-characters.mjs validate <cast.json>
 node novel-characters/scripts/novel-characters.mjs render   <cast.json>
 
 # ③ 美术
-node novel-art/scripts/novel-art.mjs seed     <outline.json> <cast.json>
+node novel-art/scripts/novel-art.mjs seed     <outline.json>
 node novel-art/scripts/novel-art.mjs validate <art.json>
 node novel-art/scripts/novel-art.mjs render   <art.json>
 
@@ -93,7 +92,7 @@ node novel-staging/scripts/novel-staging.mjs render   <staging.json>
 
 # ⑥ 分镜（出四件套）
 node novel-storyboard/scripts/board-draft.mjs --project <workdir>          # 可选：先出草稿
-node novel-storyboard/scripts/novel-storyboard.mjs seed     <workdir>
+node novel-storyboard/scripts/novel-storyboard.mjs seed     <script.json> [--eps 1-3]
 node novel-storyboard/scripts/novel-storyboard.mjs validate <storyboard.json>
 node novel-storyboard/scripts/novel-storyboard.mjs cards    <storyboard.json> --out <dir> --title <剧名>
 node novel-storyboard/scripts/novel-storyboard.mjs checkup

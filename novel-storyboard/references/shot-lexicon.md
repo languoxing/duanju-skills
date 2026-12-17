@@ -11,10 +11,10 @@ AIGC:
 
 # 镜语词库 · 具名运镜与画面特效
 
-分镜的**运镜与特效两层语汇**，两套各 100 条，落在 `{baseDir}/assets/shot-lexicon.json`，由 `{baseDir}/scripts/board-draft.mjs` 调用。
+分镜的**运镜与特效两层语汇**，两套各 150 条，落在 `{baseDir}/assets/shot-lexicon-150.json`，由 `{baseDir}/scripts/board-draft.mjs` 调用。
 
-- `moves[]`：100 种运镜。字段 `n`（词库原序号，**只在数据里用，分镜里绝不出现**）、`name`（技法名）、`desc`（作用与典型用法）、`enum`（对应 H3 官方运镜词，分镜 `camera` 字段写它）、`sizes`（适配景别）、`cat`（basic / motion / pov / transition）。
-- `fx[]`：100 个画面特效。字段 `n`、`name`、`frag`（可执行描述）。
+- `moves150[]`：150 种运镜。字段 `n`（词库原序号，**只在数据里用，分镜里绝不出现**）、`name`（技法名）、`desc`（作用与典型用法）、`enum`（对应 H3 官方运镜词，分镜 `camera` 字段写它）、`sizes`（适配景别）、`cat`（basic / motion / pov / transition）。
+- `fx150[]`：150 个画面特效。字段 `n`、`name`、`frag`（可执行描述）。
 
 ## 一、分镜里怎么调用（不带编号）
 
@@ -53,7 +53,7 @@ AIGC:
 | `reveal` | 揭晓/反转 | 27 快速后拉揭晓 · 50 滑动变焦 · 48 急变焦 · 5 大特写 |
 | `suspense` | 悬疑逼近 | 58 步进顿推 · 42 背影后跟 · 63 偷窥 · 9 荷兰角 |
 
-**换题材改池子就行**：这四个常量（`POOLS` / `FX_RULES` / `FX_ADAPT` / `MOVE_SIZES`）都在 `board-draft.mjs` 顶部，词条只认 `shot-lexicon.json` 里的序号。
+**换题材改池子就行**：这四个常量（`POOLS` / `FX_RULES` / `FX_ADAPT` / `MOVE_SIZES`）都在 `board-draft.mjs` 顶部，词条只认 `shot-lexicon-150.json` 里的 en 名。
 
 ## 三、画面特效：只挂有物理动机的镜
 
@@ -98,9 +98,9 @@ AIGC:
 
 ## 六、这一层只到骨架
 
-`board-draft` 给的是**能一次过 18 道门的草稿**，不是终稿。三处必须人工/LLM 接手：
+`board-draft` 给的是**能一次过 23 道门的草稿**，不是终稿。三处必须人工/LLM 接手：
 
-- **表演层次**：台词镜的默认身体反应只有 7 句轮换，正反打、反应镜头、段末留钩仍要按 `storyboard-pass.md` 精修；
+- **表演层次**：台词镜的默认身体反应只有 7 句轮换，正反打、反应镜头、段末留钩仍要按 `shot-writing.md` 精修；
 - **对白覆盖**：台词一句一切，单人特写占比会偏高（本项目 293/382），想压下来要合并连续的双方短句成过肩 2-shot，这一步动 `beats` 认领，草稿器不做；
 - **音景**：默认按室内/户外给一句底，项目里写 `<项目>/storyboard/ambience.json`（`{"S01": "…"}`）可逐场覆盖，比通用底准得多。
 

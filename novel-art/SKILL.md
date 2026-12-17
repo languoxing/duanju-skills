@@ -133,7 +133,7 @@ node {baseDir}/scripts/novel-art.mjs render <剧名>-art.json --html > art-repor
 ⛔ **报告没落盘 = 本环节没跑完**。跑完 `render --html` 后必须执行：
 
 ```bash
-node {baseDir}/../../scripts/report-gate.mjs <项目根> --only 03
+node {baseDir}/../scripts/report-gate.mjs <项目根> --only 03
 ```
 
 gate 未绿，不得汇报「已完成」，先修报告再继续。全链末端跑一次不带 `--only` 的 gate，6/6 绿才算交付。
@@ -189,7 +189,7 @@ seed 吃 outline.json 的场景与道具两块（大纲没有 `props` 时道具�
 node {baseDir}/scripts/selftest.mjs
 ```
 
-172 项断言，不调模型、不花额度。10 道质量门每一道都有击穿用例。改完脚本先跑这个。
+173 项断言，不调模型、不花额度。10 道质量门每一道都有击穿用例。改完脚本先跑这个。
 
 ## 自带样例
 

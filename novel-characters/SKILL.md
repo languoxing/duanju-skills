@@ -229,7 +229,7 @@ characters-report.html 的样式约定见 `{baseDir}/references/report-style.md`
 ⛔ **报告没落盘 = 本环节没跑完**。跑完 `render --html` 后必须执行：
 
 ```bash
-node {baseDir}/../../scripts/report-gate.mjs <项目根> --only 02
+node {baseDir}/../scripts/report-gate.mjs <项目根> --only 02
 ```
 
 gate 未绿，不得汇报「已完成」，先修报告再继续。全链末端跑一次不带 `--only` 的 gate，6/6 绿才算交付。
@@ -310,7 +310,7 @@ node {baseDir}/scripts/novel-characters.mjs render <cast.json> --md --style guom
 node {baseDir}/scripts/selftest.mjs
 ```
 
-340 项断言，不调模型、不花额度，覆盖分块 / 归并 / 合成 / 多语言 / 校验 / 渲染的全部确定性逻辑。改完脚本先跑这个。
+379 项断言，不调模型、不花额度，覆盖分块 / 归并 / 合成 / 多语言 / 校验 / 渲染的全部确定性逻辑。改完脚本先跑这个。
 
 ## 自带样例
 

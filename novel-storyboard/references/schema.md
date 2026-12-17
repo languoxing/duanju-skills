@@ -121,7 +121,7 @@ non_diegetic_music: …（1–3 句，没有就 N/A）
 - `moves150` 与 `fx150` 各 150 条，按 A–F 六类组织。带 `layer:trans` 的转场类特效默认只服务 `storyFunction:trans` 的转场镜；三种例外放行——镜名含 `flash` 的瞬时爆点（打脸/反转）、`cliff` 悬念收尾用 `fade`/`dissolve` 类渐隐、以及用户显式写全名的场景。
 - 运镜与特效**只写技法名，不写编号**：`slow push in` 合法，`35`、`第 35 条`、`35. slow push in` 一律判错。
 - 若把运镜名写进 `vfx`（如 `breathing focus` 实为 `moves150` 的焦点呼吸），校验会点名提示改挂到 `cameraMove`。
-- 旧的 100 条 H3 词表（`assets/shot-lexicon.json`）继续承担 `camera` 字段的出片词枚举，两套互不替代：150 库负责「怎么想」，100 词表负责「怎么写进 H3 官方指令」。
+- `camera` 字段的 H3 官方运镜词取自 `moves150[].enum`，与 `cameraMove` 同源同库，不另设词表。
 
 ### 段内拍位：3.75 / 7.5 / 11.25 / 15
 
