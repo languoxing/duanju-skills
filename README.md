@@ -5,6 +5,17 @@
 
 零依赖，只要 `node >= 18`（只用标准库，不装 npm 包，不配 API Key）。
 
+![分镜报告](docs/demo-storyboard-report.png)
+![大纲报告](docs/demo-outline-report.png)
+
+上面两张是仓库自带的《渡口》样例跑出来的六份报告中的两张（分镜报告、大纲报告）。**不填一个字、不配 API Key，一条命令复现：**
+
+```bash
+node scripts/demo.mjs        # 六阶段 examples 组装成项目 → 排草稿 → 校验 → 六份报告 → 报告闸 → 跨文件对账
+```
+
+跑完看 `demo/渡口/*/` 下六个 `*-report.html`（自包含单文件，离线双击即开）。CI 每次 push 也会跑同一套（`.github/workflows/ci.yml`：七个 skill 自测 + 这条全链）。
+
 ---
 
 ## 一、先读这一段：按顺序走

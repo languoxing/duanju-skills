@@ -10,3 +10,6 @@ node_modules/
 
 # 运行时本地日志（novel-storyboard 质量门累积）
 .gates.jsonl
+
+# demo 运行产物（scripts/demo.mjs 生成，可随时重跑，不提交）
+demo/

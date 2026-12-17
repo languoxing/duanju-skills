@@ -1,0 +1,49 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  selftest:
+    name: selftest / ${{ matrix.skill }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        skill:
+          - novel-outline
+          - novel-characters
+          - novel-art
+          - novel-script
+          - novel-staging
+          - novel-storyboard
+          - character-refs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: selftest
+        working-directory: ${{ matrix.skill }}
+        run: node scripts/selftest.mjs
+
+  pipeline:
+    name: demo 全链（草稿 → 校验 → 六份报告 → 报告闸 → 跨文件对账）
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: demo
+        run: node scripts/demo.mjs
+      - name: 上传六份报告
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reports
+          path: demo/渡口/*/*-report.html
+          if-no-files-found: warn
