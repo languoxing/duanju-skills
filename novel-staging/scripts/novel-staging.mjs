@@ -5,6 +5,7 @@
 
 import { existsSync, readFileSync, realpathSync } from 'node:fs';
 import { join, relative, resolve, sep } from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 /* ------------------------------------------------------------------ */
@@ -1229,6 +1230,11 @@ function main(argv) {
   if (cmd === 'seed') {
     const [path] = rest;
     if (!path) throw new Error('用法：seed <script.json> [--art a.json] [--outline o.json] [--eps 1-3]');
+    { // 开工闸：本步之前（含本步）的答复没答完，直接 exit 4，一行产物都不许生成
+      const QA = fileURLToPath(new URL('../../scripts/qa.mjs', import.meta.url));
+      try { execFileSync(process.execPath, [QA, 'gate', '--from', resolve(path), '--steps', '01,02,03,04,05'], { stdio: 'inherit' }); }
+      catch (e) { if (typeof e.status !== 'number') console.error('✗ 开工闸自身出错：' + e.message); process.exit(typeof e.status === 'number' ? e.status : 4); }
+    }
     const art = flag(rest, '--art');
     const outline = flag(rest, '--outline');
     if (!outline) console.error('⚠️ 没给 --outline，人物先用编号（C01）代替名字');

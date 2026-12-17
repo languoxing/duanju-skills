@@ -157,6 +157,26 @@ git clone https://github.com/languoxing/duanju-skills.git
 
 ---
 
+## 八、六步问答闸（`scripts/qa.mjs`）
+
+每步开工前把该步的问题**整屏列给用户逐条答**，答不齐不许开工。这条不是文档叮嘱，是**退出码**：`exit 4`，且一行产物都不生成。
+
+| 命令 | 作用 |
+| --- | --- |
+| `node scripts/qa.mjs ask <步> --source <剧名> --out <项目根>/<NN-stage>/<步>-qa.json` | 整屏列出该步全部问题，写 `answer` 全 `null` 的模板（已存在则拒绝覆盖） |
+| `node scripts/qa.mjs check <qa.json>` | 每条必须有答复，缺一条 `exit 4` 并点名；通过后写 `answersHash` |
+| `node scripts/qa.mjs apply <qa.json> <本步产物.json>` | 按 `target` 把答复写进产物 + 盖 `qaHash` |
+| `node scripts/qa.mjs gate <项目根> [--steps 01,02]` / `gate --from <某步产物>` | 校验答复齐备 + 产物 `qaHash` 与答复哈希一致 |
+| `node scripts/qa.mjs summary <qa.json>` | 打印可贴进报告的「本步确认」表格 |
+
+**接线**：六步的开工命令自己会过闸——`novel-outline checkup`、`novel-characters/novel-art/novel-script/novel-staging` 的 `seed`、`novel-storyboard board-draft`、`scripts/make-reports`。顺序是硬链：第 1 步答完才允许第 2 步，一直到第 6 步；第 6 步没收齐，报告一份都不生成。
+
+**闸比对的不只是「文件在不在」**：产物里的 `qaHash` 必须与 `qa.json` 的答复哈希一致，改了答复却没重做产物 → `exit 4`（防「答了 60 集、产物写 6 集」这类静默放过）。
+
+**问题清单**在 `qa/questions/01..06.json`，改清单不用动代码；新增问题若没有承接字段，`target` 填 `null`（答复只进 `qa.json` 与报告）。**回放答复**在 `qa/fixtures/渡口/01..06-qa.json`，`scripts/demo.mjs` 与 CI 都靠它复现「问过且答完」的一条完整链路。
+
+每个 skill 的 `SKILL.md` Step 0 都写明了本步怎么问、答案落到哪、谁读它。
+
 ## 附录：全链输出契约
 
 全链输出契约是 novel-outline → novel-characters → character-refs → novel-art → novel-script → novel-staging → novel-storyboard 七个 skill 的**唯一**输出路径与命名依据。

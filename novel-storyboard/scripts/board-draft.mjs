@@ -237,6 +237,18 @@ if (!args.project) {
   process.exit(2);
 }
 const PJ = path.resolve(args.project);
+
+/* 开工闸：六步问答没收齐，一行镜都不许排。
+   这是「每步先反问需求」的硬约束——不是文档里的一句叮嘱，缺答复直接 exit 4。 */
+{
+  const { spawnSync } = await import('node:child_process');
+  const QA = path.join(HERE, '..', '..', 'scripts', 'qa.mjs');
+  const g = spawnSync(process.execPath, [QA, 'gate', PJ, '--steps', '01,02,03,04,05,06'], { encoding: 'utf8' });
+  process.stdout.write(g.stdout || '');
+  process.stderr.write(g.stderr || '');
+  if (g.status !== 0) process.exit(4);
+}
+
 const files = {
   script: findStage(STAGE_DIRS.script, '-script.json', PJ),
   outline: findStage(STAGE_DIRS.outline, '-outline.json', PJ),

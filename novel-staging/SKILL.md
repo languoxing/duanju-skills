@@ -51,7 +51,33 @@ metadata:
 
 ---
 
-### Step 0 — 定输入
+### Step 0 — 开工前收需求 + 定输入 ⛔ 没答完不许动手
+
+```bash
+node scripts/qa.mjs ask 05 --source <剧名> --out <项目根>/05-staging/05-qa.json
+```
+
+命令把本步 3 个问题**一次整屏列出**。原样贴给用户，**一条一问一答**，每条都要用户自己给答复；默认值只作提示，**不预填、不预勾、不许替用户选**。
+
+| 问题 | 落库字段 | 说明 |
+| --- | --- | --- |
+| 站位要不要真接进分镜 | `null`（建议 `params.stagingWired`） | 走位对账（需先修 staging 未接线） |
+| 单场群演上限几个人 | `null`（建议 `params.extrasCap`） | 群演上限 |
+| 机位守不守 180 度线 | `null`（建议 `params.axisRule`） | 越轴许可 |
+
+答完写回 `05-qa.json`，然后：
+
+```bash
+node scripts/qa.mjs check <项目根>/05-staging/05-qa.json    # 缺一条就 exit 4
+node scripts/qa.mjs apply <项目根>/05-staging/05-qa.json <项目根>/05-staging/<剧名>-staging.json   # 落库 + 盖 qaHash
+```
+
+`check` 不过 → 停下来继续问，**不许拿默认值开工**。本步开工命令会自己再跑一次 `qa gate --steps 01,02,03,04,05`，前面任何一步没答完、或产物 `qaHash` 与答复不一致，都 `exit 4`，一行产物都不生成。
+
+上一问没答完，不许出现下一问。
+
+`null` = 现有 schema 没有承接字段，答复只进 `qa.json` 与报告（README §7 已登记）
+**本步输入清单**（问答清单之外）：
 
 - **script.json**（novel-script 的产出）——硬前提：有哪几场、每场在哪个地点、谁出场、剧本怎么写的
 - **art.json**（novel-art 的产出）——地点的名字；还没有图时，按它的锚点和主视角提示词推算

@@ -46,6 +46,16 @@ const findJson = (s) => {
 const found = {};
 for (const s of STAGES) found[s.id] = findJson(s);
 
+/* 交付闸：六步问答没收齐，报告一份都不生成（exit 4）。
+   放在渲染之前——报告是给人签字的，没问过就不该有签字页。 */
+{
+  const { spawnSync } = await import('node:child_process');
+  const g = spawnSync(process.execPath, [path.join(REPO, 'scripts', 'qa.mjs'), 'gate', root], { encoding: 'utf8' });
+  process.stdout.write(g.stdout || '');
+  process.stderr.write(g.stderr || '');
+  if (g.status !== 0) process.exit(4);
+}
+
 let bad = 0;
 for (const s of STAGES) {
   if (only && !only.includes(s.id)) continue;

@@ -43,7 +43,35 @@ metadata:
 
 ---
 
-### Step 0 — 确定报告语言
+### Step 0 — 开工前收需求 + 报告语言 ⛔ 没答完不许动手
+
+```bash
+node scripts/qa.mjs ask 02 --source <剧名> --out <项目根>/02-characters/02-qa.json
+```
+
+命令把本步 5 个问题**一次整屏列出**。原样贴给用户，**一条一问一答**，每条都要用户自己给答复；默认值只作提示，**不预填、不预勾、不许替用户选**。
+
+| 问题 | 落库字段 | 说明 |
+| --- | --- | --- |
+| 主角组最多几个人 | `null`（建议 `params.maxLeads`） | 角色档位 |
+| 配音怎么做 | `null`（建议 `params.voiceMode`） | 音色提示词一致性 |
+| 画风定哪套 | `null`（建议 `params.style`） | 画风锚 |
+| 角色名允许改吗 | `null`（建议 `params.allowRename`） | 改名许可 |
+| 手上有没有现成的角色设定图 | `null` | 是否走 character-refs |
+
+答完写回 `02-qa.json`，然后：
+
+```bash
+node scripts/qa.mjs check <项目根>/02-characters/02-qa.json    # 缺一条就 exit 4
+node scripts/qa.mjs apply <项目根>/02-characters/02-qa.json <项目根>/02-characters/<剧名>-cast.json   # 落库 + 盖 qaHash
+```
+
+`check` 不过 → 停下来继续问，**不许拿默认值开工**。本步开工命令会自己再跑一次 `qa gate --steps 01,02`，前面任何一步没答完、或产物 `qaHash` 与答复不一致，都 `exit 4`，一行产物都不生成。
+
+上一问没答完，不许出现下一问。
+
+`null` = 现有 schema 没有承接字段，答复只进 `qa.json` 与报告（README §7 已登记）
+**报告语言**（另设，不进问答清单）：
 
 用户可以指定语言，比如「用英文」「--lang en」「日本語で」。**没说就是中文（`zh`）。**
 

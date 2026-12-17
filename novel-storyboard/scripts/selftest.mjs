@@ -1059,6 +1059,24 @@ ok(html.includes('老周'), 'html 里 ID 换成名字');
     copyFileSync(join(up, file), join(tmp, dir, file));
   }
   const out = join(tmp, 'storyboard.json');
+  // 问答闸：六步问答没收齐 board-draft 会 exit 4，测试项目也要带齐答复
+  const qaUp = join(here, '../../qa/fixtures/渡口');
+  for (const [dir, id] of [
+    ['01-outline', '01'], ['02-characters', '02'], ['03-art', '03'],
+    ['04-script', '04'], ['05-staging', '05'], ['06-storyboard', '06'],
+  ]) {
+    mkdirSync(join(tmp, dir), { recursive: true });
+    copyFileSync(join(qaUp, `${id}-qa.json`), join(tmp, dir, `${id}-qa.json`));
+  }
+  // 答复落库：gate 会比对产物里的 qaHash，没盖就按「产物不是按答复生成的」拦下
+  const QA = join(here, '../../scripts/qa.mjs');
+  for (const [dir, id, file] of [
+    ['01-outline', '01', '渡口-outline.json'], ['02-characters', '02', '渡口-cast.json'],
+    ['03-art', '03', '渡口-art.json'], ['04-script', '04', '渡口-script.json'],
+  ]) {
+    const a = spawnSync(process.execPath, [QA, 'apply', join(tmp, dir, `${id}-qa.json`), join(tmp, dir, file)], { encoding: 'utf8' });
+    eq(a.status, 0, `qa apply ${id} 落库成功`);
+  }
   const r = spawnSync(process.execPath, [join(here, 'board-draft.mjs'), '--project', tmp, '--out', out], { encoding: 'utf8' });
   eq(r.status, 0, 'board-draft 对示例剧本零报红（时长门与单镜门全过）');
   const draft = JSON.parse(rf(out, 'utf8'));

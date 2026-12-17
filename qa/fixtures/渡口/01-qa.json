@@ -1,0 +1,100 @@
+{
+  "step": "01",
+  "skill": "novel-outline",
+  "source": "渡口",
+  "createdAt": "2026-12-17T07:59:00Z",
+  "questions": [
+    {
+      "id": "episodes",
+      "ask": "总共做几集？",
+      "type": "number",
+      "min": 1,
+      "max": 200,
+      "required": true,
+      "target": "params.episodes",
+      "hint": "短剧常见 20–100。这个数决定分集节奏、场景上限（4+⌈集数/10⌉）、全链条时长预算，填错整份废。",
+      "answer": 6,
+      "answerAt": "2026-12-17T08:00:00Z"
+    },
+    {
+      "id": "minutesPerEpisode",
+      "ask": "单集多少分钟？",
+      "type": "number",
+      "min": 0.5,
+      "max": 10,
+      "required": true,
+      "target": "params.minutesPerEpisode",
+      "hint": "竖屏短剧常见 1–3 分钟。apply 会同时把 params.thresholds.maxEpisodeSeconds 设成 分钟×60。",
+      "answer": 2,
+      "answerAt": "2026-12-17T08:00:00Z"
+    },
+    {
+      "id": "genre",
+      "ask": "题材是什么？",
+      "type": "text",
+      "required": true,
+      "target": "params.genre",
+      "hint": "决定爽点类型与钩子写法（民国情感悬疑 / 战神归来 / 婆媳 …）。猜错题材＝爽点全错位。",
+      "answer": "民国情感悬疑",
+      "answerAt": "2026-12-17T08:00:00Z"
+    },
+    {
+      "id": "adaptMode",
+      "ask": "改编幅度选哪档？",
+      "type": "enum",
+      "options": [
+        "忠实",
+        "抽核",
+        "借壳"
+      ],
+      "required": true,
+      "target": "params.adaptMode",
+      "hint": "忠实＝按原文顺序；抽核（默认）＝抽主线重组；借壳＝只留设定另写。它决定允不允许新增场景/合并人物。",
+      "answer": "抽核",
+      "answerAt": "2026-12-17T08:00:00Z"
+    },
+    {
+      "id": "preferences",
+      "ask": "有没有必须保留或必须改掉的人／戏？",
+      "type": "multiselect",
+      "required": false,
+      "target": "params.preferences",
+      "hint": "例：\"保留浓雾开船的意象\"\"老周不能改成反派\"。没有就显式答「无」，不答不算过。",
+      "answer": [
+        "保留浓雾开船的意象",
+        "老周不能改成反派"
+      ],
+      "answerAt": "2026-12-17T08:00:00Z"
+    },
+    {
+      "id": "thresholds",
+      "ask": "平台阈值要手动覆盖吗？",
+      "type": "enum",
+      "options": [
+        "按集数自动",
+        "手动覆盖"
+      ],
+      "required": true,
+      "target": null,
+      "hint": "默认按集数自动算主场景上限；选「手动覆盖」再补主角组/配角/功能角色三档数字。",
+      "answer": "按集数自动",
+      "answerAt": "2026-12-17T08:00:00Z"
+    },
+    {
+      "id": "inputMode",
+      "ask": "这一本从哪儿起手？",
+      "type": "enum",
+      "options": [
+        "小说原文（txt）",
+        "已有 outline.json 只做诊断",
+        "已有 cast.json 复用人物"
+      ],
+      "required": true,
+      "target": null,
+      "hint": "决定第 1 步走哪条分支：复用 cast 时角色不重拆，档位按 importance 反向映射；只诊断时不出新大纲。",
+      "answer": "小说原文（txt）",
+      "answerAt": "2026-12-17T08:00:00Z"
+    }
+  ],
+  "answersHash": null
+}

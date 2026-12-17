@@ -1,0 +1,52 @@
+{
+  "step": "03",
+  "skill": "novel-art",
+  "source": "",
+  "questions": [
+    {
+      "id": "sceneCoverage",
+      "ask": "场景图出到什么程度？",
+      "type": "enum",
+      "options": [
+        "全部场景都出图",
+        "只出主场景"
+      ],
+      "required": true,
+      "target": null,
+      "hint": "只出主场景时，一次性场景要在第 1 步就标规避方案。"
+    },
+    {
+      "id": "oneOff",
+      "ask": "一次性场景（只出现一次）也出图吗？",
+      "type": "enum",
+      "options": [
+        "出图",
+        "不出图"
+      ],
+      "required": true,
+      "target": null
+    },
+    {
+      "id": "propGranularity",
+      "ask": "道具拆到什么粒度？",
+      "type": "enum",
+      "options": [
+        "关键道具",
+        "全部道具"
+      ],
+      "required": true,
+      "target": null,
+      "hint": "拆太细＝每镜都要挂引用；拆太粗＝出图时道具变形。"
+    },
+    {
+      "id": "anchors",
+      "ask": "每个场景写几个一致性锚点？",
+      "type": "number",
+      "min": 3,
+      "max": 5,
+      "required": true,
+      "target": null,
+      "hint": "现在代码里是 3–5 的区间，这里定死本项目的数。"
+    }
+  ]
+}

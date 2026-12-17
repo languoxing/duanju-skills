@@ -1,0 +1,49 @@
+{
+  "step": "04",
+  "skill": "novel-script",
+  "source": "",
+  "questions": [
+    {
+      "id": "charsPerSecond",
+      "ask": "台词密度按每秒几个字算？",
+      "type": "number",
+      "min": 2,
+      "max": 6,
+      "required": true,
+      "target": null,
+      "hint": "默认 3.5。它直接决定「台词装不装得进分镜秒数」那道门。"
+    },
+    {
+      "id": "narration",
+      "ask": "用不用旁白？",
+      "type": "enum",
+      "options": [
+        "不用旁白",
+        "少量旁白",
+        "大量旁白"
+      ],
+      "required": true,
+      "target": null
+    },
+    {
+      "id": "accent",
+      "ask": "有方言或口音要求吗？",
+      "type": "text",
+      "required": false,
+      "target": null,
+      "hint": "没有就显式答「无」。"
+    },
+    {
+      "id": "cliffStrength",
+      "ask": "集尾钩子要多硬？",
+      "type": "enum",
+      "options": [
+        "强钩（每集断在动作上）",
+        "中钩",
+        "弱钩（留情绪）"
+      ],
+      "required": true,
+      "target": null
+    }
+  ]
+}

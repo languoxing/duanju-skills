@@ -1,0 +1,80 @@
+{
+  "step": "02",
+  "skill": "novel-characters",
+  "source": "渡口",
+  "createdAt": "2026-12-17T07:59:00Z",
+  "questions": [
+    {
+      "id": "maxLeads",
+      "ask": "主角组最多几个人？",
+      "type": "number",
+      "min": 1,
+      "max": 10,
+      "required": true,
+      "target": null,
+      "hint": "默认 5。超过就说明你没分清主次，爽点会摊平。",
+      "answer": 3,
+      "answerAt": "2026-12-17T08:00:00Z"
+    },
+    {
+      "id": "voice",
+      "ask": "配音怎么做？",
+      "type": "enum",
+      "options": [
+        "中文配音",
+        "方言配音",
+        "需要音色库匹配"
+      ],
+      "required": true,
+      "target": null,
+      "hint": "决定 voice.prompt 的写法与音纹一致性要求。",
+      "answer": "中文配音",
+      "answerAt": "2026-12-17T08:00:00Z"
+    },
+    {
+      "id": "style",
+      "ask": "画风定哪套？",
+      "type": "enum",
+      "options": [
+        "国漫3D次世代CG",
+        "写实",
+        "自定义"
+      ],
+      "required": true,
+      "target": null,
+      "hint": "它会被抄进每个角色的形象提示词，中途改＝全员重出图。",
+      "answer": "国漫3D次世代CG",
+      "answerAt": "2026-12-17T08:00:00Z"
+    },
+    {
+      "id": "rename",
+      "ask": "角色名允许改吗？",
+      "type": "enum",
+      "options": [
+        "保留原名",
+        "允许改名"
+      ],
+      "required": true,
+      "target": null,
+      "hint": "改名会打穿下游所有引用，改与不改要一次定死。",
+      "answer": "保留原名",
+      "answerAt": "2026-12-17T08:00:00Z"
+    },
+    {
+      "id": "existingRefs",
+      "ask": "手上有没有现成的角色设定图？",
+      "type": "enum",
+      "options": [
+        "没有",
+        "有一部分",
+        "全套都有"
+      ],
+      "required": true,
+      "target": null,
+      "hint": "有图就别重出，直接进 02b 锚定。",
+      "answer": "没有",
+      "answerAt": "2026-12-17T08:00:00Z"
+    }
+  ],
+  "answersHash": null
+}

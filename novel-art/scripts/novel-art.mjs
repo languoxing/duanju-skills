@@ -5,6 +5,7 @@
 
 import { existsSync, readFileSync, realpathSync } from 'node:fs';
 import { join, relative, resolve, sep } from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 /* ------------------------------------------------------------------ */
@@ -1079,6 +1080,11 @@ function main(argv) {
   if (cmd === 'seed') {
     const [path] = rest;
     if (!path) throw new Error('用法：seed <outline.json>');
+    { // 开工闸：本步之前（含本步）的答复没答完，直接 exit 4，一行产物都不许生成
+      const QA = fileURLToPath(new URL('../../scripts/qa.mjs', import.meta.url));
+      try { execFileSync(process.execPath, [QA, 'gate', '--from', resolve(path), '--steps', '01,02,03'], { stdio: 'inherit' }); }
+      catch (e) { if (typeof e.status !== 'number') console.error('✗ 开工闸自身出错：' + e.message); process.exit(typeof e.status === 'number' ? e.status : 4); }
+    }
     console.log(JSON.stringify(seedFromOutline(readJson(path)), null, 2));
     return;
   }

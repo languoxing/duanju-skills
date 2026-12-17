@@ -1,0 +1,73 @@
+{
+  "step": "06",
+  "skill": "novel-storyboard",
+  "source": "渡口",
+  "createdAt": "2026-12-17T07:59:00Z",
+  "questions": [
+    {
+      "id": "aspect",
+      "ask": "画幅用哪个？",
+      "type": "enum",
+      "options": [
+        "16:9",
+        "9:16"
+      ],
+      "required": true,
+      "target": "aspectRatio",
+      "answer": "16:9",
+      "answerAt": "2026-12-17T08:00:00Z"
+    },
+    {
+      "id": "promptLang",
+      "ask": "出片提示词写中文还是英文？",
+      "type": "enum",
+      "options": [
+        "中文",
+        "英文"
+      ],
+      "required": true,
+      "target": "promptLang",
+      "hint": "中文平台/模型用中文；英文只给境外平台。",
+      "answer": "中文",
+      "answerAt": "2026-12-17T08:00:00Z"
+    },
+    {
+      "id": "maxSegment",
+      "ask": "单段最长几秒？",
+      "type": "number",
+      "min": 5,
+      "max": 30,
+      "required": true,
+      "target": "params.maxSegmentSeconds",
+      "hint": "一次视频生成的上限，默认 15。",
+      "answer": 15,
+      "answerAt": "2026-12-17T08:00:00Z"
+    },
+    {
+      "id": "batches",
+      "ask": "最多分几个生成批次？",
+      "type": "number",
+      "min": 1,
+      "max": 20,
+      "required": true,
+      "target": null,
+      "answer": 5,
+      "answerAt": "2026-12-17T08:00:00Z"
+    },
+    {
+      "id": "recipes",
+      "ask": "挂不挂运镜配方卡库？",
+      "type": "enum",
+      "options": [
+        "不挂",
+        "挂本地卡片目录"
+      ],
+      "required": true,
+      "target": null,
+      "hint": "不挂时「配方门」会被跳过——按新规则那算没查，不算通过。",
+      "answer": "不挂",
+      "answerAt": "2026-12-17T08:00:00Z"
+    }
+  ],
+  "answersHash": null
+}

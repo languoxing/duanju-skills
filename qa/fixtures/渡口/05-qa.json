@@ -1,0 +1,47 @@
+{
+  "step": "05",
+  "skill": "novel-staging",
+  "source": "渡口",
+  "createdAt": "2026-12-17T07:59:00Z",
+  "questions": [
+    {
+      "id": "wire",
+      "ask": "站位要不要真接进分镜？",
+      "type": "enum",
+      "options": [
+        "接进分镜（推荐）",
+        "只做参考，不接"
+      ],
+      "required": true,
+      "target": null,
+      "hint": "现在代码不读 staging.json，选「接进分镜」需要先改 board-draft（见修复报告 P0-3）。",
+      "answer": "接进分镜（推荐）",
+      "answerAt": "2026-12-17T08:00:00Z"
+    },
+    {
+      "id": "extras",
+      "ask": "单场群演上限几个人？",
+      "type": "number",
+      "min": 0,
+      "max": 20,
+      "required": true,
+      "target": null,
+      "answer": 2,
+      "answerAt": "2026-12-17T08:00:00Z"
+    },
+    {
+      "id": "axis",
+      "ask": "机位守不守 180 度线？",
+      "type": "enum",
+      "options": [
+        "守轴",
+        "允许越轴"
+      ],
+      "required": true,
+      "target": null,
+      "answer": "守轴",
+      "answerAt": "2026-12-17T08:00:00Z"
+    }
+  ],
+  "answersHash": null
+}

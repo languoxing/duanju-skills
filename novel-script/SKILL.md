@@ -55,7 +55,33 @@ metadata:
 
 ---
 
-### Step 0 — 定输入与范围
+### Step 0 — 开工前收需求 + 定输入与范围 ⛔ 没答完不许动手
+
+```bash
+node scripts/qa.mjs ask 04 --source <剧名> --out <项目根>/04-script/04-qa.json
+```
+
+命令把本步 4 个问题**一次整屏列出**。原样贴给用户，**一条一问一答**，每条都要用户自己给答复；默认值只作提示，**不预填、不预勾、不许替用户选**。
+
+| 问题 | 落库字段 | 说明 |
+| --- | --- | --- |
+| 台词密度按每秒几个字算 | `null`（建议 `params.charsPerSecond`） | `duration` 门 |
+| 用不用旁白 | `null`（建议 `params.narrationMode`） | 旁白字数 |
+| 有方言或口音要求吗 | `null` | 对白与配音 |
+| 集尾钩子要多硬 | `null`（建议 `params.cliffStrength`） | `hook-cliff`（门还没建） |
+
+答完写回 `04-qa.json`，然后：
+
+```bash
+node scripts/qa.mjs check <项目根>/04-script/04-qa.json    # 缺一条就 exit 4
+node scripts/qa.mjs apply <项目根>/04-script/04-qa.json <项目根>/04-script/<剧名>-script.json   # 落库 + 盖 qaHash
+```
+
+`check` 不过 → 停下来继续问，**不许拿默认值开工**。本步开工命令会自己再跑一次 `qa gate --steps 01,02,03,04`，前面任何一步没答完、或产物 `qaHash` 与答复不一致，都 `exit 4`，一行产物都不生成。
+
+上一问没答完，不许出现下一问。
+
+`null` = 现有 schema 没有承接字段，答复只进 `qa.json` 与报告（README §7 已登记）
 
 **outline.json 是剧本的直接上游**（分集梗概、爽点落点、单集时长都在里面），标准流程从它开始。没有的话先问用户是否跑 `novel-outline`；用户坚持直接写，就问清集数与单集分钟数，手建骨架，对账门会明说跳过。
 

@@ -53,7 +53,34 @@ metadata:
 
 ---
 
-### Step 0 — 定输入
+### Step 0 — 开工前收需求 + 定输入 ⛔ 没答完不许动手
+
+```bash
+node scripts/qa.mjs ask 03 --source <剧名> --out <项目根>/03-art/03-qa.json
+```
+
+命令把本步 4 个问题**一次整屏列出**。原样贴给用户，**一条一问一答**，每条都要用户自己给答复；默认值只作提示，**不预填、不预勾、不许替用户选**。
+
+| 问题 | 落库字段 | 说明 |
+| --- | --- | --- |
+| 场景图出到什么程度 | `null`（建议 `params.sceneCoverage`） | 场景覆盖 |
+| 一次性场景也出图吗 | `null`（建议 `params.oneOffPolicy`） | 一次性场景规避 |
+| 道具拆到什么粒度 | `null`（建议 `params.propGranularity`） | 道具引用链路 |
+| 每个场景写几个一致性锚点 | `null` | 锚点个数 |
+
+答完写回 `03-qa.json`，然后：
+
+```bash
+node scripts/qa.mjs check <项目根>/03-art/03-qa.json    # 缺一条就 exit 4
+node scripts/qa.mjs apply <项目根>/03-art/03-qa.json <项目根>/03-art/<剧名>-art.json   # 落库 + 盖 qaHash
+```
+
+`check` 不过 → 停下来继续问，**不许拿默认值开工**。本步开工命令会自己再跑一次 `qa gate --steps 01,02,03`，前面任何一步没答完、或产物 `qaHash` 与答复不一致，都 `exit 4`，一行产物都不生成。
+
+上一问没答完，不许出现下一问。
+
+`null` = 现有 schema 没有承接字段，答复只进 `qa.json` 与报告（README §7 已登记）
+**本步输入清单**（问答清单之外）：
 
 三种输入，优先级从高到低：
 

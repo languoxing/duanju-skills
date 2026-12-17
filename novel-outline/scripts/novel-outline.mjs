@@ -5,6 +5,7 @@
 
 import { mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 /* ------------------------------------------------------------------ */
@@ -1809,6 +1810,11 @@ function main(argv) {
   if (cmd === 'checkup') {
     const [path] = rest;
     if (!path) throw new Error('用法：checkup <outline.json>');
+    { // 开工闸：本步之前（含本步）的答复没答完，直接 exit 4，一行产物都不许生成
+      const QA = fileURLToPath(new URL('../../scripts/qa.mjs', import.meta.url));
+      try { execFileSync(process.execPath, [QA, 'gate', '--from', resolve(path), '--steps', '01'], { stdio: 'inherit' }); }
+      catch (e) { if (typeof e.status !== 'number') console.error('✗ 开工闸自身出错：' + e.message); process.exit(typeof e.status === 'number' ? e.status : 4); }
+    }
     const gates = gateReport(readJson(path));
     for (const g of gates) console.log(`${g.ok ? '✓' : '✗'} ${g.label}${!g.ok && g.detail ? ` — ${g.detail}` : ''}`);
     const failed = gates.filter((g) => !g.ok).length;

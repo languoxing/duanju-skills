@@ -62,7 +62,34 @@ for (const [skill, stage] of STAGES) {
 }
 const artSrc = path.join(ROOT, 'novel-art', 'examples', `${TITLE}-art.json`);
 fs.copyFileSync(artSrc, path.join(OUT, '03-art', `${TITLE}-art.json`));
-console.log(`✓ 项目目录 ${path.relative(ROOT, OUT)}（六阶段 examples 已就位）`);
+
+// 六步问答fixture：demo 演示的是「问过且答完」的项目，不是跳过提问的项目
+for (const [skill, stage] of STAGES.concat([['novel-storyboard', '06-storyboard']])) {
+  const id = stage.slice(0, 2);
+  const src = path.join(ROOT, 'qa', 'fixtures', TITLE, `${id}-qa.json`);
+  if (!fs.existsSync(src)) { console.error(`✗ 缺问答 fixture：${src}（demo 不允许在没答完的情况下跑）`); process.exit(4); }
+  fs.mkdirSync(path.join(OUT, stage), { recursive: true });
+  fs.copyFileSync(src, path.join(OUT, stage, `${id}-qa.json`));
+}
+// 答复落库：把 fixture 里的答案按 target 写进产物并盖 qaHash（.qaHash 是 gate 的比对依据）
+const QA = path.join(ROOT, 'scripts', 'qa.mjs');
+const ART = {
+  '01': ['01-outline', `${TITLE}-outline.json`],
+  '02': ['02-characters', `${TITLE}-cast.json`],
+  '03': ['03-art', `${TITLE}-art.json`],
+  '04': ['04-script', `${TITLE}-script.json`],
+  '05': ['05-staging', `${TITLE}-staging.json`],
+  '06': ['06-storyboard', `${TITLE}-storyboard.json`],
+};
+const stamp = (id) => {
+  const [dir, file] = ART[id];
+  const art = path.join(OUT, dir, file);
+  if (!fs.existsSync(art)) return;
+  const r = spawnSync(process.execPath, [QA, 'apply', path.join(OUT, dir, `${id}-qa.json`), art], { encoding: 'utf8' });
+  if (r.status !== 0) { console.error(r.stderr || r.stdout); process.exit(r.status || 4); }
+};
+for (const id of ['01', '02', '03', '04', '05']) stamp(id);
+console.log(`✓ 项目目录 ${path.relative(ROOT, OUT)}（六阶段 examples + 六份问答记录已就位，答复已落库）`);
 
 const script = path.join(OUT, '04-script', `${TITLE}-script.json`);
 const outline = path.join(OUT, '01-outline', `${TITLE}-outline.json`);
@@ -76,6 +103,7 @@ const draft = run('board-draft 从剧本排出分镜草稿', [
   '--project', OUT, '--out', board, '--no-backup',
 ]);
 if (!draft.ok) process.exit(1);
+stamp('06');
 
 // ---------- 3. 校验 ----------
 const steps = [
